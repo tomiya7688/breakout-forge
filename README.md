@@ -11,7 +11,7 @@ Breakout Forge は、普通のブロック崩しとして遊べるだけでな�
 - 外部 Python MOD とイベントAPI
 - CI / Data Check / Build Check
 
-内部設計は [DESIGN.md](DESIGN.md)、レイヤー責務は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) を参照してください。
+遊び方と設定変更は [ユーザーガイド](docs/USER_GUIDE.md) を参照してください。ステージ作成 GUI は [tools/stage_editor/README.md](tools/stage_editor/README.md) を参照してください。内部設計は [DESIGN.md](DESIGN.md)、レイヤー責務は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) を参照してください。
 
 ## すぐ遊ぶ
 

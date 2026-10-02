@@ -4,7 +4,10 @@
   "name": "Layered Sample",
   "settings": {
     "break_image": {
-      "split": {"columns": 20, "rows": 12},
+      "split": {
+        "columns": 20,
+        "rows": 12
+      },
       "load_mode": "keep_background"
     }
   },
@@ -25,5 +28,6 @@
       "destructible": true,
       "visible": true
     }
-  ]
+  ],
+  "stage_number": 4
 }

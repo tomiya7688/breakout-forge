@@ -15,6 +15,7 @@ from breakout_forge.data.processing.path_processing import (
     require_file,
     resolve_external_paths,
 )
+from breakout_forge.ui.processing.stage_selection import select_stage
 
 
 def _smoke_test() -> int:
@@ -125,7 +126,13 @@ def main(argv: list[str] | None = None) -> int:
         return _release_probe(args.release_probe)
     if args.validate_stage is not None:
         return _validate_stage(args.validate_stage)
-    return create_application(stage_path=args.stage).run()
+    stage_path = args.stage
+    if stage_path is None:
+        paths = DataMessenger(DataCommander()).resolve_paths()
+        stage_path = select_stage(paths.stages_dir)
+        if stage_path is None:
+            return 0
+    return create_application(stage_path=stage_path).run()
 
 
 if __name__ == "__main__":

@@ -14,5 +14,6 @@
       "block_hp": 1,
       "score_per_layer": 100
     }
-  }
+  },
+  "stage_number": 1
 }

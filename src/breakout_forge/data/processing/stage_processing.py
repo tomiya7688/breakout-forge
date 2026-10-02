@@ -83,6 +83,11 @@ def load_stage_definition(
 
     stage_id = _non_empty_string(raw.get("id"), "stage.id")
     name = _non_empty_string(raw.get("name"), "stage.name")
+    stage_number = (
+        _positive_int(raw["stage_number"], "stage.stage_number")
+        if "stage_number" in raw
+        else 0
+    )
 
     raw_layers = raw.get("layers", [])
     if not isinstance(raw_layers, list):
@@ -132,4 +137,5 @@ def load_stage_definition(
         directory=stage_dir.resolve(),
         settings=settings,
         layers=tuple(layers),
+        stage_number=stage_number,
     )

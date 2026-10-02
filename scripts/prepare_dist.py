@@ -31,6 +31,13 @@ def prepare_distribution(project_root: Path, dist_root: Path) -> None:
             raise FileNotFoundError(f"required distribution file not found: {source}")
         shutil.copy2(source, dist_root / name)
 
+    guide_source = project_root / "docs" / "USER_GUIDE.md"
+    if not guide_source.is_file():
+        raise FileNotFoundError(f"user guide not found: {guide_source}")
+    guide_dir = dist_root / "docs"
+    guide_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(guide_source, guide_dir / guide_source.name)
+
     (dist_root / "userdata").mkdir(parents=True, exist_ok=True)
 
 

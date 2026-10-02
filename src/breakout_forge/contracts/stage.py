@@ -25,3 +25,4 @@ class ResolvedStageDefinition:
     directory: Path
     settings: ResolvedStageSettings
     layers: tuple[StageLayerDefinition, ...]
+    stage_number: int = 0
