@@ -17,8 +17,10 @@ class RenderProcessing:
         self,
         appearance: AppearanceSettings,
         prepared_assets: tuple[PreparedImageAsset, ...] = (),
+        stage_name: str = "Breakout Forge",
     ) -> None:
         self._appearance = appearance
+        self._stage_name = stage_name
         self._assets = {asset.id: asset for asset in prepared_assets}
         self._surfaces: dict[str, pygame.Surface] = {}
         self._tile_cache: dict[
@@ -74,11 +76,13 @@ class RenderProcessing:
         height: float,
         scale_x: float,
         scale_y: float,
+        offset_x: float = 0.0,
+        offset_y: float = 0.0,
     ) -> pygame.Rect:
-        left = round(x * scale_x)
-        top = round(y * scale_y)
-        right = round((x + width) * scale_x)
-        bottom = round((y + height) * scale_y)
+        left = round(offset_x + x * scale_x)
+        top = round(offset_y + y * scale_y)
+        right = round(offset_x + (x + width) * scale_x)
+        bottom = round(offset_y + (y + height) * scale_y)
         return pygame.Rect(
             left,
             top,
@@ -86,13 +90,129 @@ class RenderProcessing:
             max(1, bottom - top),
         )
 
+    @staticmethod
+    def _font(size: int) -> pygame.font.Font:
+        return pygame.font.SysFont("meiryo", size)
+
+    @staticmethod
+    def _fit_text(font: pygame.font.Font, value: str, max_width: int) -> str:
+        if max_width <= 0:
+            return ""
+        if font.size(value)[0] <= max_width:
+            return value
+        clipped = value
+        while clipped and font.size(f"{clipped}…")[0] > max_width:
+            clipped = clipped[:-1]
+        return f"{clipped}…" if clipped else "…"
+
+    def _hud_layout(
+        self,
+        screen: pygame.Surface,
+        state: GameState,
+    ) -> tuple[pygame.Rect, int, int, int, bool]:
+        height = screen.get_height()
+        margin = min(self._appearance.hud_margin, max(0, height // 30))
+        padding = min(self._appearance.hud_padding, max(2, height // 60))
+        font_size = max(10, min(self._appearance.hud_font_size, max(10, height // 18)))
+        help_font_size = max(9, min(font_size - 2, max(9, height // 28)))
+        show_help = self._appearance.hud_show_help and state is GameState.READY
+        row_gap = max(2, padding // 2)
+        content_height = self._font(font_size).get_linesize() + 4
+        if show_help:
+            content_height += row_gap + self._font(help_font_size).get_linesize() * 2
+        band_height = min(
+            height,
+            margin * 2 + padding * 2 + content_height,
+        )
+        y = 0 if self._appearance.hud_placement == "top" else height - band_height
+        return pygame.Rect(0, y, screen.get_width(), band_height), margin, padding, help_font_size, show_help
+
+    def _render_hud(
+        self,
+        screen: pygame.Surface,
+        result: FrameResult,
+        panel: pygame.Rect,
+        margin: int,
+        padding: int,
+        help_font_size: int,
+        show_help: bool,
+    ) -> None:
+        pygame.draw.rect(screen, (24, 28, 38), panel)
+        width = panel.width
+        font_size = max(
+            10,
+            min(self._appearance.hud_font_size, max(10, screen.get_height() // 18)),
+        )
+        font = self._font(font_size)
+        score_font = self._font(min(self._appearance.score_font_size, max(12, font_size + 8)))
+        state_names = {
+            GameState.READY: "READY",
+            GameState.PLAYING: "PLAYING",
+            GameState.CLEAR: "CLEAR",
+            GameState.GAME_OVER: "GAME OVER",
+        }
+        state_label = state_names[result.state]
+        content_left = margin + padding
+        content_right = width - margin - padding
+        center_x = width // 2
+        state_font = self._font(font_size)
+        state_surface = state_font.render(state_label, True, self._appearance.text_rgb)
+        state_width = state_surface.get_width() + padding * 2
+        left_limit = max(0, center_x - state_width // 2 - content_left - padding)
+        right_limit = max(0, content_right - (center_x + state_width // 2 + padding))
+
+        stage_text = self._fit_text(font, self._stage_name, left_limit)
+        stage_surface = font.render(stage_text, True, self._appearance.text_rgb)
+        header_y = panel.y + margin + padding
+        screen.blit(stage_surface, (content_left, header_y))
+
+        if self._appearance.hud_show_state:
+            pill = pygame.Rect(
+                center_x - state_width // 2,
+                header_y - max(2, padding // 3),
+                state_width,
+                state_surface.get_height() + max(4, padding // 2),
+            )
+            pygame.draw.rect(screen, (65, 105, 150), pill, border_radius=8)
+            state_rect = state_surface.get_rect(center=pill.center)
+            screen.blit(state_surface, state_rect)
+
+        score = result.gameplay.score if result.gameplay is not None else 0
+        score_label = f"SCORE  {score}"
+        score_surface = score_font.render(
+            self._fit_text(score_font, score_label, right_limit),
+            True,
+            (255, 225, 150),
+        )
+        screen.blit(score_surface, (content_right - score_surface.get_width(), header_y))
+
+        if show_help:
+            help_font = self._font(help_font_size)
+            help_left = content_left
+            help_y = header_y + font.get_linesize() + max(2, padding // 2)
+            for text in (self._appearance.hud_start_help_text, self._appearance.hud_move_help_text):
+                fitted = self._fit_text(help_font, text, width - 2 * (margin + padding))
+                screen.blit(help_font.render(fitted, True, (185, 198, 216)), (help_left, help_y))
+                help_y += help_font.get_linesize()
+
     def render(self, screen: pygame.Surface, result: FrameResult) -> None:
         screen.fill(self._appearance.background_rgb)
-
+        panel, margin, padding, help_font_size, show_help = self._hud_layout(screen, result.state)
         gameplay = result.gameplay
+        playfield_rect = screen.get_rect()
+        if self._appearance.hud_placement == "top":
+            playfield_rect.top = panel.bottom
+        else:
+            playfield_rect.bottom = panel.top
+        playfield_rect.height = max(1, playfield_rect.height)
+
         if gameplay is not None:
-            scale_x = screen.get_width() / gameplay.playfield_width
-            scale_y = screen.get_height() / gameplay.playfield_height
+            scale = min(
+                playfield_rect.width / gameplay.playfield_width,
+                playfield_rect.height / gameplay.playfield_height,
+            )
+            offset_x = playfield_rect.x + (playfield_rect.width - gameplay.playfield_width * scale) / 2
+            offset_y = playfield_rect.y + (playfield_rect.height - gameplay.playfield_height * scale) / 2
 
             for block in gameplay.blocks:
                 rect = block.rect
@@ -101,8 +221,10 @@ class RenderProcessing:
                     rect.y,
                     rect.width,
                     rect.height,
-                    scale_x,
-                    scale_y,
+                    scale,
+                    scale,
+                    offset_x,
+                    offset_y,
                 )
                 if (
                     block.asset_id is not None
@@ -112,12 +234,7 @@ class RenderProcessing:
                     source = block.source_rect
                     tile = self._image_tile(
                         block.asset_id,
-                        pygame.Rect(
-                            source.x,
-                            source.y,
-                            source.width,
-                            source.height,
-                        ),
+                        pygame.Rect(source.x, source.y, source.width, source.height),
                         dest.width,
                         dest.height,
                     )
@@ -129,48 +246,35 @@ class RenderProcessing:
             pygame.draw.rect(
                 screen,
                 self._appearance.paddle_rgb,
-                pygame.Rect(
-                    round(paddle.x * scale_x),
-                    round(paddle.y * scale_y),
-                    max(1, round(paddle.width * scale_x)),
-                    max(1, round(paddle.height * scale_y)),
+                self._scaled_rect(
+                    paddle.x, paddle.y, paddle.width, paddle.height,
+                    scale, scale, offset_x, offset_y,
                 ),
             )
             for ball in gameplay.balls:
                 pygame.draw.ellipse(
                     screen,
                     self._appearance.ball_rgb,
-                    pygame.Rect(
-                        round(ball.x * scale_x),
-                        round(ball.y * scale_y),
-                        max(1, round(ball.size * scale_x)),
-                        max(1, round(ball.size * scale_y)),
+                    self._scaled_rect(
+                        ball.x, ball.y, ball.size, ball.size,
+                        scale, scale, offset_x, offset_y,
                     ),
                 )
 
-            score_font = pygame.font.Font(None, self._appearance.score_font_size)
-            score_text = score_font.render(
-                f"Score: {gameplay.score}",
-                True,
-                self._appearance.text_rgb,
-            )
-            screen.blit(score_text, (12, 10))
+        self._render_hud(screen, result, panel, margin, padding, help_font_size, show_help)
 
-        if result.state is not GameState.PLAYING:
-            font = pygame.font.Font(None, self._appearance.overlay_font_size)
-            label = {
-                GameState.READY: "Press Space / Enter to start",
-                GameState.CLEAR: "Clear - Press R to restart",
-                GameState.GAME_OVER: "Game Over - Press R to restart",
-            }.get(result.state)
-            if label:
-                text = font.render(label, True, self._appearance.text_rgb)
-                rect = text.get_rect(
-                    center=(
-                        screen.get_rect().centerx,
-                        round(screen.get_height() * self._appearance.overlay_center_y_ratio),
-                    )
+        if result.state in {GameState.CLEAR, GameState.GAME_OVER}:
+            font_size = min(self._appearance.overlay_font_size, max(14, screen.get_height() // 12))
+            font = self._font(font_size)
+            label = "CLEAR - Press R to restart" if result.state is GameState.CLEAR else "GAME OVER - Press R to restart"
+            label = self._fit_text(font, label, max(1, playfield_rect.width - margin * 2))
+            text = font.render(label, True, self._appearance.text_rgb)
+            rect = text.get_rect(
+                center=(
+                    playfield_rect.centerx,
+                    playfield_rect.top + round(playfield_rect.height * self._appearance.overlay_center_y_ratio),
                 )
-                screen.blit(text, rect)
+            )
+            screen.blit(text, rect)
 
         pygame.display.flip()

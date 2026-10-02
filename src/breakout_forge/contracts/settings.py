@@ -64,6 +64,14 @@ class AppearanceSettings:
     overlay_font_size: int
     score_font_size: int
     overlay_center_y_ratio: float = 0.68
+    hud_margin: int = 12
+    hud_padding: int = 10
+    hud_font_size: int = 22
+    hud_show_state: bool = True
+    hud_show_help: bool = True
+    hud_start_help_text: str = "SPACE / ENTER : Start"
+    hud_move_help_text: str = "A / D or ← / → : Move"
+    hud_placement: str = "top"
 
 
 @dataclass(frozen=True, slots=True)

@@ -69,6 +69,18 @@ def _non_negative_int(value: Any, name: str) -> int:
     return value
 
 
+def _boolean(value: Any, name: str) -> bool:
+    if not isinstance(value, bool):
+        raise SettingsError(f"{name} must be boolean")
+    return value
+
+
+def _non_empty_string(value: Any, name: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise SettingsError(f"{name} must be a non-empty string")
+    return value
+
+
 def _byte_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 255:
         raise SettingsError(f"{name} must be an integer from 0 to 255")
@@ -105,6 +117,10 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
     stage_size = _require_mapping(merged, "stage_size")
     standard_stage = _require_mapping(merged, "standard_stage")
     appearance = _require_mapping(merged, "appearance")
+    hud_value = appearance.get("hud", {})
+    if not isinstance(hud_value, dict):
+        raise SettingsError("appearance.hud must be an object")
+    hud = hud_value
     break_image = _require_mapping(merged, "break_image")
     break_image_split = _require_mapping(break_image, "split")
     playfield = _require_mapping(merged, "playfield")
@@ -133,6 +149,9 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
         raise SettingsError("appearance.overlay_center_y_ratio must be between 0 and 1")
     if direction_x == 0 and direction_y == 0:
         raise SettingsError("gameplay.ball_initial_direction must not be zero")
+    hud_placement = hud.get("placement", "top")
+    if not isinstance(hud_placement, str) or hud_placement not in {"top", "bottom"}:
+        raise SettingsError("appearance.hud.placement must be top or bottom")
 
     return ResolvedStageSettings(
         display=DisplaySettings(
@@ -188,6 +207,18 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
                 appearance.get("score_font_size"), "appearance.score_font_size"
             ),
             overlay_center_y_ratio=overlay_center_y_ratio,
+            hud_margin=_non_negative_int(hud.get("margin", 12), "appearance.hud.margin"),
+            hud_padding=_non_negative_int(hud.get("padding", 10), "appearance.hud.padding"),
+            hud_font_size=_positive_int(hud.get("font_size", 22), "appearance.hud.font_size"),
+            hud_show_state=_boolean(hud.get("show_state", True), "appearance.hud.show_state"),
+            hud_show_help=_boolean(hud.get("show_help", True), "appearance.hud.show_help"),
+            hud_start_help_text=_non_empty_string(
+                hud.get("start_help_text", "SPACE / ENTER : Start"), "appearance.hud.start_help_text"
+            ),
+            hud_move_help_text=_non_empty_string(
+                hud.get("move_help_text", "A / D or ← / → : Move"), "appearance.hud.move_help_text"
+            ),
+            hud_placement=hud_placement,
         ),
         break_image=BreakImageSettings(
             split=GridSettings(

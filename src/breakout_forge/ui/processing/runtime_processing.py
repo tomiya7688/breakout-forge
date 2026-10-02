@@ -22,6 +22,7 @@ class RuntimeProcessing:
         event_processing: EventProcessing | None = None,
         render_processing: RenderProcessing | None = None,
         prepared_assets: tuple[PreparedImageAsset, ...] = (),
+        stage_name: str = "Breakout Forge",
     ) -> None:
         self._messenger = messenger
         self._display_settings = display_settings
@@ -30,6 +31,7 @@ class RuntimeProcessing:
         self._render_processing = render_processing or RenderProcessing(
             appearance_settings,
             prepared_assets=prepared_assets,
+            stage_name=stage_name,
         )
 
     def run(self) -> int:

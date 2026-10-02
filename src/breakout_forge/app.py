@@ -112,5 +112,6 @@ def create_application(
         settings.display,
         settings.appearance,
         prepared_assets=prepared_assets,
+        stage_name=stage_name,
     )
     return UiCommander(runtime_processing)

@@ -4,6 +4,13 @@
     "display": {
       "width": 1280,
       "height": 720
+    },
+    "appearance": {
+      "hud": {
+        "placement": "top",
+        "show_state": true,
+        "show_help": true
+      }
     }
   }
 }

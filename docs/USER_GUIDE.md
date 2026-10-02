@@ -43,7 +43,7 @@ BreakoutForge.exe --stage layered_sample
 | クリア後・ゲームオーバー後にやり直す | R |
 | ゲームを終了する | ウィンドウを閉じる |
 
-画面左上にスコアが表示されます。クリアまたはゲームオーバー後に R キーを押すと、同じステージを最初からやり直します。
+画面上部または下部の HUD にステージ名、状態、スコアが表示されます。READY 中は開始方法とパドル操作も案内します。クリアまたはゲームオーバー後に R キーを押すと、同じステージを最初からやり直します。
 
 ### 自分用に表示やゲーム速度を変える
 
@@ -218,6 +218,11 @@ stages/
 | `playfield.fit` | 画像の表示方法 | `contain`、`cover`、`stretch` |
 | `appearance.*_rgb` | 背景・ブロック・パドル・ボール・文字の色 | `[赤, 緑, 青]`。各値0〜255 |
 | `appearance.overlay_font_size`, `score_font_size` | 画面メッセージとスコアの文字サイズ | 1以上の整数 |
+| `appearance.hud.margin`, `padding` | HUDの画面端からの余白、文字まわりの余白 | 0以上の整数 |
+| `appearance.hud.font_size` | ステージ名・状態表示の文字サイズ | 1以上の整数 |
+| `appearance.hud.show_state`, `show_help` | READY/PLAYING状態とREADY時の操作説明を表示するか | `true` または `false` |
+| `appearance.hud.start_help_text`, `move_help_text` | READY時に表示する開始・移動操作の説明 | 文字列 |
+| `appearance.hud.placement` | HUDを置く場所 | `top` または `bottom` |
 
 RGB の例: 赤は `[255, 0, 0]`、白は `[255, 255, 255]` です。`playfield.fit` の `contain` は全体を収め、`cover` は領域を覆い、`stretch` は領域いっぱいに引き伸ばします。すべての既定値は `config/common.json` で確認できます。
 

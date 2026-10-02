@@ -76,6 +76,16 @@
     ],
     "overlay_font_size": 36,
     "score_font_size": 28,
-    "overlay_center_y_ratio": 0.68
+    "overlay_center_y_ratio": 0.68,
+    "hud": {
+      "margin": 12,
+      "padding": 10,
+      "font_size": 22,
+      "show_state": true,
+      "show_help": true,
+      "start_help_text": "SPACE / ENTER : Start",
+      "move_help_text": "A / D or ← / → : Move",
+      "placement": "top"
+    }
   }
 }
