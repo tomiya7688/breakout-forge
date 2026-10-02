@@ -113,5 +113,6 @@ def create_application(
         settings.appearance,
         prepared_assets=prepared_assets,
         stage_name=stage_name,
+        impact_feedback_settings=settings.impact_feedback,
     )
     return UiCommander(runtime_processing)

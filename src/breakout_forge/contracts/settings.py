@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,6 +89,17 @@ class PlayfieldSettings:
 
 
 @dataclass(frozen=True, slots=True)
+class ImpactFeedbackSettings:
+    enabled: bool = True
+    hit_duration: float = 0.14
+    break_duration: float = 0.28
+    intensity: float = 0.72
+    show_hp: bool = True
+    show_layer_reveal: bool = True
+    show_cell_destroyed: bool = True
+
+
+@dataclass(frozen=True, slots=True)
 class ResolvedStageSettings:
     display: DisplaySettings
     gameplay: GameplaySettings
@@ -97,3 +108,4 @@ class ResolvedStageSettings:
     appearance: AppearanceSettings
     break_image: BreakImageSettings
     playfield: PlayfieldSettings
+    impact_feedback: ImpactFeedbackSettings = field(default_factory=ImpactFeedbackSettings)

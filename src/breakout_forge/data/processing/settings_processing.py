@@ -13,6 +13,7 @@ from breakout_forge.contracts.settings import (
     DisplaySettings,
     GameplaySettings,
     GridSettings,
+    ImpactFeedbackSettings,
     PlayfieldSettings,
     ResolvedStageSettings,
     SizeSettings,
@@ -55,6 +56,13 @@ def _number(value: Any, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise SettingsError(f"{name} must be a number")
     return float(value)
+
+
+def _non_negative_number(value: Any, name: str) -> float:
+    result = _number(value, name)
+    if result < 0:
+        raise SettingsError(f"{name} must be non-negative")
+    return result
 
 
 def _positive_int(value: Any, name: str) -> int:
@@ -117,6 +125,10 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
     stage_size = _require_mapping(merged, "stage_size")
     standard_stage = _require_mapping(merged, "standard_stage")
     appearance = _require_mapping(merged, "appearance")
+    impact_feedback_value = merged.get("feedback", {})
+    if not isinstance(impact_feedback_value, dict):
+        raise SettingsError("feedback must be an object")
+    impact_feedback = impact_feedback_value
     hud_value = appearance.get("hud", {})
     if not isinstance(hud_value, dict):
         raise SettingsError("appearance.hud must be an object")
@@ -149,6 +161,11 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
         raise SettingsError("appearance.overlay_center_y_ratio must be between 0 and 1")
     if direction_x == 0 and direction_y == 0:
         raise SettingsError("gameplay.ball_initial_direction must not be zero")
+    feedback_intensity = _number(
+        impact_feedback.get("intensity", 0.72), "feedback.intensity"
+    )
+    if not 0.0 <= feedback_intensity <= 1.0:
+        raise SettingsError("feedback.intensity must be between 0 and 1")
     hud_placement = hud.get("placement", "top")
     if not isinstance(hud_placement, str) or hud_placement not in {"top", "bottom"}:
         raise SettingsError("appearance.hud.placement must be top or bottom")
@@ -234,6 +251,23 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
             width=_positive_int(playfield.get("width"), "playfield.width"),
             height=_positive_int(playfield.get("height"), "playfield.height"),
             fit=fit,
+        ),
+        impact_feedback=ImpactFeedbackSettings(
+            enabled=_boolean(impact_feedback.get("enabled", True), "feedback.enabled"),
+            hit_duration=_non_negative_number(
+                impact_feedback.get("hit_duration", 0.14), "feedback.hit_duration"
+            ),
+            break_duration=_non_negative_number(
+                impact_feedback.get("break_duration", 0.28), "feedback.break_duration"
+            ),
+            intensity=feedback_intensity,
+            show_hp=_boolean(impact_feedback.get("show_hp", True), "feedback.show_hp"),
+            show_layer_reveal=_boolean(
+                impact_feedback.get("show_layer_reveal", True), "feedback.show_layer_reveal"
+            ),
+            show_cell_destroyed=_boolean(
+                impact_feedback.get("show_cell_destroyed", True), "feedback.show_cell_destroyed"
+            ),
         ),
     )
 

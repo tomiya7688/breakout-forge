@@ -5,7 +5,11 @@ from __future__ import annotations
 import pygame
 
 from breakout_forge.contracts.image_asset import PreparedImageAsset
-from breakout_forge.contracts.settings import AppearanceSettings, DisplaySettings
+from breakout_forge.contracts.settings import (
+    AppearanceSettings,
+    DisplaySettings,
+    ImpactFeedbackSettings,
+)
 from breakout_forge.ui.messenger import UiMessenger
 from breakout_forge.ui.processing.event_processing import EventProcessing
 from breakout_forge.ui.processing.render_processing import RenderProcessing
@@ -23,6 +27,7 @@ class RuntimeProcessing:
         render_processing: RenderProcessing | None = None,
         prepared_assets: tuple[PreparedImageAsset, ...] = (),
         stage_name: str = "Breakout Forge",
+        impact_feedback_settings: ImpactFeedbackSettings | None = None,
     ) -> None:
         self._messenger = messenger
         self._display_settings = display_settings
@@ -32,6 +37,7 @@ class RuntimeProcessing:
             appearance_settings,
             prepared_assets=prepared_assets,
             stage_name=stage_name,
+            impact_feedback_settings=impact_feedback_settings,
         )
 
     def run(self) -> int:
@@ -57,7 +63,7 @@ class RuntimeProcessing:
                     move_axis=frame_input.move_axis,
                 )
                 running = result.running
-                self._render_processing.render(screen, result)
+                self._render_processing.render(screen, result, delta_seconds)
 
             return 0
         finally:

@@ -36,6 +36,21 @@ class BlockSnapshot:
 
 
 @dataclass(frozen=True, slots=True)
+class ImpactFeedback:
+    """A short-lived visual description of one block impact."""
+
+    column: int
+    row: int
+    rect: RectSnapshot
+    hp_before: int | None
+    hp_after: int | None
+    damage_applied: int
+    layer_destroyed: bool
+    next_layer_revealed: bool
+    cell_destroyed: bool
+
+
+@dataclass(frozen=True, slots=True)
 class GameplaySnapshot:
     paddle: RectSnapshot
     balls: tuple[BallSnapshot, ...]

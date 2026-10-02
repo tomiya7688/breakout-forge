@@ -48,6 +48,15 @@
     "height": 600,
     "fit": "contain"
   },
+  "feedback": {
+    "enabled": true,
+    "hit_duration": 0.14,
+    "break_duration": 0.28,
+    "intensity": 0.72,
+    "show_hp": true,
+    "show_layer_reveal": true,
+    "show_cell_destroyed": true
+  },
   "appearance": {
     "background_rgb": [
       16,

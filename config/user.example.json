@@ -11,6 +11,10 @@
         "show_state": true,
         "show_help": true
       }
+    },
+    "feedback": {
+      "enabled": true,
+      "intensity": 0.72
     }
   }
 }

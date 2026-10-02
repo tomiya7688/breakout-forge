@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 from breakout_forge.contracts.frame import FrameRequest, FrameResult
+from breakout_forge.contracts.gameplay import ImpactFeedback
 from breakout_forge.contracts.game_state import GameState
 from breakout_forge.contracts.mod_event import ModEvent, ModEventName
 from breakout_forge.modding.api import ModApi
@@ -89,6 +90,7 @@ class FrameProcessing:
         if previous_state is GameState.READY and state is GameState.PLAYING:
             self._emit(ModEventName.GAME_START, {})
 
+        impact_feedback: tuple[ImpactFeedback, ...] = ()
         if self._paddle_ball_processing is not None:
             returning_to_ready = (
                 request.restart_requested
@@ -112,6 +114,37 @@ class FrameProcessing:
                 for _ in range(self._paddle_ball_processing.last_paddle_hits):
                     self._emit(ModEventName.BALL_HIT_PADDLE, {})
                 self._emit_collision_events()
+                impact_feedback = tuple(
+                    ImpactFeedback(
+                        column=collision.column,
+                        row=collision.row,
+                        rect=collision.rect,
+                        hp_before=collision.damage.hp_before if collision.damage else None,
+                        hp_after=collision.damage.hp_after if collision.damage else None,
+                        damage_applied=(
+                            collision.damage.damage_applied if collision.damage else 0
+                        ),
+                        layer_destroyed=(
+                            collision.damage.layer_destroyed if collision.damage else False
+                        ),
+                        next_layer_revealed=(
+                            collision.damage.layer_destroyed
+                            and not collision.damage.cell_empty
+                            if collision.damage
+                            else False
+                        ),
+                        cell_destroyed=(
+                            collision.damage.layer_destroyed and collision.damage.cell_empty
+                            if collision.damage
+                            else False
+                        ),
+                    )
+                    for collision in self._paddle_ball_processing.last_board_collisions
+                    if collision.collided
+                    and collision.column is not None
+                    and collision.row is not None
+                    and collision.rect is not None
+                )
 
                 if self._stage_processing is not None:
                     self._stage_processing.register_collisions(
@@ -143,4 +176,9 @@ class FrameProcessing:
         else:
             gameplay = None
 
-        return FrameResult(running=True, state=state, gameplay=gameplay)
+        return FrameResult(
+            running=True,
+            state=state,
+            gameplay=gameplay,
+            impact_feedback=impact_feedback,
+        )

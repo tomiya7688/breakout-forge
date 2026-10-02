@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from breakout_forge.contracts.layer_damage import LayerDamageResult
+from breakout_forge.contracts.gameplay import RectSnapshot
 from breakout_forge.process.model.board import Board, RectValue
 from breakout_forge.process.processing.layer_damage_processing import LayerDamageProcessing
 
@@ -26,6 +27,7 @@ class BoardCollisionResult:
     reflected_x: bool = False
     reflected_y: bool = False
     damage: LayerDamageResult | None = None
+    rect: RectSnapshot | None = None
 
 
 class BoardCollisionProcessing:
@@ -85,6 +87,12 @@ class BoardCollisionProcessing:
             reflected_x=reflect_x,
             reflected_y=reflect_y,
             damage=damage_result,
+            rect=RectSnapshot(
+                x=cell.rect.x,
+                y=cell.rect.y,
+                width=cell.rect.width,
+                height=cell.rect.height,
+            ),
         )
 
     @staticmethod

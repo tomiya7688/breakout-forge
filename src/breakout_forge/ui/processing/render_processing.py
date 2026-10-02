@@ -5,9 +5,10 @@ from __future__ import annotations
 import pygame
 
 from breakout_forge.contracts.frame import FrameResult
+from breakout_forge.contracts.gameplay import ImpactFeedback
 from breakout_forge.contracts.game_state import GameState
 from breakout_forge.contracts.image_asset import PreparedImageAsset
-from breakout_forge.contracts.settings import AppearanceSettings
+from breakout_forge.contracts.settings import AppearanceSettings, ImpactFeedbackSettings
 
 
 class RenderProcessing:
@@ -18,9 +19,14 @@ class RenderProcessing:
         appearance: AppearanceSettings,
         prepared_assets: tuple[PreparedImageAsset, ...] = (),
         stage_name: str = "Breakout Forge",
+        impact_feedback_settings: ImpactFeedbackSettings | None = None,
     ) -> None:
         self._appearance = appearance
         self._stage_name = stage_name
+        self._impact_feedback_settings = impact_feedback_settings or ImpactFeedbackSettings()
+        self._active_impacts: dict[
+            tuple[int, int], tuple[ImpactFeedback, float, float]
+        ] = {}
         self._assets = {asset.id: asset for asset in prepared_assets}
         self._surfaces: dict[str, pygame.Surface] = {}
         self._tile_cache: dict[
@@ -195,7 +201,89 @@ class RenderProcessing:
                 screen.blit(help_font.render(fitted, True, (185, 198, 216)), (help_left, help_y))
                 help_y += help_font.get_linesize()
 
-    def render(self, screen: pygame.Surface, result: FrameResult) -> None:
+    def _advance_impacts(
+        self,
+        feedback: tuple[ImpactFeedback, ...],
+        delta_seconds: float,
+    ) -> None:
+        if not self._impact_feedback_settings.enabled:
+            self._active_impacts.clear()
+            return
+
+        self._active_impacts = {
+            key: (impact, remaining - delta_seconds, duration)
+            for key, (impact, remaining, duration) in self._active_impacts.items()
+            if remaining - delta_seconds > 0
+        }
+        for impact in feedback:
+            duration = (
+                self._impact_feedback_settings.break_duration
+                if impact.layer_destroyed
+                else self._impact_feedback_settings.hit_duration
+            )
+            if duration <= 0 or self._impact_feedback_settings.intensity <= 0:
+                continue
+            self._active_impacts[(impact.column, impact.row)] = (impact, duration, duration)
+
+    def _render_impacts(
+        self,
+        screen: pygame.Surface,
+        scale: float,
+        offset_x: float,
+        offset_y: float,
+    ) -> None:
+        settings = self._impact_feedback_settings
+        if not settings.enabled or settings.intensity <= 0:
+            return
+        for impact, remaining, duration in self._active_impacts.values():
+            rect = self._scaled_rect(
+                impact.rect.x,
+                impact.rect.y,
+                impact.rect.width,
+                impact.rect.height,
+                scale,
+                scale,
+                offset_x,
+                offset_y,
+            )
+            progress = max(0.0, min(1.0, remaining / duration))
+            if impact.next_layer_revealed:
+                color = (80, 225, 255)
+                label = "NEXT LAYER" if settings.show_layer_reveal else None
+            elif impact.cell_destroyed:
+                color = (255, 205, 95)
+                label = "BREAK" if settings.show_cell_destroyed else None
+            else:
+                color = (255, 236, 145)
+                label = (
+                    f"HP {impact.hp_after}"
+                    if settings.show_hp and impact.hp_after is not None
+                    else None
+                )
+
+            alpha = round(145 * settings.intensity * progress)
+            if rect.width > 0 and rect.height > 0:
+                flash = pygame.Surface(rect.size, pygame.SRCALPHA)
+                flash.fill((*color, alpha))
+                screen.blit(flash, rect)
+                line_width = max(1, min(4, round(3 * settings.intensity)))
+                pygame.draw.rect(screen, color, rect, width=line_width, border_radius=2)
+
+                if label:
+                    font_size = max(9, min(16, rect.height // 2))
+                    font = self._font(font_size)
+                    fitted = self._fit_text(font, label, max(1, rect.width - 4))
+                    text = font.render(fitted, True, (18, 22, 30))
+                    text.set_alpha(alpha)
+                    screen.blit(text, text.get_rect(center=rect.center))
+
+    def render(
+        self,
+        screen: pygame.Surface,
+        result: FrameResult,
+        delta_seconds: float = 0.0,
+    ) -> None:
+        self._advance_impacts(result.impact_feedback, max(0.0, delta_seconds))
         screen.fill(self._appearance.background_rgb)
         panel, margin, padding, help_font_size, show_help = self._hud_layout(screen, result.state)
         gameplay = result.gameplay
@@ -241,6 +329,8 @@ class RenderProcessing:
                     screen.blit(tile, dest)
                 else:
                     pygame.draw.rect(screen, self._appearance.block_rgb, dest)
+
+            self._render_impacts(screen, scale, offset_x, offset_y)
 
             paddle = gameplay.paddle
             pygame.draw.rect(

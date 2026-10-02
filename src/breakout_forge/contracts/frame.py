@@ -6,7 +6,7 @@ Contracts contain transport data only and must not depend on pygame or persisten
 from dataclasses import dataclass
 
 from breakout_forge.contracts.game_state import GameState
-from breakout_forge.contracts.gameplay import GameplaySnapshot
+from breakout_forge.contracts.gameplay import GameplaySnapshot, ImpactFeedback
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,3 +26,4 @@ class FrameResult:
     running: bool = True
     state: GameState = GameState.READY
     gameplay: GameplaySnapshot | None = None
+    impact_feedback: tuple[ImpactFeedback, ...] = ()

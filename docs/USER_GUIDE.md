@@ -223,6 +223,9 @@ stages/
 | `appearance.hud.show_state`, `show_help` | READY/PLAYING状態とREADY時の操作説明を表示するか | `true` または `false` |
 | `appearance.hud.start_help_text`, `move_help_text` | READY時に表示する開始・移動操作の説明 | 文字列 |
 | `appearance.hud.placement` | HUDを置く場所 | `top` または `bottom` |
+| `feedback.enabled`, `intensity` | ブロック命中演出の有効化・強さ | `true`/`false`、強さは0〜1 |
+| `feedback.hit_duration`, `break_duration` | 通常命中・Layer破壊演出の表示時間（秒） | 0以上の数値 |
+| `feedback.show_hp`, `show_layer_reveal`, `show_cell_destroyed` | 残りHP・下層露出・セル破壊の表示 | `true` または `false` |
 
 RGB の例: 赤は `[255, 0, 0]`、白は `[255, 255, 255]` です。`playfield.fit` の `contain` は全体を収め、`cover` は領域を覆い、`stretch` は領域いっぱいに引き伸ばします。すべての既定値は `config/common.json` で確認できます。
 
