@@ -6,11 +6,13 @@ from breakout_forge.contracts.image_asset import PreparedImageAsset
 from breakout_forge.contracts.paths import ExternalPaths
 from breakout_forge.contracts.settings import BreakImageSettings
 from breakout_forge.contracts.stage import ResolvedStageDefinition, StageLayerDefinition
+from breakout_forge.contracts.stage_summary import StageSummary
 from breakout_forge.data.processing.image_processing import prepare_image_asset
 from breakout_forge.data.processing.mod_processing import load_and_register_mods
 from breakout_forge.data.processing.path_processing import require_file, resolve_external_paths
 from breakout_forge.modding.api import ModApi
 from breakout_forge.data.processing.stage_processing import load_stage_definition
+from breakout_forge.data.processing.stage_catalog_processing import load_stage_summaries
 
 
 class DataCommander:
@@ -23,6 +25,14 @@ class DataCommander:
         user_path: Path | None = None,
     ) -> ResolvedStageDefinition:
         return load_stage_definition(common_path, stage_path, user_path)
+
+    def list_stage_summaries(
+        self,
+        stages_dir: Path,
+        common_path: Path,
+        user_path: Path | None = None,
+    ) -> tuple[StageSummary, ...]:
+        return load_stage_summaries(stages_dir, common_path, user_path)
 
     def prepare_image(
         self,

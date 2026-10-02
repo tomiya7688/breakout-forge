@@ -128,10 +128,17 @@ def main(argv: list[str] | None = None) -> int:
         return _validate_stage(args.validate_stage)
     stage_path = args.stage
     if stage_path is None:
-        paths = DataMessenger(DataCommander()).resolve_paths()
-        stage_path = select_stage(paths.stages_dir)
-        if stage_path is None:
+        data = DataMessenger(DataCommander())
+        paths = data.resolve_paths()
+        stages = data.list_stage_summaries(
+            paths.stages_dir,
+            paths.common_settings,
+            paths.user_settings,
+        )
+        selected_stage_id = select_stage(stages)
+        if selected_stage_id is None:
             return 0
+        stage_path = paths.stage_json(selected_stage_id)
     return create_application(stage_path=stage_path).run()
 
 
