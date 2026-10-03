@@ -83,7 +83,7 @@ def _image_snapshot(root: Path, stage_id: str, *, break_top: bool = False):
         blocks=runtime.block_snapshots(),
         score=runtime.score,
     )
-    return stage.settings, gameplay, assets
+    return stage.settings, gameplay, assets, stage.name
 
 
 def _capture(
@@ -92,9 +92,14 @@ def _capture(
     settings,
     result: FrameResult,
     assets=(),
+    stage_name: str = "Breakout Forge",
 ) -> dict[str, object]:
     screen = pygame.display.set_mode((settings.display.width, settings.display.height))
-    renderer = RenderProcessing(settings.appearance, prepared_assets=tuple(assets))
+    renderer = RenderProcessing(
+        settings.appearance,
+        prepared_assets=tuple(assets),
+        stage_name=stage_name,
+    )
     renderer.render(screen, result)
     path = output / f"{name}.png"
     pygame.image.save(screen, path)
@@ -122,6 +127,7 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                 "01-ready",
                 settings,
                 FrameResult(state=GameState.READY, gameplay=gameplay),
+                stage_name="Standard Sample",
             )
         )
         screenshots.append(
@@ -130,6 +136,7 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                 "02-standard-start",
                 settings,
                 FrameResult(state=GameState.PLAYING, gameplay=gameplay),
+                stage_name="Standard Sample",
             )
         )
 
@@ -141,6 +148,7 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                 "03-standard-playing",
                 settings,
                 FrameResult(state=GameState.PLAYING, gameplay=playing_gameplay),
+                stage_name="Standard Sample",
             )
         )
         screenshots.append(
@@ -152,6 +160,7 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                     state=GameState.CLEAR,
                     gameplay=replace(gameplay, blocks=()),
                 ),
+                stage_name="Standard Sample",
             )
         )
         screenshots.append(
@@ -163,10 +172,11 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                     state=GameState.GAME_OVER,
                     gameplay=replace(gameplay, balls=()),
                 ),
+                stage_name="Standard Sample",
             )
         )
 
-        image_settings, image_gameplay, image_assets = _image_snapshot(root, "sample")
+        image_settings, image_gameplay, image_assets, image_name = _image_snapshot(root, "sample")
         screenshots.append(
             _capture(
                 output,
@@ -174,10 +184,11 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                 image_settings,
                 FrameResult(state=GameState.PLAYING, gameplay=image_gameplay),
                 image_assets,
+                image_name,
             )
         )
 
-        remove_settings, remove_gameplay, remove_assets = _image_snapshot(
+        remove_settings, remove_gameplay, remove_assets, remove_name = _image_snapshot(
             root,
             "remove_background_sample",
         )
@@ -188,10 +199,11 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                 remove_settings,
                 FrameResult(state=GameState.PLAYING, gameplay=remove_gameplay),
                 remove_assets,
+                remove_name,
             )
         )
 
-        layered_settings, layered_gameplay, layered_assets = _image_snapshot(
+        layered_settings, layered_gameplay, layered_assets, layered_name = _image_snapshot(
             root,
             "layered_sample",
         )
@@ -202,10 +214,11 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                 layered_settings,
                 FrameResult(state=GameState.PLAYING, gameplay=layered_gameplay),
                 layered_assets,
+                layered_name,
             )
         )
 
-        broken_settings, broken_gameplay, broken_assets = _image_snapshot(
+        broken_settings, broken_gameplay, broken_assets, broken_name = _image_snapshot(
             root,
             "layered_sample",
             break_top=True,
@@ -217,6 +230,7 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
                 broken_settings,
                 FrameResult(state=GameState.PLAYING, gameplay=broken_gameplay),
                 broken_assets,
+                broken_name,
             )
         )
     finally:

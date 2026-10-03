@@ -236,6 +236,34 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
                 hud.get("move_help_text", "A / D or ← / → : Move"), "appearance.hud.move_help_text"
             ),
             hud_placement=hud_placement,
+            result_panel_width=_positive_int(
+                appearance.get("result_panel_width", 520),
+                "appearance.result_panel_width",
+            ),
+            result_panel_height=_positive_int(
+                appearance.get("result_panel_height", 250),
+                "appearance.result_panel_height",
+            ),
+            result_panel_opacity=_byte_int(
+                appearance.get("result_panel_opacity", 232),
+                "appearance.result_panel_opacity",
+            ),
+            result_clear_title=_non_empty_string(
+                appearance.get("result_clear_title", "STAGE CLEAR"),
+                "appearance.result_clear_title",
+            ),
+            result_game_over_title=_non_empty_string(
+                appearance.get("result_game_over_title", "GAME OVER"),
+                "appearance.result_game_over_title",
+            ),
+            result_retry_text=_non_empty_string(
+                appearance.get("result_retry_text", "R : Retry"),
+                "appearance.result_retry_text",
+            ),
+            result_stage_select_text=_non_empty_string(
+                appearance.get("result_stage_select_text", "ESC / B : Stage Select"),
+                "appearance.result_stage_select_text",
+            ),
         ),
         break_image=BreakImageSettings(
             split=GridSettings(

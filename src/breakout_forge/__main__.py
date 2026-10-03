@@ -126,10 +126,12 @@ def main(argv: list[str] | None = None) -> int:
         return _release_probe(args.release_probe)
     if args.validate_stage is not None:
         return _validate_stage(args.validate_stage)
-    stage_path = args.stage
-    if stage_path is None:
-        data = DataMessenger(DataCommander())
-        paths = data.resolve_paths()
+    if args.stage is not None:
+        return create_application(stage_path=args.stage).run()
+
+    data = DataMessenger(DataCommander())
+    paths = data.resolve_paths()
+    while True:
         stages = data.list_stage_summaries(
             paths.stages_dir,
             paths.common_settings,
@@ -139,7 +141,8 @@ def main(argv: list[str] | None = None) -> int:
         if selected_stage_id is None:
             return 0
         stage_path = paths.stage_json(selected_stage_id)
-    return create_application(stage_path=stage_path).run()
+        if create_application(stage_path=stage_path).run() != 1:
+            return 0
 
 
 if __name__ == "__main__":

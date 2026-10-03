@@ -354,17 +354,50 @@ class RenderProcessing:
         self._render_hud(screen, result, panel, margin, padding, help_font_size, show_help)
 
         if result.state in {GameState.CLEAR, GameState.GAME_OVER}:
-            font_size = min(self._appearance.overlay_font_size, max(14, screen.get_height() // 12))
-            font = self._font(font_size)
-            label = "CLEAR - Press R to restart" if result.state is GameState.CLEAR else "GAME OVER - Press R to restart"
-            label = self._fit_text(font, label, max(1, playfield_rect.width - margin * 2))
-            text = font.render(label, True, self._appearance.text_rgb)
-            rect = text.get_rect(
-                center=(
-                    playfield_rect.centerx,
-                    playfield_rect.top + round(playfield_rect.height * self._appearance.overlay_center_y_ratio),
-                )
+            panel_width = min(
+                playfield_rect.width - margin * 2,
+                self._appearance.result_panel_width,
             )
-            screen.blit(text, rect)
+            panel_height = min(
+                playfield_rect.height - margin * 2,
+                self._appearance.result_panel_height,
+            )
+            panel = pygame.Rect(0, 0, max(1, panel_width), max(1, panel_height))
+            panel.center = (
+                playfield_rect.centerx,
+                playfield_rect.top + round(
+                    playfield_rect.height * self._appearance.overlay_center_y_ratio
+                ),
+            )
+            shade = pygame.Surface(panel.size, pygame.SRCALPHA)
+            shade.fill((15, 20, 30, self._appearance.result_panel_opacity))
+            screen.blit(shade, panel)
+            accent = (125, 220, 145) if result.state is GameState.CLEAR else (245, 145, 125)
+            pygame.draw.rect(screen, accent, panel, width=3, border_radius=12)
+
+            title_size = min(self._appearance.overlay_font_size, max(18, panel.height // 5))
+            title_font = self._font(title_size)
+            detail_font = self._font(max(12, min(22, title_size // 2)))
+            title = (
+                self._appearance.result_clear_title
+                if result.state is GameState.CLEAR
+                else self._appearance.result_game_over_title
+            )
+            title_surface = title_font.render(title, True, accent)
+            screen.blit(title_surface, title_surface.get_rect(center=(panel.centerx, panel.y + panel.height // 4)))
+            score = result.gameplay.score if result.gameplay is not None else 0
+            details = (
+                self._stage_name,
+                f"FINAL SCORE  {score}",
+                self._appearance.result_retry_text,
+                self._appearance.result_stage_select_text,
+            )
+            line_y = panel.y + panel.height // 2 - detail_font.get_linesize() // 2
+            for index, value in enumerate(details):
+                fitted = self._fit_text(detail_font, value, panel.width - 32)
+                color = (255, 225, 150) if index == 1 else self._appearance.text_rgb
+                text_surface = detail_font.render(fitted, True, color)
+                screen.blit(text_surface, text_surface.get_rect(center=(panel.centerx, line_y)))
+                line_y += detail_font.get_linesize() + 2
 
         pygame.display.flip()

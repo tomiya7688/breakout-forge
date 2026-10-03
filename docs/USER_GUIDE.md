@@ -223,6 +223,10 @@ stages/
 | `appearance.hud.show_state`, `show_help` | READY/PLAYING状態とREADY時の操作説明を表示するか | `true` または `false` |
 | `appearance.hud.start_help_text`, `move_help_text` | READY時に表示する開始・移動操作の説明 | 文字列 |
 | `appearance.hud.placement` | HUDを置く場所 | `top` または `bottom` |
+| `appearance.result_panel_width`, `result_panel_height` | CLEAR / GAME OVER パネルの最大サイズ | 正の整数（playfield内へ自動で縮小） |
+| `appearance.result_panel_opacity` | 結果パネルの不透明度 | 0〜255 |
+| `appearance.result_clear_title`, `result_game_over_title` | 結果見出し | 文字列 |
+| `appearance.result_retry_text`, `result_stage_select_text` | 再挑戦・ステージ選択の操作案内 | 文字列 |
 | `feedback.enabled`, `intensity` | ブロック命中演出の有効化・強さ | `true`/`false`、強さは0〜1 |
 | `feedback.hit_duration`, `break_duration` | 通常命中・Layer破壊演出の表示時間（秒） | 0以上の数値 |
 | `feedback.show_hp`, `show_layer_reveal`, `show_cell_destroyed` | 残りHP・下層露出・セル破壊の表示 | `true` または `false` |

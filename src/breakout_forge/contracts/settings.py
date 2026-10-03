@@ -72,6 +72,13 @@ class AppearanceSettings:
     hud_start_help_text: str = "SPACE / ENTER : Start"
     hud_move_help_text: str = "A / D or ← / → : Move"
     hud_placement: str = "top"
+    result_panel_width: int = 520
+    result_panel_height: int = 250
+    result_panel_opacity: int = 232
+    result_clear_title: str = "STAGE CLEAR"
+    result_game_over_title: str = "GAME OVER"
+    result_retry_text: str = "R : Retry"
+    result_stage_select_text: str = "ESC / B : Stage Select"
 
 
 @dataclass(frozen=True, slots=True)

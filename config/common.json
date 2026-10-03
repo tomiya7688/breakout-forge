@@ -95,6 +95,13 @@
       "start_help_text": "SPACE / ENTER : Start",
       "move_help_text": "A / D or ← / → : Move",
       "placement": "top"
-    }
+    },
+    "result_panel_width": 520,
+    "result_panel_height": 250,
+    "result_panel_opacity": 232,
+    "result_clear_title": "STAGE CLEAR",
+    "result_game_over_title": "GAME OVER",
+    "result_retry_text": "R : Retry",
+    "result_stage_select_text": "ESC / B : Stage Select"
   }
 }

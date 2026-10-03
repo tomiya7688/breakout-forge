@@ -5,6 +5,7 @@ from __future__ import annotations
 import pygame
 
 from breakout_forge.contracts.image_asset import PreparedImageAsset
+from breakout_forge.contracts.game_state import GameState
 from breakout_forge.contracts.settings import (
     AppearanceSettings,
     DisplaySettings,
@@ -49,11 +50,14 @@ class RuntimeProcessing:
             pygame.display.set_caption(self._display_settings.title)
             clock = pygame.time.Clock()
             running = True
+            state = GameState.READY
 
             while running:
-                frame_input = self._event_processing.poll()
+                frame_input = self._event_processing.poll(state)
                 if frame_input.quit_requested:
                     break
+                if frame_input.stage_select_requested:
+                    return 1
 
                 delta_seconds = clock.tick(self._display_settings.fps) / 1000.0
                 result = self._messenger.update_frame(
@@ -63,6 +67,7 @@ class RuntimeProcessing:
                     move_axis=frame_input.move_axis,
                 )
                 running = result.running
+                state = result.state
                 self._render_processing.render(screen, result, delta_seconds)
 
             return 0
