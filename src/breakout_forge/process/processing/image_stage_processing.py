@@ -20,6 +20,10 @@ from breakout_forge.process.model.board import (
 from breakout_forge.process.processing.collision import BoardCollisionResult
 
 
+# {
+#   Responsibility: [ImageStageProcessing: Build a destructible Board from one or more prepared source images]
+#   Fields: [[]]
+# }
 class ImageStageProcessing:
     """Build a destructible Board from one or more prepared source images.
 
@@ -28,6 +32,12 @@ class ImageStageProcessing:
     (column, row) share one destination Cell.
     """
 
+    # {
+    #   Responsibility: [__init__: Handle init.]
+    #   Action: [1: Handle init.]
+    #   Param: [self: Processing instance. stage: Input stage. layers: Input layers. assets: Input assets. playfield: Input playfield. target_area: Input target area.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         stage: ResolvedStageDefinition,
@@ -63,14 +73,32 @@ class ImageStageProcessing:
         self._board: Board
         self.reset()
 
+    # {
+    #   Responsibility: [board: Handle board.]
+    #   Action: [1: Handle board.]
+    #   Param: [self: Processing instance.]
+    #   Return: [Board]
+    # }
     @property
     def board(self) -> Board:
         return self._board
 
+    # {
+    #   Responsibility: [score: Handle score.]
+    #   Action: [1: Handle score.]
+    #   Param: [self: Processing instance.]
+    #   Return: [int]
+    # }
     @property
     def score(self) -> int:
         return self._score
 
+    # {
+    #   Responsibility: [_available_rect: Handle available rect.]
+    #   Action: [1: Handle available rect.]
+    #   Param: [self: Processing instance.]
+    #   Return: [RectValue]
+    # }
     def _available_rect(self) -> RectValue:
         width = float(
             self._playfield.width
@@ -87,6 +115,12 @@ class ImageStageProcessing:
             height=height,
         )
 
+    # {
+    #   Responsibility: [_destination_rect_for: Handle destination rect for.]
+    #   Action: [1: Handle destination rect for.]
+    #   Param: [self: Processing instance. asset: Input asset.]
+    #   Return: [RectValue]
+    # }
     def _destination_rect_for(self, asset: PreparedImageAsset) -> RectValue:
         available = self._available_rect()
         fit = self._stage.settings.playfield.fit
@@ -118,6 +152,12 @@ class ImageStageProcessing:
             height=height,
         )
 
+    # {
+    #   Responsibility: [_shared_cell_rect: Handle shared cell rect.]
+    #   Action: [1: Handle shared cell rect.]
+    #   Param: [self: Processing instance. column: Input column. row: Input row.]
+    #   Return: [RectValue]
+    # }
     def _shared_cell_rect(self, column: int, row: int) -> RectValue:
         split = self._stage.settings.break_image.split
         destination = self._destination
@@ -127,6 +167,12 @@ class ImageStageProcessing:
         y1 = destination.y + destination.height * (row + 1) / split.rows
         return RectValue(x=x0, y=y0, width=x1 - x0, height=y1 - y0)
 
+    # {
+    #   Responsibility: [_source_rect: Handle source rect.]
+    #   Action: [1: Handle source rect.]
+    #   Param: [self: Processing instance. asset: Input asset. column: Input column. row: Input row.]
+    #   Return: [SourceRectValue]
+    # }
     def _source_rect(
         self,
         asset: PreparedImageAsset,
@@ -145,6 +191,12 @@ class ImageStageProcessing:
             height=y1 - y0,
         )
 
+    # {
+    #   Responsibility: [reset: Handle reset.]
+    #   Action: [1: Handle reset.]
+    #   Param: [self: Processing instance.]
+    #   Return: [Board]
+    # }
     def reset(self) -> Board:
         split = self._stage.settings.break_image.split
         cells: list[BlockCell] = []
@@ -183,6 +235,12 @@ class ImageStageProcessing:
         self._score = 0
         return self._board
 
+    # {
+    #   Responsibility: [register_collisions: Handle register collisions.]
+    #   Action: [1: Handle register collisions.]
+    #   Param: [self: Processing instance. collisions: Input collisions.]
+    #   Return: [None]
+    # }
     def register_collisions(
         self,
         collisions: tuple[BoardCollisionResult, ...],
@@ -192,10 +250,22 @@ class ImageStageProcessing:
             if damage is not None and damage.layer_destroyed:
                 self._score += self._stage.settings.standard_stage.score_per_layer
 
+    # {
+    #   Responsibility: [cleared: Handle cleared.]
+    #   Action: [1: Handle cleared.]
+    #   Param: [self: Processing instance.]
+    #   Return: [bool]
+    # }
     @property
     def cleared(self) -> bool:
         return self._board.empty
 
+    # {
+    #   Responsibility: [block_snapshots: Handle block snapshots.]
+    #   Action: [1: Handle block snapshots.]
+    #   Param: [self: Processing instance.]
+    #   Return: [tuple[BlockSnapshot, ...]]
+    # }
     def block_snapshots(self) -> tuple[BlockSnapshot, ...]:
         snapshots: list[BlockSnapshot] = []
         for cell in self._board.non_empty_cells():

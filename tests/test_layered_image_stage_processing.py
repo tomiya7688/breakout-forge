@@ -20,6 +20,12 @@ from breakout_forge.process.processing.image_stage_processing import ImageStageP
 from breakout_forge.process.processing.layer_damage_processing import LayerDamageProcessing
 
 
+# {
+#   Responsibility: [_settings: Handle settings.]
+#   Action: [1: Handle settings.]
+#   Param: [[]]
+#   Return: [ResolvedStageSettings]
+# }
 def _settings() -> ResolvedStageSettings:
     return ResolvedStageSettings(
         display=DisplaySettings(width=800, height=600, fps=60, title="Test"),
@@ -61,6 +67,12 @@ def _settings() -> ResolvedStageSettings:
     )
 
 
+# {
+#   Responsibility: [_layer: Handle layer.]
+#   Action: [1: Handle layer.]
+#   Param: [layer_id: Input layer id. hp: Input hp.]
+#   Return: [StageLayerDefinition]
+# }
 def _layer(layer_id: str, hp: int = 1) -> StageLayerDefinition:
     return StageLayerDefinition(
         id=layer_id,
@@ -72,6 +84,12 @@ def _layer(layer_id: str, hp: int = 1) -> StageLayerDefinition:
     )
 
 
+# {
+#   Responsibility: [test_layers_are_stacked_bottom_to_top_and_top_is_visible: Verify that layers are stacked bottom to top and top is visible.]
+#   Action: [1: Verify that layers are stacked bottom to top and top is visible.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_layers_are_stacked_bottom_to_top_and_top_is_visible() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -112,6 +130,12 @@ def test_layers_are_stacked_bottom_to_top_and_top_is_visible() -> None:
     assert runtime.block_snapshots()[0].asset_id == "top"
 
 
+# {
+#   Responsibility: [test_hp_top_layer_reveals_lower_layer_only_after_destroyed: Verify that hp top layer reveals lower layer only after destroyed.]
+#   Action: [1: Verify that hp top layer reveals lower layer only after destroyed.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_hp_top_layer_reveals_lower_layer_only_after_destroyed() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -160,6 +184,12 @@ def test_hp_top_layer_reveals_lower_layer_only_after_destroyed() -> None:
     assert snapshot.asset_id == "bottom"
 
 
+# {
+#   Responsibility: [test_empty_top_tile_exposes_lower_from_start: Verify that empty top tile exposes lower from start.]
+#   Action: [1: Verify that empty top tile exposes lower from start.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_empty_top_tile_exposes_lower_from_start() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -198,6 +228,12 @@ def test_empty_top_tile_exposes_lower_from_start() -> None:
     assert runtime.board.cell_at(1, 0).top_visible_layer().asset_id == "top"
 
 
+# {
+#   Responsibility: [test_different_resolution_same_aspect_ratio_is_allowed: Verify that different resolution same aspect ratio is allowed.]
+#   Action: [1: Verify that different resolution same aspect ratio is allowed.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_different_resolution_same_aspect_ratio_is_allowed() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -239,6 +275,12 @@ def test_different_resolution_same_aspect_ratio_is_allowed() -> None:
     assert top_source.width == 10
 
 
+# {
+#   Responsibility: [test_different_aspect_ratio_is_rejected: Verify that different aspect ratio is rejected.]
+#   Action: [1: Verify that different aspect ratio is rejected.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_different_aspect_ratio_is_rejected() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -276,6 +318,12 @@ def test_different_aspect_ratio_is_rejected() -> None:
         )
 
 
+# {
+#   Responsibility: [test_reset_restores_all_layers_and_hp: Verify that reset restores all layers and hp.]
+#   Action: [1: Verify that reset restores all layers and hp.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_reset_restores_all_layers_and_hp() -> None:
     settings = _settings()
     bottom = _layer("bottom")

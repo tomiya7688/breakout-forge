@@ -18,6 +18,12 @@ from breakout_forge.process.processing.image_stage_processing import ImageStageP
 from breakout_forge.process.processing.layer_damage_processing import LayerDamageProcessing
 
 
+# {
+#   Responsibility: [_stage: Handle stage.]
+#   Action: [1: Handle stage.]
+#   Param: [[]]
+#   Return: [ResolvedStageDefinition]
+# }
 def _stage() -> ResolvedStageDefinition:
     settings = ResolvedStageSettings(
         display=DisplaySettings(width=800, height=600, fps=60, title="Test"),
@@ -74,6 +80,12 @@ def _stage() -> ResolvedStageDefinition:
     )
 
 
+# {
+#   Responsibility: [test_image_split_is_independent_from_stage_size: Verify that image split is independent from stage size.]
+#   Action: [1: Verify that image split is independent from stage size.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_image_split_is_independent_from_stage_size() -> None:
     stage = _stage()
     layer = stage.layers[0]
@@ -105,6 +117,12 @@ def test_image_split_is_independent_from_stage_size() -> None:
     assert right.top_layer().source_rect.width == 4
 
 
+# {
+#   Responsibility: [test_contain_preserves_source_aspect_ratio: Verify that contain preserves source aspect ratio.]
+#   Action: [1: Verify that contain preserves source aspect ratio.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_contain_preserves_source_aspect_ratio() -> None:
     stage = _stage()
     layer = stage.layers[0]
@@ -134,6 +152,12 @@ def test_contain_preserves_source_aspect_ratio() -> None:
     assert right.width == 80.0
 
 
+# {
+#   Responsibility: [test_destroyed_image_tile_disappears_from_render_snapshot: Verify that destroyed image tile disappears from render snapshot.]
+#   Action: [1: Verify that destroyed image tile disappears from render snapshot.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_destroyed_image_tile_disappears_from_render_snapshot() -> None:
     stage = _stage()
     layer = stage.layers[0]
@@ -162,6 +186,12 @@ def test_destroyed_image_tile_disappears_from_render_snapshot() -> None:
     assert snapshots[0].source_rect.x == 4
 
 
+# {
+#   Responsibility: [test_background_removed_empty_tiles_create_empty_board_cells: Verify that background removed empty tiles create empty board cells.]
+#   Action: [1: Verify that background removed empty tiles create empty board cells.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_background_removed_empty_tiles_create_empty_board_cells() -> None:
     stage = _stage()
     layer = stage.layers[0]

@@ -12,9 +12,19 @@ from breakout_forge.process.processing.stage_runtime import StageRuntime
 from breakout_forge.process.processing.state_processing import StateProcessing
 
 
+# {
+#   Responsibility: [FrameProcessing: Coordinate process-layer work for one frame]
+#   Fields: [[]]
+# }
 class FrameProcessing:
     """Coordinate process-layer work for one frame."""
 
+    # {
+    #   Responsibility: [__init__: Handle init.]
+    #   Action: [1: Handle init.]
+    #   Param: [self: Processing instance. state_processing: Input state processing. paddle_ball_processing: Input paddle ball processing. stage_processing: Input stage processing. mod_api: Input mod api.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         state_processing: StateProcessing | None = None,
@@ -27,20 +37,44 @@ class FrameProcessing:
         self._stage_processing = stage_processing
         self._mod_api = mod_api
 
+    # {
+    #   Responsibility: [state_processing: Handle state processing.]
+    #   Action: [1: Handle state processing.]
+    #   Param: [self: Processing instance.]
+    #   Return: [StateProcessing]
+    # }
     @property
     def state_processing(self) -> StateProcessing:
         return self._state_processing
 
+    # {
+    #   Responsibility: [emit_stage_loaded: Handle emit stage loaded.]
+    #   Action: [1: Handle emit stage loaded.]
+    #   Param: [self: Processing instance. stage_id: Input stage id. stage_name: Input stage name.]
+    #   Return: [None]
+    # }
     def emit_stage_loaded(self, stage_id: str, stage_name: str) -> None:
         self._emit(
             ModEventName.STAGE_LOADED,
             {"stage_id": stage_id, "stage_name": stage_name},
         )
 
+    # {
+    #   Responsibility: [_emit: Handle emit.]
+    #   Action: [1: Handle emit.]
+    #   Param: [self: Processing instance. name: Input name. data: Input data.]
+    #   Return: [None]
+    # }
     def _emit(self, name: ModEventName, data: dict[str, object]) -> None:
         if self._mod_api is not None:
             self._mod_api.emit(ModEvent(name=name, data=data))
 
+    # {
+    #   Responsibility: [_emit_collision_events: Handle emit collision events.]
+    #   Action: [1: Handle emit collision events.]
+    #   Param: [self: Processing instance.]
+    #   Return: [None]
+    # }
     def _emit_collision_events(self) -> None:
         if self._paddle_ball_processing is None:
             return
@@ -78,6 +112,12 @@ class FrameProcessing:
                     },
                 )
 
+    # {
+    #   Responsibility: [execute: Handle execute.]
+    #   Action: [1: Handle execute.]
+    #   Param: [self: Processing instance. request: Input request.]
+    #   Return: [FrameResult]
+    # }
     def execute(self, request: FrameRequest) -> FrameResult:
         if request.delta_seconds < 0:
             raise ValueError("delta_seconds must be non-negative")

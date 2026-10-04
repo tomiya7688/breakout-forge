@@ -8,6 +8,12 @@ from breakout_forge.process.model.board import BlockLayer, Board
 from breakout_forge.process.processing.paddle_ball_processing import PaddleBallProcessing
 
 
+# {
+#   Responsibility: [_processing: Handle processing.]
+#   Action: [1: Handle processing.]
+#   Param: [board: Input board.]
+#   Return: [PaddleBallProcessing]
+# }
 def _processing(board: Board | None = None) -> PaddleBallProcessing:
     return PaddleBallProcessing(
         GameplaySettings(
@@ -23,6 +29,12 @@ def _processing(board: Board | None = None) -> PaddleBallProcessing:
     )
 
 
+# {
+#   Responsibility: [test_paddle_moves_and_is_clamped_to_playfield: Verify that paddle moves and is clamped to playfield.]
+#   Action: [1: Verify that paddle moves and is clamped to playfield.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_paddle_moves_and_is_clamped_to_playfield() -> None:
     processing = _processing()
 
@@ -32,6 +44,12 @@ def test_paddle_moves_and_is_clamped_to_playfield() -> None:
     assert snapshot.paddle.x == 320.0
 
 
+# {
+#   Responsibility: [test_ball_moves_while_playing_update_runs: Verify that ball moves while playing update runs.]
+#   Action: [1: Verify that ball moves while playing update runs.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_ball_moves_while_playing_update_runs() -> None:
     processing = _processing()
     before = processing.snapshot().balls[0]
@@ -42,6 +60,12 @@ def test_ball_moves_while_playing_update_runs() -> None:
     assert (after.x, after.y) != (before.x, before.y)
 
 
+# {
+#   Responsibility: [test_reset_restores_ball_and_paddle: Verify that reset restores ball and paddle.]
+#   Action: [1: Verify that reset restores ball and paddle.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_reset_restores_ball_and_paddle() -> None:
     processing = _processing()
     initial = processing.snapshot()
@@ -52,6 +76,12 @@ def test_reset_restores_ball_and_paddle() -> None:
     assert processing.snapshot() == initial
 
 
+# {
+#   Responsibility: [test_update_routes_ball_collision_damage_to_board: Verify that update routes ball collision damage to board.]
+#   Action: [1: Verify that update routes ball collision damage to board.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_update_routes_ball_collision_damage_to_board() -> None:
     board = Board.create_grid(
         columns=1,

@@ -15,6 +15,12 @@ from breakout_forge.process.processing.paddle_ball_processing import PaddleBallP
 from breakout_forge.process.processing.standard_stage_processing import StandardStageProcessing
 
 
+# {
+#   Responsibility: [_stage: Handle stage.]
+#   Action: [1: Handle stage.]
+#   Param: [columns: Input columns. rows: Input rows. block_hp: Input block hp. score_per_layer: Input score per layer.]
+#   Return: [StandardStageProcessing]
+# }
 def _stage(
     *,
     columns: int = 2,
@@ -38,6 +44,12 @@ def _stage(
     )
 
 
+# {
+#   Responsibility: [test_standard_stage_builds_board_from_stage_size: Verify that standard stage builds board from stage size.]
+#   Action: [1: Verify that standard stage builds board from stage size.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_standard_stage_builds_board_from_stage_size() -> None:
     stage = _stage(columns=3, rows=4, block_hp=2)
 
@@ -50,6 +62,12 @@ def test_standard_stage_builds_board_from_stage_size() -> None:
     )
 
 
+# {
+#   Responsibility: [test_destroyed_layer_adds_score: Verify that destroyed layer adds score.]
+#   Action: [1: Verify that destroyed layer adds score.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_destroyed_layer_adds_score() -> None:
     stage = _stage(score_per_layer=250)
 
@@ -78,6 +96,12 @@ def test_destroyed_layer_adds_score() -> None:
     assert stage.score == 250
 
 
+# {
+#   Responsibility: [test_reset_restores_blocks_and_score: Verify that reset restores blocks and score.]
+#   Action: [1: Verify that reset restores blocks and score.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_reset_restores_blocks_and_score() -> None:
     stage = _stage(columns=1, rows=1)
     cell = stage.board.cell_at(0, 0)
@@ -116,6 +140,12 @@ def test_reset_restores_blocks_and_score() -> None:
     assert stage.board.cell_at(0, 0).top_layer().hp == 1
 
 
+# {
+#   Responsibility: [test_frame_clear_and_restart_rebuild_standard_stage: Verify that frame clear and restart rebuild standard stage.]
+#   Action: [1: Verify that frame clear and restart rebuild standard stage.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_frame_clear_and_restart_rebuild_standard_stage() -> None:
     playfield = PlayfieldSettings(width=400, height=300, fit="contain")
     stage = StandardStageProcessing(

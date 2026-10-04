@@ -12,9 +12,19 @@ from breakout_forge.process.model.board import BlockCell, BlockLayer, Board, Rec
 from breakout_forge.process.processing.collision import BoardCollisionResult
 
 
+# {
+#   Responsibility: [StandardStageProcessing: Own the standard Board instance and its simple score rule]
+#   Fields: [[]]
+# }
 class StandardStageProcessing:
     """Own the standard Board instance and its simple score rule."""
 
+    # {
+    #   Responsibility: [__init__: Handle init.]
+    #   Action: [1: Handle init.]
+    #   Param: [self: Processing instance. stage_size: Input stage size. stage_settings: Input stage settings. playfield: Input playfield.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         stage_size: GridSettings,
@@ -28,14 +38,32 @@ class StandardStageProcessing:
         self._score = 0
         self.reset()
 
+    # {
+    #   Responsibility: [board: Handle board.]
+    #   Action: [1: Handle board.]
+    #   Param: [self: Processing instance.]
+    #   Return: [Board]
+    # }
     @property
     def board(self) -> Board:
         return self._board
 
+    # {
+    #   Responsibility: [score: Handle score.]
+    #   Action: [1: Handle score.]
+    #   Param: [self: Processing instance.]
+    #   Return: [int]
+    # }
     @property
     def score(self) -> int:
         return self._score
 
+    # {
+    #   Responsibility: [reset: Handle reset.]
+    #   Action: [1: Handle reset.]
+    #   Param: [self: Processing instance.]
+    #   Return: [Board]
+    # }
     def reset(self) -> Board:
         usable_width = (
             self._playfield.width
@@ -82,6 +110,12 @@ class StandardStageProcessing:
         self._score = 0
         return self._board
 
+    # {
+    #   Responsibility: [register_collisions: Handle register collisions.]
+    #   Action: [1: Handle register collisions.]
+    #   Param: [self: Processing instance. collisions: Input collisions.]
+    #   Return: [None]
+    # }
     def register_collisions(
         self, collisions: tuple[BoardCollisionResult, ...]
     ) -> None:
@@ -90,10 +124,22 @@ class StandardStageProcessing:
             if damage is not None and damage.layer_destroyed:
                 self._score += self._settings.score_per_layer
 
+    # {
+    #   Responsibility: [cleared: Handle cleared.]
+    #   Action: [1: Handle cleared.]
+    #   Param: [self: Processing instance.]
+    #   Return: [bool]
+    # }
     @property
     def cleared(self) -> bool:
         return self._board.empty
 
+    # {
+    #   Responsibility: [block_snapshots: Handle block snapshots.]
+    #   Action: [1: Handle block snapshots.]
+    #   Param: [self: Processing instance.]
+    #   Return: [tuple[BlockSnapshot, ...]]
+    # }
     def block_snapshots(self) -> tuple[BlockSnapshot, ...]:
         snapshots: list[BlockSnapshot] = []
         for cell in self._board.non_empty_cells():
