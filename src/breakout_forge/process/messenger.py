@@ -4,11 +4,27 @@ from breakout_forge.contracts.frame import FrameRequest, FrameResult
 from breakout_forge.process.commander import ProcessCommander
 
 
+# {
+#   Responsibility: [ProcessMessenger: Carry requests across the UI/Process boundary]
+#   Fields: [[]]
+# }
 class ProcessMessenger:
     """Carry requests across the UI/Process boundary."""
 
+    # {
+    #   Responsibility: [__init__: Handle init.]
+    #   Action: [1: Handle init.]
+    #   Param: [commander: Input commander.]
+    #   Return: [None]
+    # }
     def __init__(self, commander: ProcessCommander) -> None:
         self._commander = commander
 
+    # {
+    #   Responsibility: [update_frame: Handle update frame.]
+    #   Action: [1: Handle update frame.]
+    #   Param: [request: Input request.]
+    #   Return: [FrameResult]
+    # }
     def update_frame(self, request: FrameRequest) -> FrameResult:
         return self._commander.update_frame(request)

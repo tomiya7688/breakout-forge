@@ -5,6 +5,10 @@ from breakout_forge.process.processing.collision import BoardCollisionProcessing
 
 
 @dataclass
+# {
+#   Responsibility: [Ball: Handle Ball.]
+#   Fields: [x: Stored model value. y: Stored model value. vx: Stored model value. vy: Stored model value. size: Stored model value.]
+# }
 class Ball:
     x: float
     y: float
@@ -13,6 +17,12 @@ class Ball:
     size: float
 
 
+# {
+#   Responsibility: [_single_cell_board: Handle single cell board.]
+#   Action: [1: Handle single cell board.]
+#   Param: [*layers: Input *layers.]
+#   Return: [Board]
+# }
 def _single_cell_board(*layers: BlockLayer) -> Board:
     board = Board.create_grid(
         columns=1,
@@ -28,6 +38,12 @@ def _single_cell_board(*layers: BlockLayer) -> Board:
     return board
 
 
+# {
+#   Responsibility: [test_vertical_collision_reflects_and_damages_top_layer: Verify that vertical collision reflects and damages top layer.]
+#   Action: [1: Verify that vertical collision reflects and damages top layer.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_vertical_collision_reflects_and_damages_top_layer() -> None:
     layer = BlockLayer(id="top", hp=2, max_hp=2)
     board = _single_cell_board(layer)
@@ -49,6 +65,12 @@ def test_vertical_collision_reflects_and_damages_top_layer() -> None:
     assert result.damage.target_layer_id == "top"
 
 
+# {
+#   Responsibility: [test_horizontal_collision_reflects_x: Verify that horizontal collision reflects x.]
+#   Action: [1: Verify that horizontal collision reflects x.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_horizontal_collision_reflects_x() -> None:
     layer = BlockLayer(id="block")
     board = _single_cell_board(layer)
@@ -68,6 +90,12 @@ def test_horizontal_collision_reflects_x() -> None:
     assert layer.hp == 0
 
 
+# {
+#   Responsibility: [test_destroyed_top_layer_exposes_lower_layer_for_next_collision: Verify that destroyed top layer exposes lower layer for next collision.]
+#   Action: [1: Verify that destroyed top layer exposes lower layer for next collision.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_destroyed_top_layer_exposes_lower_layer_for_next_collision() -> None:
     lower = BlockLayer(id="lower")
     upper = BlockLayer(id="upper")
@@ -99,6 +127,12 @@ def test_destroyed_top_layer_exposes_lower_layer_for_next_collision() -> None:
     assert board.cell_at(0, 0).empty
 
 
+# {
+#   Responsibility: [test_non_collidable_layer_is_skipped: Verify that non collidable layer is skipped.]
+#   Action: [1: Verify that non collidable layer is skipped.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_non_collidable_layer_is_skipped() -> None:
     decorative = BlockLayer(id="decorative", collidable=False)
     board = _single_cell_board(decorative)
@@ -116,6 +150,12 @@ def test_non_collidable_layer_is_skipped() -> None:
     assert ball.vy == 100.0
 
 
+# {
+#   Responsibility: [test_only_one_cell_is_damaged_when_ball_overlaps_multiple_cells: Verify that only one cell is damaged when ball overlaps multiple cells.]
+#   Action: [1: Verify that only one cell is damaged when ball overlaps multiple cells.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_only_one_cell_is_damaged_when_ball_overlaps_multiple_cells() -> None:
     board = Board.create_grid(
         columns=2,
@@ -143,6 +183,12 @@ def test_only_one_cell_is_damaged_when_ball_overlaps_multiple_cells() -> None:
     assert len(destroyed) == 1
 
 
+# {
+#   Responsibility: [test_no_overlap_returns_no_collision: Verify that no overlap returns no collision.]
+#   Action: [1: Verify that no overlap returns no collision.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_no_overlap_returns_no_collision() -> None:
     layer = BlockLayer(id="block")
     board = _single_cell_board(layer)
