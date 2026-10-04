@@ -13,10 +13,20 @@ from breakout_forge.contracts.mod import ModDefinition
 from breakout_forge.modding.api import ModApi
 
 
+# {
+#   Responsibility: [ModLoadError: Raised when one MOD manifest or entry is invalid]
+#   Fields: []
+# }
 class ModLoadError(ValueError):
     """Raised when one MOD manifest or entry is invalid."""
 
 
+# {
+#   Responsibility: [_read_manifest: Handle  read manifest.]
+#   Action: [1: Handle  read manifest.]
+#   Param: [path: Input used by this operation.]
+#   Return: [dict[str, Any]]
+# }
 def _read_manifest(path: Path) -> dict[str, Any]:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -29,6 +39,12 @@ def _read_manifest(path: Path) -> dict[str, Any]:
     return raw
 
 
+# {
+#   Responsibility: [_required_string: Handle  required string.]
+#   Action: [1: Handle  required string.]
+#   Param: [raw: Input used by this operation. key: Input used by this operation.]
+#   Return: [str]
+# }
 def _required_string(raw: dict[str, Any], key: str) -> str:
     value = raw.get(key)
     if not isinstance(value, str) or not value.strip():
@@ -36,6 +52,12 @@ def _required_string(raw: dict[str, Any], key: str) -> str:
     return value
 
 
+# {
+#   Responsibility: [load_mod_definition: Handle load mod definition.]
+#   Action: [1: Handle load mod definition.]
+#   Param: [manifest_path: Input used by this operation.]
+#   Return: [ModDefinition]
+# }
 def load_mod_definition(manifest_path: Path) -> ModDefinition:
     raw = _read_manifest(manifest_path)
     mod_dir = manifest_path.parent.resolve()
@@ -59,6 +81,12 @@ def load_mod_definition(manifest_path: Path) -> ModDefinition:
     )
 
 
+# {
+#   Responsibility: [discover_mods: Handle discover mods.]
+#   Action: [1: Handle discover mods.]
+#   Param: [mods_dir: Input used by this operation.]
+#   Return: [tuple[ModDefinition, ...]]
+# }
 def discover_mods(mods_dir: Path) -> tuple[ModDefinition, ...]:
     if not mods_dir.exists():
         return ()
@@ -76,6 +104,12 @@ def discover_mods(mods_dir: Path) -> tuple[ModDefinition, ...]:
     return tuple(definitions)
 
 
+# {
+#   Responsibility: [_import_mod: Handle  import mod.]
+#   Action: [1: Handle  import mod.]
+#   Param: [definition: Input used by this operation.]
+#   Return: [ModuleType]
+# }
 def _import_mod(definition: ModDefinition) -> ModuleType:
     module_name = f"breakout_forge_external_mod_{definition.id}"
     spec = importlib.util.spec_from_file_location(module_name, definition.entry_path)
@@ -86,6 +120,12 @@ def _import_mod(definition: ModDefinition) -> ModuleType:
     return module
 
 
+# {
+#   Responsibility: [register_mod: Handle register mod.]
+#   Action: [1: Handle register mod.]
+#   Param: [definition: Input used by this operation. api: Input used by this operation.]
+#   Return: [None]
+# }
 def register_mod(
     definition: ModDefinition,
     api: ModApi,
@@ -101,6 +141,12 @@ def register_mod(
         api._leave_registration()
 
 
+# {
+#   Responsibility: [load_and_register_mods: Handle load and register mods.]
+#   Action: [1: Handle load and register mods.]
+#   Param: [mods_dir: Input used by this operation. api: Input used by this operation. logger: Input used by this operation.]
+#   Return: [tuple[ModDefinition, ...]]
+# }
 def load_and_register_mods(
     mods_dir: Path,
     api: ModApi,

@@ -11,6 +11,12 @@ from breakout_forge.data.processing.image_processing import (
 )
 
 
+# {
+#   Responsibility: [_layer: Handle  layer.]
+#   Action: [1: Handle  layer.]
+#   Param: [path: Input used by this operation.]
+#   Return: [StageLayerDefinition]
+# }
 def _layer(path: Path) -> StageLayerDefinition:
     return StageLayerDefinition(
         id="main",
@@ -26,6 +32,12 @@ def _layer(path: Path) -> StageLayerDefinition:
     ("suffix", "format_name"),
     [(".png", "PNG"), (".jpg", "JPEG"), (".webp", "WEBP")],
 )
+# {
+#   Responsibility: [test_supported_image_formats_are_decoded: Handle test supported image formats are decoded.]
+#   Action: [1: Handle test supported image formats are decoded.]
+#   Param: [tmp_path: Input used by this operation. suffix: Input used by this operation. format_name: Input used by this operation.]
+#   Return: [None]
+# }
 def test_supported_image_formats_are_decoded(
     tmp_path: Path,
     suffix: str,
@@ -48,6 +60,12 @@ def test_supported_image_formats_are_decoded(
     assert len(asset.rgba) == 8 * 4 * 4
 
 
+# {
+#   Responsibility: [test_remove_background_makes_background_only_tiles_inactive: Handle test remove background makes background only tiles inactive.]
+#   Action: [1: Handle test remove background makes background only tiles inactive.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_remove_background_makes_background_only_tiles_inactive(tmp_path: Path) -> None:
     path = tmp_path / "subject.png"
     image = Image.new("RGB", (8, 4), (255, 255, 255))
@@ -68,6 +86,12 @@ def test_remove_background_makes_background_only_tiles_inactive(tmp_path: Path) 
     assert asset.active_tiles == frozenset({(1, 0)})
 
 
+# {
+#   Responsibility: [test_keep_background_keeps_background_tiles_active: Handle test keep background keeps background tiles active.]
+#   Action: [1: Handle test keep background keeps background tiles active.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_keep_background_keeps_background_tiles_active(tmp_path: Path) -> None:
     path = tmp_path / "subject.png"
     Image.new("RGB", (8, 4), (255, 255, 255)).save(path)
@@ -84,6 +108,12 @@ def test_keep_background_keeps_background_tiles_active(tmp_path: Path) -> None:
     assert asset.active_tiles == frozenset({(0, 0), (1, 0)})
 
 
+# {
+#   Responsibility: [test_split_cannot_exceed_source_pixel_dimensions: Handle test split cannot exceed source pixel dimensions.]
+#   Action: [1: Handle test split cannot exceed source pixel dimensions.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_split_cannot_exceed_source_pixel_dimensions(tmp_path: Path) -> None:
     path = tmp_path / "tiny.png"
     Image.new("RGB", (2, 2), (0, 0, 0)).save(path)

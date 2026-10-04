@@ -22,10 +22,20 @@ from breakout_forge.contracts.settings import (
 )
 
 
+# {
+#   Responsibility: [SettingsError: Raised when external settings cannot be resolved safely]
+#   Fields: []
+# }
 class SettingsError(ValueError):
     """Raised when external settings cannot be resolved safely."""
 
 
+# {
+#   Responsibility: [_read_json: Handle  read json.]
+#   Action: [1: Handle  read json.]
+#   Param: [path: Input used by this operation.]
+#   Return: [dict[str, Any]]
+# }
 def _read_json(path: Path) -> dict[str, Any]:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -36,6 +46,12 @@ def _read_json(path: Path) -> dict[str, Any]:
     return raw
 
 
+# {
+#   Responsibility: [_recursive_merge: Handle  recursive merge.]
+#   Action: [1: Handle  recursive merge.]
+#   Param: [base: Input used by this operation. override: Input used by this operation.]
+#   Return: [dict[str, Any]]
+# }
 def _recursive_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     merged = deepcopy(base)
     for key, value in override.items():
@@ -46,18 +62,36 @@ def _recursive_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str
     return merged
 
 
+# {
+#   Responsibility: [_positive_number: Handle  positive number.]
+#   Action: [1: Handle  positive number.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [float]
+# }
 def _positive_number(value: Any, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
         raise SettingsError(f"{name} must be a positive number")
     return float(value)
 
 
+# {
+#   Responsibility: [_number: Handle  number.]
+#   Action: [1: Handle  number.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [float]
+# }
 def _number(value: Any, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise SettingsError(f"{name} must be a number")
     return float(value)
 
 
+# {
+#   Responsibility: [_non_negative_number: Handle  non negative number.]
+#   Action: [1: Handle  non negative number.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [float]
+# }
 def _non_negative_number(value: Any, name: str) -> float:
     result = _number(value, name)
     if result < 0:
@@ -65,36 +99,72 @@ def _non_negative_number(value: Any, name: str) -> float:
     return result
 
 
+# {
+#   Responsibility: [_positive_int: Handle  positive int.]
+#   Action: [1: Handle  positive int.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [int]
+# }
 def _positive_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
         raise SettingsError(f"{name} must be a positive integer")
     return value
 
 
+# {
+#   Responsibility: [_non_negative_int: Handle  non negative int.]
+#   Action: [1: Handle  non negative int.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [int]
+# }
 def _non_negative_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise SettingsError(f"{name} must be a non-negative integer")
     return value
 
 
+# {
+#   Responsibility: [_boolean: Handle  boolean.]
+#   Action: [1: Handle  boolean.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [bool]
+# }
 def _boolean(value: Any, name: str) -> bool:
     if not isinstance(value, bool):
         raise SettingsError(f"{name} must be boolean")
     return value
 
 
+# {
+#   Responsibility: [_non_empty_string: Handle  non empty string.]
+#   Action: [1: Handle  non empty string.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [str]
+# }
 def _non_empty_string(value: Any, name: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise SettingsError(f"{name} must be a non-empty string")
     return value
 
 
+# {
+#   Responsibility: [_byte_int: Handle  byte int.]
+#   Action: [1: Handle  byte int.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [int]
+# }
 def _byte_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 255:
         raise SettingsError(f"{name} must be an integer from 0 to 255")
     return value
 
 
+# {
+#   Responsibility: [_rgb: Handle  rgb.]
+#   Action: [1: Handle  rgb.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [tuple[int, int, int]]
+# }
 def _rgb(value: Any, name: str) -> tuple[int, int, int]:
     if (
         not isinstance(value, list)
@@ -105,6 +175,12 @@ def _rgb(value: Any, name: str) -> tuple[int, int, int]:
     return value[0], value[1], value[2]
 
 
+# {
+#   Responsibility: [_require_mapping: Handle  require mapping.]
+#   Action: [1: Handle  require mapping.]
+#   Param: [parent: Input used by this operation. key: Input used by this operation.]
+#   Return: [dict[str, Any]]
+# }
 def _require_mapping(parent: dict[str, Any], key: str) -> dict[str, Any]:
     value = parent.get(key)
     if not isinstance(value, dict):
@@ -112,11 +188,23 @@ def _require_mapping(parent: dict[str, Any], key: str) -> dict[str, Any]:
     return value
 
 
+# {
+#   Responsibility: [_validate_format_version: Handle  validate format version.]
+#   Action: [1: Handle  validate format version.]
+#   Param: [raw: Input used by this operation. source_name: Input used by this operation.]
+#   Return: [None]
+# }
 def _validate_format_version(raw: dict[str, Any], source_name: str) -> None:
     if raw.get("format_version") != 1:
         raise SettingsError(f"unsupported format_version in {source_name}")
 
 
+# {
+#   Responsibility: [_convert_resolved_settings: Handle  convert resolved settings.]
+#   Action: [1: Handle  convert resolved settings.]
+#   Param: [merged: Input used by this operation.]
+#   Return: [ResolvedStageSettings]
+# }
 def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
     display = _require_mapping(merged, "display")
     gameplay = _require_mapping(merged, "gameplay")
@@ -300,12 +388,24 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
     )
 
 
+# {
+#   Responsibility: [resolve_common_settings: Handle resolve common settings.]
+#   Action: [1: Handle resolve common settings.]
+#   Param: [common_path: Input used by this operation.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_common_settings(common_path: Path) -> ResolvedStageSettings:
     common = _read_json(common_path)
     _validate_format_version(common, "common settings")
     return _convert_resolved_settings(common)
 
 
+# {
+#   Responsibility: [resolve_stage_settings: Handle resolve stage settings.]
+#   Action: [1: Handle resolve stage settings.]
+#   Param: [common_path: Input used by this operation. stage_path: Input used by this operation.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_stage_settings(common_path: Path, stage_path: Path) -> ResolvedStageSettings:
     common = _read_json(common_path)
     stage = _read_json(stage_path)
@@ -318,6 +418,12 @@ def resolve_stage_settings(common_path: Path, stage_path: Path) -> ResolvedStage
 
 
 
+# {
+#   Responsibility: [resolve_user_settings: Handle resolve user settings.]
+#   Action: [1: Handle resolve user settings.]
+#   Param: [common_path: Input used by this operation. user_path: Input used by this operation.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_user_settings(
     common_path: Path,
     user_path: Path | None,
@@ -335,6 +441,12 @@ def resolve_user_settings(
     return _convert_resolved_settings(_recursive_merge(common, user_settings))
 
 
+# {
+#   Responsibility: [resolve_runtime_settings: Handle resolve runtime settings.]
+#   Action: [1: Handle resolve runtime settings.]
+#   Param: [common_path: Input used by this operation. user_path: Input used by this operation. stage_path: Input used by this operation.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_runtime_settings(
     common_path: Path,
     *,

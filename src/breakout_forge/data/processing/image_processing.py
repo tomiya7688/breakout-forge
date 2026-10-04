@@ -12,14 +12,30 @@ from breakout_forge.contracts.settings import BreakImageSettings
 from breakout_forge.contracts.stage import StageLayerDefinition
 
 
+# {
+#   Responsibility: [ImageAssetError: Raised when a stage image cannot be decoded or prepared]
+#   Fields: []
+# }
 class ImageAssetError(ValueError):
     """Raised when a stage image cannot be decoded or prepared."""
 
 
+# {
+#   Responsibility: [_channel_close: Handle  channel close.]
+#   Action: [1: Handle  channel close.]
+#   Param: [a: Input used by this operation. b: Input used by this operation. tolerance: Input used by this operation.]
+#   Return: [bool]
+# }
 def _channel_close(a: tuple[int, int, int], b: tuple[int, int, int], tolerance: int) -> bool:
     return max(abs(a[index] - b[index]) for index in range(3)) <= tolerance
 
 
+# {
+#   Responsibility: [_remove_corner_background: Handle  remove corner background.]
+#   Action: [1: Handle  remove corner background.]
+#   Param: [image: Input used by this operation. tolerance: Input used by this operation.]
+#   Return: [Image.Image]
+# }
 def _remove_corner_background(image: Image.Image, tolerance: int) -> Image.Image:
     rgba = image.convert("RGBA")
     width, height = rgba.size
@@ -54,6 +70,12 @@ def _remove_corner_background(image: Image.Image, tolerance: int) -> Image.Image
     return rgba
 
 
+# {
+#   Responsibility: [_active_tiles: Handle  active tiles.]
+#   Action: [1: Handle  active tiles.]
+#   Param: [image: Input used by this operation. columns: Input used by this operation. rows: Input used by this operation.]
+#   Return: [frozenset[tuple[int, int]]]
+# }
 def _active_tiles(
     image: Image.Image,
     *,
@@ -75,6 +97,12 @@ def _active_tiles(
     return frozenset(active)
 
 
+# {
+#   Responsibility: [prepare_image_asset: Handle prepare image asset.]
+#   Action: [1: Handle prepare image asset.]
+#   Param: [layer: Input used by this operation. break_image: Input used by this operation.]
+#   Return: [PreparedImageAsset]
+# }
 def prepare_image_asset(
     layer: StageLayerDefinition,
     break_image: BreakImageSettings,

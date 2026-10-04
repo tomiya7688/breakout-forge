@@ -47,12 +47,24 @@ COMMON = """{
 }"""
 
 
+# {
+#   Responsibility: [_write: Handle  write.]
+#   Action: [1: Handle  write.]
+#   Param: [path: Input used by this operation. text: Input used by this operation.]
+#   Return: [Path]
+# }
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
 
 
+# {
+#   Responsibility: [test_load_stage_resolves_common_overrides_and_layers: Handle test load stage resolves common overrides and layers.]
+#   Action: [1: Handle test load stage resolves common overrides and layers.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_load_stage_resolves_common_overrides_and_layers(tmp_path: Path) -> None:
     common = _write(tmp_path / "config" / "common.json", COMMON)
     stage = _write(
@@ -104,6 +116,12 @@ def test_load_stage_resolves_common_overrides_and_layers(tmp_path: Path) -> None
     assert resolved.layers[1].destructible is False
 
 
+# {
+#   Responsibility: [test_layer_defaults_are_applied: Handle test layer defaults are applied.]
+#   Action: [1: Handle test layer defaults are applied.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_layer_defaults_are_applied(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -126,6 +144,12 @@ def test_layer_defaults_are_applied(tmp_path: Path) -> None:
     assert layer.visible is True
 
 
+# {
+#   Responsibility: [test_data_messenger_routes_stage_load: Handle test data messenger routes stage load.]
+#   Action: [1: Handle test data messenger routes stage load.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_data_messenger_routes_stage_load(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -138,6 +162,12 @@ def test_data_messenger_routes_stage_load(tmp_path: Path) -> None:
     assert resolved.id == "routed"
 
 
+# {
+#   Responsibility: [test_duplicate_layer_ids_are_rejected: Handle test duplicate layer ids are rejected.]
+#   Action: [1: Handle test duplicate layer ids are rejected.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_duplicate_layer_ids_are_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -154,6 +184,12 @@ def test_duplicate_layer_ids_are_rejected(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   Responsibility: [test_image_path_cannot_escape_stage_directory: Handle test image path cannot escape stage directory.]
+#   Action: [1: Handle test image path cannot escape stage directory.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_image_path_cannot_escape_stage_directory(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -170,6 +206,12 @@ def test_image_path_cannot_escape_stage_directory(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   Responsibility: [test_invalid_layer_hp_is_rejected: Handle test invalid layer hp is rejected.]
+#   Action: [1: Handle test invalid layer hp is rejected.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_invalid_layer_hp_is_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -186,6 +228,12 @@ def test_invalid_layer_hp_is_rejected(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   Responsibility: [test_invalid_layer_flag_is_rejected: Handle test invalid layer flag is rejected.]
+#   Action: [1: Handle test invalid layer flag is rejected.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_invalid_layer_flag_is_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -202,6 +250,12 @@ def test_invalid_layer_flag_is_rejected(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   Responsibility: [test_unsupported_stage_version_is_rejected: Handle test unsupported stage version is rejected.]
+#   Action: [1: Handle test unsupported stage version is rejected.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_unsupported_stage_version_is_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(

@@ -10,6 +10,12 @@ from breakout_forge.data.processing.settings_processing import SettingsError
 from breakout_forge.data.processing.stage_processing import StageLoadError, load_stage_definition
 
 
+# {
+#   Responsibility: [load_stage_summaries: Return valid stage summaries in stage-number order; skip invalid definitions]
+#   Action: [1: Return valid stage summaries in stage-number order; skip invalid definitions]
+#   Param: [stages_dir: Input used by this operation. common_path: Input used by this operation. user_path: Input used by this operation.]
+#   Return: [tuple[StageSummary, ...]]
+# }
 def load_stage_summaries(
     stages_dir: Path,
     common_path: Path,

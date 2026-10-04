@@ -9,6 +9,12 @@ from breakout_forge.data.processing.settings_processing import (
 )
 
 
+# {
+#   Responsibility: [_write: Handle  write.]
+#   Action: [1: Handle  write.]
+#   Param: [path: Input used by this operation. text: Input used by this operation.]
+#   Return: [Path]
+# }
 def _write(path: Path, text: str) -> Path:
     path.write_text(text, encoding="utf-8")
     return path
@@ -54,6 +60,12 @@ COMMON = '''{
 }'''
 
 
+# {
+#   Responsibility: [test_stage_overrides_only_selected_common_values: Handle test stage overrides only selected common values.]
+#   Action: [1: Handle test stage overrides only selected common values.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -105,6 +117,12 @@ def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
     assert resolved.playfield.fit == "contain"
 
 
+# {
+#   Responsibility: [test_common_settings_are_resolved_without_stage: Handle test common settings are resolved without stage.]
+#   Action: [1: Handle test common settings are resolved without stage.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_common_settings_are_resolved_without_stage(tmp_path: Path) -> None:
     resolved = resolve_common_settings(_write(tmp_path / "common.json", COMMON))
 
@@ -123,6 +141,12 @@ def test_common_settings_are_resolved_without_stage(tmp_path: Path) -> None:
     assert resolved.playfield.width == 800
 
 
+# {
+#   Responsibility: [test_stage_without_settings_uses_common_values: Handle test stage without settings uses common values.]
+#   Action: [1: Handle test stage without settings uses common values.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_stage_without_settings_uses_common_values(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -138,6 +162,12 @@ def test_stage_without_settings_uses_common_values(tmp_path: Path) -> None:
     assert resolved.break_image.load_mode == "keep_background"
 
 
+# {
+#   Responsibility: [test_invalid_tunable_value_is_rejected: Handle test invalid tunable value is rejected.]
+#   Action: [1: Handle test invalid tunable value is rejected.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_invalid_tunable_value_is_rejected(tmp_path: Path) -> None:
     common = _write(
         tmp_path / "common.json",
@@ -152,6 +182,12 @@ def test_invalid_tunable_value_is_rejected(tmp_path: Path) -> None:
         resolve_stage_settings(common, stage)
 
 
+# {
+#   Responsibility: [test_zero_initial_ball_direction_is_rejected: Handle test zero initial ball direction is rejected.]
+#   Action: [1: Handle test zero initial ball direction is rejected.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_zero_initial_ball_direction_is_rejected(tmp_path: Path) -> None:
     common = _write(
         tmp_path / "common.json",
@@ -166,6 +202,12 @@ def test_zero_initial_ball_direction_is_rejected(tmp_path: Path) -> None:
 
 
 
+# {
+#   Responsibility: [test_overlay_center_y_ratio_outside_screen_is_rejected: Handle test overlay center y ratio outside screen is rejected.]
+#   Action: [1: Handle test overlay center y ratio outside screen is rejected.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_overlay_center_y_ratio_outside_screen_is_rejected(tmp_path: Path) -> None:
     common = _write(
         tmp_path / "common.json",

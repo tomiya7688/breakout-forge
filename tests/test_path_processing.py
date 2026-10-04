@@ -10,6 +10,12 @@ from breakout_forge.data.processing.path_processing import (
 )
 
 
+# {
+#   Responsibility: [test_source_base_dir_is_derived_from_package_location: Handle test source base dir is derived from package location.]
+#   Action: [1: Handle test source base dir is derived from package location.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_source_base_dir_is_derived_from_package_location(tmp_path: Path) -> None:
     package_file = (
         tmp_path
@@ -26,6 +32,12 @@ def test_source_base_dir_is_derived_from_package_location(tmp_path: Path) -> Non
     assert resolved == (tmp_path / "project").resolve()
 
 
+# {
+#   Responsibility: [test_frozen_base_dir_is_executable_parent: Handle test frozen base dir is executable parent.]
+#   Action: [1: Handle test frozen base dir is executable parent.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_frozen_base_dir_is_executable_parent(tmp_path: Path) -> None:
     executable = tmp_path / "dist" / "BreakoutForge" / "breakout-forge.exe"
 
@@ -34,6 +46,12 @@ def test_frozen_base_dir_is_executable_parent(tmp_path: Path) -> None:
     assert resolved == executable.resolve().parent
 
 
+# {
+#   Responsibility: [test_external_paths_use_one_shared_base_and_create_userdata: Handle test external paths use one shared base and create userdata.]
+#   Action: [1: Handle test external paths use one shared base and create userdata.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_external_paths_use_one_shared_base_and_create_userdata(tmp_path: Path) -> None:
     paths = resolve_external_paths(tmp_path / "game")
 
@@ -48,12 +66,24 @@ def test_external_paths_use_one_shared_base_and_create_userdata(tmp_path: Path) 
     assert paths.userdata_dir.is_dir()
 
 
+# {
+#   Responsibility: [test_stage_json_path_is_rooted_in_external_stages_dir: Handle test stage json path is rooted in external stages dir.]
+#   Action: [1: Handle test stage json path is rooted in external stages dir.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_stage_json_path_is_rooted_in_external_stages_dir(tmp_path: Path) -> None:
     paths = resolve_external_paths(tmp_path)
 
     assert paths.stage_json("sample") == tmp_path.resolve() / "stages" / "sample" / "stage.json"
 
 
+# {
+#   Responsibility: [test_require_file_has_clear_missing_file_error: Handle test require file has clear missing file error.]
+#   Action: [1: Handle test require file has clear missing file error.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_require_file_has_clear_missing_file_error(tmp_path: Path) -> None:
     missing = tmp_path / "config" / "common.json"
 
@@ -61,6 +91,12 @@ def test_require_file_has_clear_missing_file_error(tmp_path: Path) -> None:
         require_file(missing, "common settings")
 
 
+# {
+#   Responsibility: [test_explicit_relative_path_is_anchored_to_external_base: Handle test explicit relative path is anchored to external base.]
+#   Action: [1: Handle test explicit relative path is anchored to external base.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_explicit_relative_path_is_anchored_to_external_base(tmp_path: Path) -> None:
     paths = resolve_external_paths(tmp_path / "game")
 

@@ -39,12 +39,24 @@ COMMON = """{
 }"""
 
 
+# {
+#   Responsibility: [_write: Handle  write.]
+#   Action: [1: Handle  write.]
+#   Param: [path: Input used by this operation. content: Input used by this operation.]
+#   Return: [Path]
+# }
 def _write(path: Path, content: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
     return path
 
 
+# {
+#   Responsibility: [test_runtime_settings_merge_common_user_then_stage: Handle test runtime settings merge common user then stage.]
+#   Action: [1: Handle test runtime settings merge common user then stage.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_runtime_settings_merge_common_user_then_stage(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     user = _write(
@@ -81,6 +93,12 @@ def test_runtime_settings_merge_common_user_then_stage(tmp_path: Path) -> None:
     assert resolved.stage_size.rows == 15
 
 
+# {
+#   Responsibility: [test_missing_user_settings_file_is_optional: Handle test missing user settings file is optional.]
+#   Action: [1: Handle test missing user settings file is optional.]
+#   Param: [tmp_path: Input used by this operation.]
+#   Return: [None]
+# }
 def test_missing_user_settings_file_is_optional(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
 

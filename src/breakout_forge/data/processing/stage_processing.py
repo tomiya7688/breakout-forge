@@ -13,10 +13,20 @@ from breakout_forge.data.processing.settings_processing import (
 )
 
 
+# {
+#   Responsibility: [StageLoadError: Raised when a stage definition cannot be loaded safely]
+#   Fields: []
+# }
 class StageLoadError(ValueError):
     """Raised when a stage definition cannot be loaded safely."""
 
 
+# {
+#   Responsibility: [_read_stage_json: Handle  read stage json.]
+#   Action: [1: Handle  read stage json.]
+#   Param: [stage_path: Input used by this operation.]
+#   Return: [dict[str, Any]]
+# }
 def _read_stage_json(stage_path: Path) -> dict[str, Any]:
     try:
         raw = json.loads(stage_path.read_text(encoding="utf-8"))
@@ -29,18 +39,36 @@ def _read_stage_json(stage_path: Path) -> dict[str, Any]:
     return raw
 
 
+# {
+#   Responsibility: [_non_empty_string: Handle  non empty string.]
+#   Action: [1: Handle  non empty string.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [str]
+# }
 def _non_empty_string(value: Any, name: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise StageLoadError(f"{name} must be a non-empty string")
     return value
 
 
+# {
+#   Responsibility: [_positive_int: Handle  positive int.]
+#   Action: [1: Handle  positive int.]
+#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Return: [int]
+# }
 def _positive_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
         raise StageLoadError(f"{name} must be a positive integer")
     return value
 
 
+# {
+#   Responsibility: [_bool: Handle  bool.]
+#   Action: [1: Handle  bool.]
+#   Param: [value: Input used by this operation. name: Input used by this operation. default: Input used by this operation.]
+#   Return: [bool]
+# }
 def _bool(value: Any, name: str, default: bool) -> bool:
     if value is None:
         return default
@@ -49,6 +77,12 @@ def _bool(value: Any, name: str, default: bool) -> bool:
     return value
 
 
+# {
+#   Responsibility: [_resolve_image_path: Handle  resolve image path.]
+#   Action: [1: Handle  resolve image path.]
+#   Param: [stage_dir: Input used by this operation. value: Input used by this operation. name: Input used by this operation.]
+#   Return: [Path | None]
+# }
 def _resolve_image_path(stage_dir: Path, value: Any, name: str) -> Path | None:
     if value is None:
         return None
@@ -62,6 +96,12 @@ def _resolve_image_path(stage_dir: Path, value: Any, name: str) -> Path | None:
     return path
 
 
+# {
+#   Responsibility: [load_stage_definition: Resolve common/stage settings plus stage metadata and layers]
+#   Action: [1: Resolve common/stage settings plus stage metadata and layers]
+#   Param: [common_path: Input used by this operation. stage_path: Input used by this operation. user_path: Input used by this operation.]
+#   Return: [ResolvedStageDefinition]
+# }
 def load_stage_definition(
     common_path: Path,
     stage_path: Path,
