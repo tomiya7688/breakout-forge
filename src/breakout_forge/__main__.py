@@ -18,6 +18,12 @@ from breakout_forge.data.processing.path_processing import (
 from breakout_forge.ui.processing.stage_selection import select_stage
 
 
+# {
+#   Responsibility: [_smoke_test: Check that required external distribution folders and settings exist without starting pygame.]
+#   Action: [1: Check that required external distribution folders and settings exist without starting pygame.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def _smoke_test() -> int:
     """Validate the frozen/source external-data layout without opening pygame."""
 
@@ -34,6 +40,12 @@ def _smoke_test() -> int:
     return 0
 
 
+# {
+#   Responsibility: [_stage_argument: Convert a stage id to its conventional JSON path while preserving explicit paths.]
+#   Action: [1: Convert a stage id to its conventional JSON path while preserving explicit paths.]
+#   Param: [value: Input value.]
+#   Return: [Path]
+# }
 def _stage_argument(value: str) -> Path:
     candidate = Path(value)
     if candidate.suffix.lower() == ".json" or "/" in value or "\\" in value:
@@ -41,6 +53,12 @@ def _stage_argument(value: str) -> Path:
     return Path("stages") / value / "stage.json"
 
 
+# {
+#   Responsibility: [_validate_stage: Load a stage and decode each referenced image without starting pygame.]
+#   Action: [1: Load a stage and decode each referenced image without starting pygame.]
+#   Param: [stage_path: Input stage path.]
+#   Return: [int]
+# }
 def _validate_stage(stage_path: Path) -> int:
     """Load a stage and all referenced images without opening pygame."""
 
@@ -61,6 +79,12 @@ def _validate_stage(stage_path: Path) -> int:
     return 0
 
 
+# {
+#   Responsibility: [_release_probe: Validate release samples and write machine-readable diagnostics.]
+#   Action: [1: Validate release samples and write machine-readable diagnostics.]
+#   Param: [output_path: Input output path.]
+#   Return: [int]
+# }
 def _release_probe(output_path: Path) -> int:
     """Write machine-readable release diagnostics for a built executable."""
 
@@ -91,6 +115,12 @@ def _release_probe(output_path: Path) -> int:
     return 0
 
 
+# {
+#   Responsibility: [main: Parse command-line options and route to validation, stage selection, or gameplay.]
+#   Action: [1: Parse command-line options and route to validation, stage selection, or gameplay.]
+#   Param: [argv: Input argv.]
+#   Return: [int]
+# }
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="BreakoutForge")
     parser.add_argument(

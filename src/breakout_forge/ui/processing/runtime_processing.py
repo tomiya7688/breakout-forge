@@ -16,9 +16,19 @@ from breakout_forge.ui.processing.event_processing import EventProcessing
 from breakout_forge.ui.processing.render_processing import RenderProcessing
 
 
+# {
+#   Responsibility: [RuntimeProcessing: Own pygame initialization, frame timing, event polling, rendering, and shutdown.]
+#   Fields: [_messenger: UI-to-Process boundary. _display_settings: Window and frame-rate settings. _appearance_settings: Rendering settings. _event_processing: Input translator. _render_processing: Drawing unit.]
+# }
 class RuntimeProcessing:
     """Own the pygame loop while delegating event and render work."""
 
+    # {
+    #   Responsibility: [__init__: Store the components and settings required by this processing unit.]
+    #   Action: [1: Store the components and settings required by this processing unit.]
+    #   Param: [self: Processing instance. messenger: Input messenger. display_settings: Input display settings. appearance_settings: Input appearance settings. event_processing: Input event processing. render_processing: Input render processing. prepared_assets: Input prepared assets. stage_name: Input stage name. impact_feedback_settings: Input impact feedback settings.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         messenger: UiMessenger,
@@ -41,6 +51,12 @@ class RuntimeProcessing:
             impact_feedback_settings=impact_feedback_settings,
         )
 
+    # {
+    #   Responsibility: [run: Run the pygame game loop until the user exits or returns to stage selection.]
+    #   Action: [1: Run the pygame game loop until the user exits or returns to stage selection.]
+    #   Param: [self: Processing instance.]
+    #   Return: [int]
+    # }
     def run(self) -> int:
         pygame.init()
         try:
