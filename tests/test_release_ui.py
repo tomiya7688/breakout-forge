@@ -11,7 +11,19 @@ from scripts.check_visual_baseline import VisualRegressionError, check_visual_ba
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# {
+#   Responsibility: [_approved_report: Build complete UI-review evidence for validator tests.]
+#   Action: [1: Build complete UI-review evidence for validator tests.]
+#   Param: [version: Input version.]
+#   Return: [dict]
+# }
 def _approved_report(version: str) -> dict:
+    # {
+    #   Responsibility: [approved: Create one approved reviewer entry for a named tool.]
+    #   Action: [1: Create one approved reviewer entry for a named tool.]
+    #   Param: [tool: Input tool.]
+    #   Return: [dict]
+    # }
     def approved(tool: str) -> dict:
         return {
             "tool": tool,
@@ -32,6 +44,12 @@ def _approved_report(version: str) -> dict:
     }
 
 
+# {
+#   Responsibility: [test_ui_review_requires_all_four_approvals: Reject a review report when any required reviewer has not approved.]
+#   Action: [1: Reject a review report when any required reviewer has not approved.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
     report["tester_c_independent_vision"]["status"] = "pending"
@@ -42,6 +60,12 @@ def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
         check_ui_review(path, "1.0.0")
 
 
+# {
+#   Responsibility: [test_ui_review_rejects_release_blocker: Reject UI evidence containing a release blocker.]
+#   Action: [1: Reject UI evidence containing a release blocker.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
     report["tester_b_vision_ux"]["release_blockers"] = ["score overlaps paddle"]
@@ -52,6 +76,12 @@ def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
         check_ui_review(path, "1.0.0")
 
 
+# {
+#   Responsibility: [test_ui_review_accepts_complete_evidence: Accept a complete version-matched review report.]
+#   Action: [1: Accept a complete version-matched review report.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
     path = tmp_path / "review.json"
     path.write_text(json.dumps(_approved_report("1.0.0")), encoding="utf-8")
@@ -59,6 +89,12 @@ def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
     check_ui_review(path, "1.0.0")
 
 
+# {
+#   Responsibility: [test_release_ui_capture_generates_expected_review_pack: Check the nine release screenshots and their manifest.]
+#   Action: [1: Check the nine release screenshots and their manifest.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> None:
     screenshots = capture_release_ui(ROOT, tmp_path)
 
@@ -82,6 +118,12 @@ def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> No
 
 
 
+# {
+#   Responsibility: [test_manual_only_ui_review_ignores_automated_sections: Allow manual-only approval when automated reviews are not requested.]
+#   Action: [1: Allow manual-only approval when automated reviews are not requested.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
     report["tester_a_visual_regression"]["status"] = "automatic"
@@ -93,6 +135,12 @@ def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> Non
     check_ui_review(path, "1.0.0", manual_only=True)
 
 
+# {
+#   Responsibility: [test_visual_baseline_detects_changed_screenshot: Detect screenshots whose hashes differ from the approved baseline.]
+#   Action: [1: Detect screenshots whose hashes differ from the approved baseline.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_visual_baseline_detects_changed_screenshot(tmp_path: Path) -> None:
     images = tmp_path / "images"
     images.mkdir()

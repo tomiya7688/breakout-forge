@@ -9,10 +9,20 @@ import subprocess
 import tempfile
 
 
+# {
+#   Responsibility: [ReleaseAcceptanceError: Report an invalid or incomplete packaged release.]
+#   Fields: [[]]
+# }
 class ReleaseAcceptanceError(RuntimeError):
     pass
 
 
+# {
+#   Responsibility: [_run: Run a packaged executable command and include diagnostics on failure.]
+#   Action: [1: Run a packaged executable command and include diagnostics on failure.]
+#   Param: [executable: Input executable. cwd: Input cwd. *args: Input *args.]
+#   Return: [subprocess.CompletedProcess[str]]
+# }
 def _run(
     executable: Path,
     *args: str,
@@ -34,6 +44,12 @@ def _run(
     return result
 
 
+# {
+#   Responsibility: [verify_release_distribution: Check packaged files, stage loading, release probe output, and working-directory independence.]
+#   Action: [1: Check packaged files, stage loading, release probe output, and working-directory independence.]
+#   Param: [dist_root: Input dist root. expected_version: Input expected version.]
+#   Return: [None]
+# }
 def verify_release_distribution(dist_root: Path, expected_version: str) -> None:
     root = dist_root.resolve()
     exe = root / "BreakoutForge.exe"
@@ -107,6 +123,12 @@ def verify_release_distribution(dist_root: Path, expected_version: str) -> None:
             )
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and invoke the requested build or release check.]
+#   Action: [1: Parse command-line arguments and invoke the requested build or release check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dist-root", type=Path, required=True)

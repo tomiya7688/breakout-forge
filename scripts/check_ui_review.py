@@ -7,6 +7,10 @@ import json
 from pathlib import Path
 
 
+# {
+#   Responsibility: [UiReviewError: Report missing, mismatched, or rejected release UI evidence.]
+#   Fields: [[]]
+# }
 class UiReviewError(RuntimeError):
     pass
 
@@ -19,6 +23,12 @@ REVIEW_KEYS = (
 )
 
 
+# {
+#   Responsibility: [check_ui_review: Require version-matched approval evidence and no release blockers.]
+#   Action: [1: Require version-matched approval evidence and no release blockers.]
+#   Param: [report_path: Input report path. expected_version: Input expected version. manual_only: Input manual only.]
+#   Return: [None]
+# }
 def check_ui_review(
     report_path: Path,
     expected_version: str,
@@ -54,6 +64,12 @@ def check_ui_review(
             raise UiReviewError(f"UI review has release blockers: {key}: {blockers!r}")
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and invoke the requested build or release check.]
+#   Action: [1: Parse command-line arguments and invoke the requested build or release check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--report", type=Path, required=True)

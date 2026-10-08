@@ -25,6 +25,12 @@ from breakout_forge.process.processing.standard_stage_processing import Standard
 from breakout_forge.ui.processing.render_processing import RenderProcessing
 
 
+# {
+#   Responsibility: [_standard_runtime: Construct standard-stage settings and gameplay state for a deterministic screenshot.]
+#   Action: [1: Construct standard-stage settings and gameplay state for a deterministic screenshot.]
+#   Param: [root: Input root.]
+#   Return: [Operation result.]
+# }
 def _standard_runtime(root: Path):
     settings = resolve_runtime_settings(root / "config" / "common.json")
     stage = StandardStageProcessing(
@@ -40,6 +46,12 @@ def _standard_runtime(root: Path):
     return settings, stage, paddle_ball
 
 
+# {
+#   Responsibility: [_standard_gameplay: Combine paddle-ball and stage snapshots for rendering.]
+#   Action: [1: Combine paddle-ball and stage snapshots for rendering.]
+#   Param: [stage: Input stage. paddle_ball: Input paddle ball.]
+#   Return: [Operation result.]
+# }
 def _standard_gameplay(stage, paddle_ball):
     return replace(
         paddle_ball.snapshot(),
@@ -48,6 +60,12 @@ def _standard_gameplay(stage, paddle_ball):
     )
 
 
+# {
+#   Responsibility: [_image_snapshot: Load an image stage and produce gameplay state, assets, and optional layer reveal.]
+#   Action: [1: Load an image stage and produce gameplay state, assets, and optional layer reveal.]
+#   Param: [root: Input root. stage_id: Input stage id. break_top: Input break top.]
+#   Return: [Operation result.]
+# }
 def _image_snapshot(root: Path, stage_id: str, *, break_top: bool = False):
     data = DataMessenger(DataCommander())
     stage = data.load_stage(
@@ -86,6 +104,12 @@ def _image_snapshot(root: Path, stage_id: str, *, break_top: bool = False):
     return stage.settings, gameplay, assets, stage.name
 
 
+# {
+#   Responsibility: [_capture: Render one release state and save its screenshot metadata.]
+#   Action: [1: Render one release state and save its screenshot metadata.]
+#   Param: [output: Input output. name: Input name. settings: Input settings. result: Input result. assets: Input assets. stage_name: Input stage name.]
+#   Return: [dict[str, object]]
+# }
 def _capture(
     output: Path,
     name: str,
@@ -112,6 +136,12 @@ def _capture(
     }
 
 
+# {
+#   Responsibility: [capture_release_ui: Generate the nine deterministic screenshots and their manifest for review.]
+#   Action: [1: Generate the nine deterministic screenshots and their manifest for review.]
+#   Param: [project_root: Input project root. output: Input output.]
+#   Return: [list[dict[str, object]]]
+# }
 def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, object]]:
     root = project_root.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -247,6 +277,12 @@ def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, objec
     return screenshots
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and invoke the requested build or release check.]
+#   Action: [1: Parse command-line arguments and invoke the requested build or release check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-root", type=Path, default=Path.cwd())
