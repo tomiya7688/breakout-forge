@@ -8,12 +8,24 @@ from breakout_forge.data.processing.mod_processing import (
 from breakout_forge.modding.api import ModApi
 
 
+# {
+#   Responsibility: [_write: Create a test file with parent directories and UTF-8 content.]
+#   Action: [1: Create a test file with parent directories and UTF-8 content.]
+#   Param: [path: Input path. text: Input text.]
+#   Return: [Path]
+# }
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
 
 
+# {
+#   Responsibility: [test_mod_manifest_and_entry_are_loaded: Verify manifest metadata and entry paths are resolved.]
+#   Action: [1: Verify manifest metadata and entry paths are resolved.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
     manifest = _write(
         tmp_path / "mods" / "one" / "mod.json",
@@ -27,6 +39,12 @@ def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
     assert definition.entry_path == (manifest.parent / "main.py").resolve()
 
 
+# {
+#   Responsibility: [test_mod_can_subscribe_to_multiple_events: Verify one MOD can subscribe to more than one event.]
+#   Action: [1: Verify one MOD can subscribe to more than one event.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_mod_can_subscribe_to_multiple_events(tmp_path: Path) -> None:
     mod_dir = tmp_path / "mods" / "one"
     _write(
@@ -49,6 +67,12 @@ def test_mod_can_subscribe_to_multiple_events(tmp_path: Path) -> None:
     api.emit(ModEvent(ModEventName.LAYER_DESTROYED, {"layer_id": "x"}))
 
 
+# {
+#   Responsibility: [test_handler_exception_does_not_stop_other_mod_handlers: Verify a failed handler does not prevent later handlers from running.]
+#   Action: [1: Verify a failed handler does not prevent later handlers from running.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_handler_exception_does_not_stop_other_mod_handlers() -> None:
     received: list[str] = []
     api = ModApi()
@@ -66,6 +90,12 @@ def test_handler_exception_does_not_stop_other_mod_handlers() -> None:
     assert received == ["on_game_start"]
 
 
+# {
+#   Responsibility: [test_entry_cannot_escape_mod_directory: Verify an entry path cannot escape its MOD folder.]
+#   Action: [1: Verify an entry path cannot escape its MOD folder.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_entry_cannot_escape_mod_directory(tmp_path: Path) -> None:
     manifest = _write(
         tmp_path / "mods" / "one" / "mod.json",
