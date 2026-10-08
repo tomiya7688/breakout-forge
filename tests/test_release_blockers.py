@@ -9,6 +9,12 @@ from scripts.check_release_blockers import (
 )
 
 
+# {
+#   Responsibility: [_write: Create a UTF-8 JSON fixture at the requested path.]
+#   Action: [1: Create a UTF-8 JSON fixture at the requested path.]
+#   Param: [path: Input path. issues: Input issues.]
+#   Return: [None]
+# }
 def _write(path: Path, issues: list[dict]) -> None:
     path.write_text(
         json.dumps(
@@ -22,6 +28,12 @@ def _write(path: Path, issues: list[dict]) -> None:
     )
 
 
+# {
+#   Responsibility: [test_open_release_blocker_fails: Reject an open release blocker.]
+#   Action: [1: Reject an open release blocker.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_open_release_blocker_fails(tmp_path: Path) -> None:
     path = tmp_path / "known.json"
     _write(
@@ -40,6 +52,12 @@ def test_open_release_blocker_fails(tmp_path: Path) -> None:
         check_release_blockers(path, "1.0.0")
 
 
+# {
+#   Responsibility: [test_open_must_fix_fails: Reject an open must-fix issue.]
+#   Action: [1: Reject an open must-fix issue.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_open_must_fix_fails(tmp_path: Path) -> None:
     path = tmp_path / "known.json"
     _write(
@@ -58,6 +76,12 @@ def test_open_must_fix_fails(tmp_path: Path) -> None:
         check_release_blockers(path, "1.0.0")
 
 
+# {
+#   Responsibility: [test_known_issue_may_remain_open: Allow an open issue classified as known_issue.]
+#   Action: [1: Allow an open issue classified as known_issue.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_known_issue_may_remain_open(tmp_path: Path) -> None:
     path = tmp_path / "known.json"
     _write(
@@ -75,6 +99,12 @@ def test_known_issue_may_remain_open(tmp_path: Path) -> None:
     check_release_blockers(path, "1.0.0")
 
 
+# {
+#   Responsibility: [test_fixed_blocker_does_not_block_release: Allow a release blocker after it is marked fixed.]
+#   Action: [1: Allow a release blocker after it is marked fixed.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_fixed_blocker_does_not_block_release(tmp_path: Path) -> None:
     path = tmp_path / "known.json"
     _write(

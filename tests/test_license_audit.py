@@ -6,6 +6,12 @@ import pytest
 from scripts.audit_licenses import LicenseAuditError, audit_repository_licenses
 
 
+# {
+#   Responsibility: [_minimal_license_layout: Create the smallest valid asset and license layout for audit tests.]
+#   Action: [1: Create the smallest valid asset and license layout for audit tests.]
+#   Param: [root: Input root.]
+#   Return: [None]
+# }
 def _minimal_license_layout(root: Path) -> None:
     (root / "LICENSE").write_text("MIT License\n", encoding="utf-8")
     (root / "THIRD_PARTY_NOTICES.md").write_text("notices", encoding="utf-8")
@@ -27,6 +33,12 @@ def _minimal_license_layout(root: Path) -> None:
         (pygame / name).write_text("license", encoding="utf-8")
 
 
+# {
+#   Responsibility: [test_license_audit_rejects_undeclared_media: Reject repository media that has no provenance entry.]
+#   Action: [1: Reject repository media that has no provenance entry.]
+#   Param: [tmp_path: Input tmp path. monkeypatch: Input monkeypatch.]
+#   Return: [None]
+# }
 def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> None:
     _minimal_license_layout(tmp_path)
     image = tmp_path / "stages" / "sample" / "main.png"
@@ -46,6 +58,12 @@ def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> 
         audit_repository_licenses(tmp_path)
 
 
+# {
+#   Responsibility: [test_license_audit_accepts_declared_media: Accept media with valid provenance and required notices.]
+#   Action: [1: Accept media with valid provenance and required notices.]
+#   Param: [tmp_path: Input tmp path. monkeypatch: Input monkeypatch.]
+#   Return: [None]
+# }
 def test_license_audit_accepts_declared_media(tmp_path: Path, monkeypatch) -> None:
     _minimal_license_layout(tmp_path)
     image = tmp_path / "stages" / "sample" / "main.png"

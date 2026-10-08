@@ -5,6 +5,12 @@ import pytest
 from scripts.validate_data import validate_repository_data
 
 
+# {
+#   Responsibility: [test_repository_data_validation_accepts_minimal_valid_layout: Accept a valid project layout and sample stage.]
+#   Action: [1: Accept a valid project layout and sample stage.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path) -> None:
     (tmp_path / "config").mkdir()
     (tmp_path / "stages" / "plain").mkdir(parents=True)
@@ -54,6 +60,12 @@ def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path)
     validate_repository_data(tmp_path)
 
 
+# {
+#   Responsibility: [_write_common: Write valid common settings used by the stage fixtures.]
+#   Action: [1: Write valid common settings used by the stage fixtures.]
+#   Param: [root: Input root.]
+#   Return: [None]
+# }
 def _write_common(root: Path) -> None:
     (root / "config").mkdir(parents=True, exist_ok=True)
     (root / "config" / "common.json").write_text(
@@ -96,6 +108,12 @@ def _write_common(root: Path) -> None:
     (root / "mods").mkdir(parents=True, exist_ok=True)
 
 
+# {
+#   Responsibility: [test_data_validation_rejects_missing_stage_image: Reject a stage that references a missing image.]
+#   Action: [1: Reject a stage that references a missing image.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
     _write_common(tmp_path)
     stage = tmp_path / "stages" / "missing"
@@ -114,6 +132,12 @@ def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
         validate_repository_data(tmp_path)
 
 
+# {
+#   Responsibility: [test_data_validation_rejects_corrupt_stage_image: Reject an image file that cannot be decoded.]
+#   Action: [1: Reject an image file that cannot be decoded.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
     _write_common(tmp_path)
     stage = tmp_path / "stages" / "corrupt"
@@ -133,6 +157,12 @@ def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
         validate_repository_data(tmp_path)
 
 
+# {
+#   Responsibility: [test_data_validation_rejects_mod_that_fails_setup: Reject a repository MOD that fails during setup.]
+#   Action: [1: Reject a repository MOD that fails during setup.]
+#   Param: [tmp_path: Input tmp path.]
+#   Return: [None]
+# }
 def test_data_validation_rejects_mod_that_fails_setup(tmp_path: Path) -> None:
     _write_common(tmp_path)
     stages = tmp_path / "stages"

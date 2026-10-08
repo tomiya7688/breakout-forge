@@ -7,6 +7,12 @@ import argparse
 from breakout_forge import __version__
 
 
+# {
+#   Responsibility: [verify_release_version: Require a release tag matching the package version.]
+#   Action: [1: Require a release tag matching the package version.]
+#   Param: [tag: Input tag.]
+#   Return: [None]
+# }
 def verify_release_version(tag: str) -> None:
     expected_tag = f"v{__version__}"
     if tag != expected_tag:
@@ -15,6 +21,12 @@ def verify_release_version(tag: str) -> None:
         )
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and run this validation check.]
+#   Action: [1: Parse command-line arguments and run this validation check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", required=True)

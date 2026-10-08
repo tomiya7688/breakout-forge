@@ -26,6 +26,12 @@ ROOT = Path(__file__).resolve().parents[1]
 COMMON = ROOT / "config" / "common.json"
 
 
+# {
+#   Responsibility: [_load_stage: Load a repository stage and prepare its referenced image assets.]
+#   Action: [1: Load a repository stage and prepare its referenced image assets.]
+#   Param: [stage_id: Input stage id.]
+#   Return: [Operation result.]
+# }
 def _load_stage(stage_id: str):
     data = DataMessenger(DataCommander())
     stage = data.load_stage(COMMON, ROOT / "stages" / stage_id / "stage.json")
@@ -37,6 +43,12 @@ def _load_stage(stage_id: str):
     return stage, assets
 
 
+# {
+#   Responsibility: [test_release_e2e_repository_stages_load_through_real_data_pipeline: Load all repository sample stages through the production Data pipeline.]
+#   Action: [1: Load all repository sample stages through the production Data pipeline.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_release_e2e_repository_stages_load_through_real_data_pipeline() -> None:
     expected_ids = {
         "standard_sample": "standard_sample",
@@ -51,6 +63,12 @@ def test_release_e2e_repository_stages_load_through_real_data_pipeline() -> None
             assert assets
 
 
+# {
+#   Responsibility: [test_release_e2e_remove_background_changes_destructible_tiles: Check that background-removal settings affect active image tiles.]
+#   Action: [1: Check that background-removal settings affect active image tiles.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_release_e2e_remove_background_changes_destructible_tiles() -> None:
     keep_stage, keep_assets = _load_stage("sample")
     remove_stage, remove_assets = _load_stage("remove_background_sample")
@@ -65,6 +83,12 @@ def test_release_e2e_remove_background_changes_destructible_tiles() -> None:
     assert len(removed.active_tiles) <= len(keep.active_tiles)
 
 
+# {
+#   Responsibility: [test_release_e2e_layered_hp_reveal_and_restart: Check layer damage, reveal order, and restoration on stage reset.]
+#   Action: [1: Check layer damage, reveal order, and restoration on stage reset.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_release_e2e_layered_hp_reveal_and_restart() -> None:
     stage, assets = _load_stage("layered_sample")
     layers = tuple(layer for layer in stage.layers if layer.image_path is not None)
@@ -99,6 +123,12 @@ def test_release_e2e_layered_hp_reveal_and_restart() -> None:
     assert restored.top_visible_layer().hp == 2
 
 
+# {
+#   Responsibility: [test_release_e2e_clear_restart_and_mod_events: Check stage-clear scoring, MOD events, and restart state.]
+#   Action: [1: Check stage-clear scoring, MOD events, and restart state.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_release_e2e_clear_restart_and_mod_events() -> None:
     playfield = PlayfieldSettings(width=400, height=300, fit="contain")
     stage = StandardStageProcessing(
@@ -164,6 +194,12 @@ def test_release_e2e_clear_restart_and_mod_events() -> None:
     assert len(restarted.gameplay.blocks) == 1
 
 
+# {
+#   Responsibility: [test_release_e2e_game_over_and_mod_event: Check game-over state, MOD notification, and restart behavior.]
+#   Action: [1: Check game-over state, MOD notification, and restart behavior.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_release_e2e_game_over_and_mod_event() -> None:
     playfield = PlayfieldSettings(width=120, height=100, fit="contain")
     paddle_ball = PaddleBallProcessing(
@@ -213,6 +249,12 @@ def test_release_e2e_game_over_and_mod_event() -> None:
     assert restarted.state is GameState.READY
 
 
+# {
+#   Responsibility: [test_release_e2e_example_mod_imports_and_registers: Check that the repository example MOD imports and registers.]
+#   Action: [1: Check that the repository example MOD imports and registers.]
+#   Param: [[]]
+#   Return: [None]
+# }
 def test_release_e2e_example_mod_imports_and_registers() -> None:
     data = DataMessenger(DataCommander())
     api = ModApi()
@@ -222,6 +264,12 @@ def test_release_e2e_example_mod_imports_and_registers() -> None:
 
 
 
+# {
+#   Responsibility: [test_release_e2e_broken_mod_does_not_block_good_mod: Check that a broken MOD does not prevent another MOD from loading.]
+#   Action: [1: Check that a broken MOD does not prevent another MOD from loading.]
+#   Param: [tmp_path: Input tmp path. caplog: Input caplog.]
+#   Return: [None]
+# }
 def test_release_e2e_broken_mod_does_not_block_good_mod(
     tmp_path: Path,
     caplog,
