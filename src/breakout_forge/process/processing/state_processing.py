@@ -5,7 +5,7 @@ from breakout_forge.contracts.game_state import GameState
 
 # {
 #   Responsibility: [StateProcessing: Own the current game state and perform valid state transitions]
-#   Fields: [[]]
+#   Fields: [_state: Current game state.]
 # }
 class StateProcessing:
     """Own the current game state and perform valid state transitions."""

@@ -4,11 +4,11 @@ from breakout_forge.process.model.board import BlockLayer, Board
 from breakout_forge.process.processing.collision import BoardCollisionProcessing
 
 
-@dataclass
 # {
 #   Responsibility: [Ball: Handle Ball.]
-#   Fields: [x: Stored model value. y: Stored model value. vx: Stored model value. vy: Stored model value. size: Stored model value.]
+#   Fields: [x: Current left position in playfield coordinates. y: Current top position in playfield coordinates. vx: Horizontal velocity. vy: Vertical velocity. size: Ball diameter.]
 # }
+@dataclass
 class Ball:
     x: float
     y: float

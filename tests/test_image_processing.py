@@ -28,16 +28,16 @@ def _layer(path: Path) -> StageLayerDefinition:
     )
 
 
-@pytest.mark.parametrize(
-    ("suffix", "format_name"),
-    [(".png", "PNG"), (".jpg", "JPEG"), (".webp", "WEBP")],
-)
 # {
 #   Responsibility: [test_supported_image_formats_are_decoded: Handle test supported image formats are decoded.]
 #   Action: [1: Handle test supported image formats are decoded.]
 #   Param: [tmp_path: Input used by this operation. suffix: Input used by this operation. format_name: Input used by this operation.]
 #   Return: [None]
 # }
+@pytest.mark.parametrize(
+    ("suffix", "format_name"),
+    [(".png", "PNG"), (".jpg", "JPEG"), (".webp", "WEBP")],
+)
 def test_supported_image_formats_are_decoded(
     tmp_path: Path,
     suffix: str,

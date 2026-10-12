@@ -22,7 +22,7 @@ from breakout_forge.process.processing.collision import BoardCollisionResult
 
 # {
 #   Responsibility: [ImageStageProcessing: Build a destructible Board from one or more prepared source images]
-#   Fields: [[]]
+#   Fields: [_stage: Resolved stage metadata and settings. _layers: Image-backed stage layers in stack order. _assets: Prepared images keyed by layer id. _playfield: Playfield dimensions and fit policy. _target_area: Standard-stage margins used for image placement. _destination: Shared destination rectangle for stage cells. _score: Points earned from destroyed layers. _board: Current cell grid and layer stacks.]
 # }
 class ImageStageProcessing:
     """Build a destructible Board from one or more prepared source images.

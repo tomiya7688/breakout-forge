@@ -21,7 +21,7 @@ class LayerDamageProcessing:
     # {
     #   Responsibility: [apply: Handle apply.]
     #   Action: [1: Handle apply.]
-    #   Param: [cell: Input cell. damage: Input damage.]
+    #   Param: [cell: Input cell. damage: Input damage.self: Instance of LayerDamageProcessing. ]
     #   Return: [LayerDamageResult]
     # }
     def apply(self, cell: BlockCell, damage: int = 1) -> LayerDamageResult:

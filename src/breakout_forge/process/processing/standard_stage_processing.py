@@ -14,7 +14,7 @@ from breakout_forge.process.processing.collision import BoardCollisionResult
 
 # {
 #   Responsibility: [StandardStageProcessing: Own the standard Board instance and its simple score rule]
-#   Fields: [[]]
+#   Fields: [_stage_size: Grid dimensions. _settings: Standard block layout and scoring rules. _playfield: Playfield bounds. _board: Current generated block grid. _score: Points from destroyed layers.]
 # }
 class StandardStageProcessing:
     """Own the standard Board instance and its simple score rule."""

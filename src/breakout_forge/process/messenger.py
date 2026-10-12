@@ -6,7 +6,7 @@ from breakout_forge.process.commander import ProcessCommander
 
 # {
 #   Responsibility: [ProcessMessenger: Carry requests across the UI/Process boundary]
-#   Fields: [[]]
+#   Fields: [_commander: Process commander receiving frame requests.]
 # }
 class ProcessMessenger:
     """Carry requests across the UI/Process boundary."""
@@ -14,7 +14,7 @@ class ProcessMessenger:
     # {
     #   Responsibility: [__init__: Handle init.]
     #   Action: [1: Handle init.]
-    #   Param: [commander: Input commander.]
+    #   Param: [commander: Input commander.self: Forwards frame requests across the UI boundary. ]
     #   Return: [None]
     # }
     def __init__(self, commander: ProcessCommander) -> None:
@@ -23,7 +23,7 @@ class ProcessMessenger:
     # {
     #   Responsibility: [update_frame: Handle update frame.]
     #   Action: [1: Handle update frame.]
-    #   Param: [request: Input request.]
+    #   Param: [request: Input request.self: Forwards frame requests across the UI boundary. ]
     #   Return: [FrameResult]
     # }
     def update_frame(self, request: FrameRequest) -> FrameResult:

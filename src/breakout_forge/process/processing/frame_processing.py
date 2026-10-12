@@ -14,7 +14,7 @@ from breakout_forge.process.processing.state_processing import StateProcessing
 
 # {
 #   Responsibility: [FrameProcessing: Coordinate process-layer work for one frame]
-#   Fields: [[]]
+#   Fields: [_state_processing: Game-state transition handler. _paddle_ball_processing: Paddle and ball movement handler. _stage_processing: Active stage runtime. _mod_api: Optional event publisher for MOD subscribers.]
 # }
 class FrameProcessing:
     """Coordinate process-layer work for one frame."""

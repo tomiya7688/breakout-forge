@@ -155,13 +155,13 @@ def test_empty_or_non_collidable_cell_returns_ignored_result() -> None:
     assert result.cell_empty is False
 
 
-@pytest.mark.parametrize("damage", [0, -1, 1.5, True])
 # {
 #   Responsibility: [test_damage_must_be_positive_integer: Verify that damage must be positive integer.]
 #   Action: [1: Verify that damage must be positive integer.]
 #   Param: [damage: Input damage.]
 #   Return: [None]
 # }
+@pytest.mark.parametrize("damage", [0, -1, 1.5, True])
 def test_damage_must_be_positive_integer(damage: object) -> None:
     cell = _cell(BlockLayer(id="target"))
 

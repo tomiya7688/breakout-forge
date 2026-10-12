@@ -8,7 +8,7 @@ from typing import Any, Iterable
 
 # {
 #   Responsibility: [RectValue: Framework-neutral rectangle used by process-layer models]
-#   Fields: [x: Stored model value. y: Stored model value. width: Stored model value. height: Stored model value.]
+#   Fields: [x: Left edge in playfield coordinates. y: Top edge in playfield coordinates. width: Positive rectangle width. height: Positive rectangle height.]
 # }
 @dataclass(frozen=True, slots=True)
 class RectValue:
@@ -22,7 +22,7 @@ class RectValue:
     # {
     #   Responsibility: [__post_init__: Handle post init.]
     #   Action: [1: Handle post init.]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of RectValue. ]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -32,7 +32,7 @@ class RectValue:
 
 # {
 #   Responsibility: [SourceRectValue: Source rectangle inside an image asset]
-#   Fields: [x: Stored model value. y: Stored model value. width: Stored model value. height: Stored model value.]
+#   Fields: [x: Left edge in source-image pixels. y: Top edge in source-image pixels. width: Positive source-image width. height: Positive source-image height.]
 # }
 @dataclass(frozen=True, slots=True)
 class SourceRectValue:
@@ -46,7 +46,7 @@ class SourceRectValue:
     # {
     #   Responsibility: [__post_init__: Handle post init.]
     #   Action: [1: Handle post init.]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of SourceRectValue. ]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -56,7 +56,7 @@ class SourceRectValue:
 
 # {
 #   Responsibility: [BlockLayer: One destructible/visible layer stacked inside a board cell]
-#   Fields: [id: Stored model value. hp: Stored model value. max_hp: Stored model value. asset_id: Stored model value. source_rect: Stored model value. collidable: Stored model value. destructible: Stored model value. visible: Stored model value. tags: Stored model value. metadata: Stored model value.]
+#   Fields: [id: Stable identifier within the layer stack. hp: Current hit points. max_hp: Initial and maximum hit points. asset_id: Optional source image asset. source_rect: Optional crop within that image. collidable: Whether the layer can receive collisions. destructible: Whether hits reduce its hit points. visible: Whether rendering may show it. tags: Immutable labels for game rules. metadata: Extensible layer properties.]
 # }
 @dataclass(slots=True)
 class BlockLayer:
@@ -76,7 +76,7 @@ class BlockLayer:
     # {
     #   Responsibility: [__post_init__: Handle post init.]
     #   Action: [1: Handle post init.]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of BlockLayer. ]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -87,20 +87,20 @@ class BlockLayer:
         if self.hp < 0 or self.hp > self.max_hp:
             raise ValueError("hp must be between 0 and max_hp")
 
-    @property
     # {
     #   Responsibility: [alive: Handle alive.]
     #   Action: [1: Handle alive.]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of BlockLayer. ]
     #   Return: [bool]
     # }
+    @property
     def alive(self) -> bool:
         return self.hp > 0
 
 
 # {
 #   Responsibility: [BlockCell: One logical grid cell containing an ordered stack of layers]
-#   Fields: [column: Stored model value. row: Stored model value. rect: Stored model value. layers: Stored model value. metadata: Stored model value.]
+#   Fields: [column: Zero-based grid column. row: Zero-based grid row. rect: Cell bounds in playfield coordinates. layers: Bottom-to-top layer stack. metadata: Extensible cell properties.]
 # }
 @dataclass(slots=True)
 class BlockCell:
@@ -115,7 +115,7 @@ class BlockCell:
     # {
     #   Responsibility: [__post_init__: Handle post init.]
     #   Action: [1: Handle post init.]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of BlockCell. ]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -125,7 +125,7 @@ class BlockCell:
     # {
     #   Responsibility: [push_layer: Push a layer on top of the cell stack]
     #   Action: [1: Push a layer on top of the cell stack]
-    #   Param: [layer: Input layer.]
+    #   Param: [layer: Input layer.self: Instance of BlockCell. ]
     #   Return: [None]
     # }
     def push_layer(self, layer: BlockLayer) -> None:
@@ -136,7 +136,7 @@ class BlockCell:
     # {
     #   Responsibility: [top_layer: Return the top alive layer regardless of collision/visibility flags]
     #   Action: [1: Return the top alive layer regardless of collision/visibility flags]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of BlockCell. ]
     #   Return: [BlockLayer | None]
     # }
     def top_layer(self) -> BlockLayer | None:
@@ -150,7 +150,7 @@ class BlockCell:
     # {
     #   Responsibility: [top_collidable_layer: Return the top alive collidable layer]
     #   Action: [1: Return the top alive collidable layer]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of BlockCell. ]
     #   Return: [BlockLayer | None]
     # }
     def top_collidable_layer(self) -> BlockLayer | None:
@@ -164,7 +164,7 @@ class BlockCell:
     # {
     #   Responsibility: [top_visible_layer: Return the top alive visible layer]
     #   Action: [1: Return the top alive visible layer]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of BlockCell. ]
     #   Return: [BlockLayer | None]
     # }
     def top_visible_layer(self) -> BlockLayer | None:
@@ -175,20 +175,20 @@ class BlockCell:
                 return layer
         return None
 
-    @property
     # {
     #   Responsibility: [empty: Handle empty.]
     #   Action: [1: Handle empty.]
-    #   Param: [[]]
+    #   Param: [[]self: Instance of BlockCell. ]
     #   Return: [bool]
     # }
+    @property
     def empty(self) -> bool:
         return self.top_layer() is None
 
 
 # {
 #   Responsibility: [Board: Rectangular grid of BlockCell instances]
-#   Fields: [[]]
+#   Fields: [columns: Number of grid columns. rows: Number of grid rows. _cells: Cells in row-major order. _by_position: Cell lookup by grid coordinates.]
 # }
 class Board:
     """Rectangular grid of BlockCell instances."""
@@ -196,7 +196,7 @@ class Board:
     # {
     #   Responsibility: [__init__: Handle init.]
     #   Action: [1: Handle init.]
-    #   Param: [columns: Input columns. rows: Input rows. cells: Input cells.]
+    #   Param: [columns: Input columns. rows: Input rows. cells: Input cells.self: Owns the validated rectangular grid and coordinate index. ]
     #   Return: [None]
     # }
     def __init__(self, columns: int, rows: int, cells: Iterable[BlockCell]) -> None:
@@ -223,13 +223,13 @@ class Board:
 
         self._by_position = {(cell.column, cell.row): cell for cell in self._cells}
 
-    @classmethod
     # {
     #   Responsibility: [create_grid: Handle create grid.]
     #   Action: [1: Handle create grid.]
-    #   Param: [columns: Input columns. rows: Input rows. origin_x: Input origin x. origin_y: Input origin y. cell_width: Input cell width. cell_height: Input cell height.]
+    #   Param: [columns: Input columns. rows: Input rows. origin_x: Input origin x. origin_y: Input origin y. cell_width: Input cell width. cell_height: Input cell height.cls: Class object for Board. ]
     #   Return: ['Board']
     # }
+    @classmethod
     def create_grid(
         cls,
         *,
@@ -262,7 +262,7 @@ class Board:
     # {
     #   Responsibility: [cell_at: Handle cell at.]
     #   Action: [1: Handle cell at.]
-    #   Param: [column: Input column. row: Input row.]
+    #   Param: [column: Input column. row: Input row.self: Owns the validated rectangular grid and coordinate index. ]
     #   Return: [BlockCell]
     # }
     def cell_at(self, column: int, row: int) -> BlockCell:
@@ -274,7 +274,7 @@ class Board:
     # {
     #   Responsibility: [cells: Handle cells.]
     #   Action: [1: Handle cells.]
-    #   Param: [[]]
+    #   Param: [[]self: Owns the validated rectangular grid and coordinate index. ]
     #   Return: [tuple[BlockCell, ...]]
     # }
     def cells(self) -> tuple[BlockCell, ...]:
@@ -283,18 +283,18 @@ class Board:
     # {
     #   Responsibility: [non_empty_cells: Handle non empty cells.]
     #   Action: [1: Handle non empty cells.]
-    #   Param: [[]]
+    #   Param: [[]self: Owns the validated rectangular grid and coordinate index. ]
     #   Return: [tuple[BlockCell, ...]]
     # }
     def non_empty_cells(self) -> tuple[BlockCell, ...]:
         return tuple(cell for cell in self._cells if not cell.empty)
 
-    @property
     # {
     #   Responsibility: [empty: Handle empty.]
     #   Action: [1: Handle empty.]
-    #   Param: [[]]
+    #   Param: [[]self: Owns the validated rectangular grid and coordinate index. ]
     #   Return: [bool]
     # }
+    @property
     def empty(self) -> bool:
         return not self.non_empty_cells()

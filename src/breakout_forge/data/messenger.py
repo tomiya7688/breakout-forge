@@ -13,7 +13,7 @@ from breakout_forge.modding.api import ModApi
 
 # {
 #   Responsibility: [DataMessenger: Carry stage-load requests across the Process/Data boundary]
-#   Fields: []
+#   Fields: [_commander: Data operations delegated to the commander.]
 # }
 class DataMessenger:
     """Carry stage-load requests across the Process/Data boundary."""
@@ -21,7 +21,7 @@ class DataMessenger:
     # {
     #   Responsibility: [__init__: Handle   init  .]
     #   Action: [1: Handle   init  .]
-    #   Param: [commander: Input used by this operation.]
+    #   Param: [commander: Input used by this operation.self: Forwards Data requests across the Process boundary. ]
     #   Return: [None]
     # }
     def __init__(self, commander: DataCommander) -> None:
@@ -30,7 +30,7 @@ class DataMessenger:
     # {
     #   Responsibility: [load_stage: Handle load stage.]
     #   Action: [1: Handle load stage.]
-    #   Param: [common_path: Input used by this operation. stage_path: Input used by this operation. user_path: Input used by this operation.]
+    #   Param: [common_path: Input used by this operation. stage_path: Input used by this operation. user_path: Input used by this operation.self: Forwards Data requests across the Process boundary. ]
     #   Return: [ResolvedStageDefinition]
     # }
     def load_stage(
@@ -44,7 +44,7 @@ class DataMessenger:
     # {
     #   Responsibility: [list_stage_summaries: Handle list stage summaries.]
     #   Action: [1: Handle list stage summaries.]
-    #   Param: [stages_dir: Input used by this operation. common_path: Input used by this operation. user_path: Input used by this operation.]
+    #   Param: [stages_dir: Input used by this operation. common_path: Input used by this operation. user_path: Input used by this operation.self: Forwards Data requests across the Process boundary. ]
     #   Return: [tuple[StageSummary, ...]]
     # }
     def list_stage_summaries(
@@ -58,7 +58,7 @@ class DataMessenger:
     # {
     #   Responsibility: [prepare_image: Handle prepare image.]
     #   Action: [1: Handle prepare image.]
-    #   Param: [layer: Input used by this operation. break_image: Input used by this operation.]
+    #   Param: [layer: Input used by this operation. break_image: Input used by this operation.self: Forwards Data requests across the Process boundary. ]
     #   Return: [PreparedImageAsset]
     # }
     def prepare_image(
@@ -71,7 +71,7 @@ class DataMessenger:
     # {
     #   Responsibility: [load_mods: Handle load mods.]
     #   Action: [1: Handle load mods.]
-    #   Param: [mods_dir: Input used by this operation. api: Input used by this operation.]
+    #   Param: [mods_dir: Input used by this operation. api: Input used by this operation.self: Forwards Data requests across the Process boundary. ]
     #   Return: [Operation result.]
     # }
     def load_mods(self, mods_dir: Path, api: ModApi):
@@ -80,7 +80,7 @@ class DataMessenger:
     # {
     #   Responsibility: [resolve_paths: Handle resolve paths.]
     #   Action: [1: Handle resolve paths.]
-    #   Param: [base_dir: Input used by this operation.]
+    #   Param: [base_dir: Input used by this operation.self: Forwards Data requests across the Process boundary. ]
     #   Return: [ExternalPaths]
     # }
     def resolve_paths(self, base_dir: Path | None = None) -> ExternalPaths:
@@ -89,7 +89,7 @@ class DataMessenger:
     # {
     #   Responsibility: [require_file: Handle require file.]
     #   Action: [1: Handle require file.]
-    #   Param: [path: Input used by this operation. description: Input used by this operation.]
+    #   Param: [path: Input used by this operation. description: Input used by this operation.self: Forwards Data requests across the Process boundary. ]
     #   Return: [Path]
     # }
     def require_file(self, path: Path, description: str) -> Path:

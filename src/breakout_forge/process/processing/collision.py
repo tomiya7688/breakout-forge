@@ -13,7 +13,7 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 # {
 #   Responsibility: [MutableBall: Handle Mutable Ball.]
-#   Fields: [x: Stored model value. y: Stored model value. vx: Stored model value. vy: Stored model value. size: Stored model value.]
+#   Fields: [x: Current left position. y: Current top position. vx: Horizontal velocity. vy: Vertical velocity. size: Ball diameter.]
 # }
 class MutableBall(Protocol):
     x: float
@@ -25,7 +25,7 @@ class MutableBall(Protocol):
 
 # {
 #   Responsibility: [BoardCollisionResult: Handle Board Collision Result.]
-#   Fields: [collided: Stored model value. column: Stored model value. row: Stored model value. reflected_x: Stored model value. reflected_y: Stored model value. damage: Stored model value. rect: Stored model value.]
+#   Fields: [collided: Whether a board cell was hit. column: Hit cell column when collided. row: Hit cell row when collided. reflected_x: Whether horizontal velocity was reversed. reflected_y: Whether vertical velocity was reversed. damage: Layer damage result when a cell was hit. rect: Snapshot of the hit cell bounds.]
 # }
 @dataclass(frozen=True, slots=True)
 class BoardCollisionResult:
@@ -40,7 +40,7 @@ class BoardCollisionResult:
 
 # {
 #   Responsibility: [BoardCollisionProcessing: Resolve one stable block collision per ball per frame]
-#   Fields: [[]]
+#   Fields: [_damage_processing: Component that applies damage to the selected cell layer.]
 # }
 class BoardCollisionProcessing:
     """Resolve one stable block collision per ball per frame."""
@@ -48,7 +48,7 @@ class BoardCollisionProcessing:
     # {
     #   Responsibility: [__init__: Handle init.]
     #   Action: [1: Handle init.]
-    #   Param: [damage_processing: Input damage processing.]
+    #   Param: [damage_processing: Input damage processing.self: Resolves ball collisions and delegates layer damage. ]
     #   Return: [None]
     # }
     def __init__(self, damage_processing: LayerDamageProcessing | None = None) -> None:
@@ -57,7 +57,7 @@ class BoardCollisionProcessing:
     # {
     #   Responsibility: [resolve: Handle resolve.]
     #   Action: [1: Handle resolve.]
-    #   Param: [ball: Input ball. board: Input board. previous_x: Input previous x. previous_y: Input previous y. damage: Input damage.]
+    #   Param: [ball: Input ball. board: Input board. previous_x: Input previous x. previous_y: Input previous y. damage: Input damage.self: Resolves ball collisions and delegates layer damage. ]
     #   Return: [BoardCollisionResult]
     # }
     def resolve(
@@ -119,13 +119,13 @@ class BoardCollisionProcessing:
             ),
         )
 
-    @staticmethod
     # {
     #   Responsibility: [_intersects: Handle intersects.]
     #   Action: [1: Handle intersects.]
     #   Param: [ball: Input ball. rect: Input rect.]
     #   Return: [bool]
     # }
+    @staticmethod
     def _intersects(ball: MutableBall, rect: RectValue) -> bool:
         return (
             ball.x < rect.x + rect.width
@@ -134,25 +134,25 @@ class BoardCollisionProcessing:
             and ball.y + ball.size > rect.y
         )
 
-    @staticmethod
     # {
     #   Responsibility: [_penetration_score: Handle penetration score.]
     #   Action: [1: Handle penetration score.]
     #   Param: [ball: Input ball. rect: Input rect.]
     #   Return: [float]
     # }
+    @staticmethod
     def _penetration_score(ball: MutableBall, rect: RectValue) -> float:
         overlap_x = min(ball.x + ball.size, rect.x + rect.width) - max(ball.x, rect.x)
         overlap_y = min(ball.y + ball.size, rect.y + rect.height) - max(ball.y, rect.y)
         return min(overlap_x, overlap_y)
 
-    @staticmethod
     # {
     #   Responsibility: [_reflection_axes: Handle reflection axes.]
     #   Action: [1: Handle reflection axes.]
     #   Param: [ball: Input ball. rect: Input rect. previous_x: Input previous x. previous_y: Input previous y.]
     #   Return: [tuple[bool, bool]]
     # }
+    @staticmethod
     def _reflection_axes(
         ball: MutableBall,
         rect: RectValue,
@@ -174,13 +174,13 @@ class BoardCollisionProcessing:
             return True, False
         return False, True
 
-    @staticmethod
     # {
     #   Responsibility: [_separate: Handle separate.]
     #   Action: [1: Handle separate.]
     #   Param: [ball: Input ball. rect: Input rect. previous_x: Input previous x. previous_y: Input previous y. reflect_x: Input reflect x. reflect_y: Input reflect y.]
     #   Return: [None]
     # }
+    @staticmethod
     def _separate(
         ball: MutableBall,
         rect: RectValue,

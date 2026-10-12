@@ -13,7 +13,7 @@ from breakout_forge.contracts.settings import AppearanceSettings, ImpactFeedback
 
 # {
 #   Responsibility: [RenderProcessing: Draw the playfield, blocks, HUD, feedback effects, and result panels.]
-#   Fields: [_appearance_settings: Visual configuration. _assets: Prepared stage image surfaces. _stage_name: Current stage label.]
+#   Fields: [_appearance: Resolved colors, fonts, and panel layout. _stage_name: Stage label shown in the HUD. _impact_feedback_settings: Impact effect configuration. _active_impacts: Timed hit and destruction effects. _assets: Prepared stage images keyed by asset id. _surfaces: Decoded pygame surfaces by asset id. _tile_cache: Scaled image tiles keyed by asset and source/destination geometry.]
 # }
 class RenderProcessing:
     """Render process snapshots without owning game-state transitions."""

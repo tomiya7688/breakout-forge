@@ -16,7 +16,7 @@ from breakout_forge.process.processing.collision import (
 
 # {
 #   Responsibility: [_Paddle: Handle Paddle.]
-#   Fields: [x: Model or processing state. y: Model or processing state. width: Model or processing state. height: Model or processing state.]
+#   Fields: [x: Left position in playfield coordinates. y: Top position in playfield coordinates. width: Paddle width. height: Paddle height.]
 # }
 @dataclass(slots=True)
 class _Paddle:
@@ -28,7 +28,7 @@ class _Paddle:
 
 # {
 #   Responsibility: [_Ball: Handle Ball.]
-#   Fields: [x: Model or processing state. y: Model or processing state. vx: Model or processing state. vy: Model or processing state. size: Model or processing state.]
+#   Fields: [x: Current left position in playfield coordinates. y: Current top position in playfield coordinates. vx: Horizontal velocity. vy: Vertical velocity. size: Ball diameter.]
 # }
 @dataclass(slots=True)
 class _Ball:
@@ -41,7 +41,7 @@ class _Ball:
 
 # {
 #   Responsibility: [PaddleBallProcessing: Own mutable paddle/ball state without depending on pygame]
-#   Fields: [[]]
+#   Fields: [_settings: Ball and paddle motion parameters. _playfield: Playfield bounds. _board: Optional collision board. _board_collision_processing: Board collision resolver. _last_board_collisions: Board collision results from the last update. _last_paddle_hits: Paddle hit count from the last update. _paddle: Current paddle position and bounds. _balls: Active ball states.]
 # }
 class PaddleBallProcessing:
     """Own mutable paddle/ball state without depending on pygame."""
