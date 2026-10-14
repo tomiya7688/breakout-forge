@@ -41,9 +41,9 @@ class StageRuntime(Protocol):
     def reset(self) -> Board: ...
 
     # {
-    #   Responsibility: [register_collisions: Handle register collisions.]
-    #   Action: [1: Handle register collisions.]
-    #   Param: [self: Processing instance. collisions: Input collisions.]
+    #   Responsibility: [register_collisions: Receive collision results produced during the latest frame]
+    #   Action: [1: accept the immutable collision collection for stage-specific scoring or event handling]
+    #   Param: [self: Stage runtime receiving the frame results. collisions: Block collision outcomes from the latest frame.]
     #   Return: [None]
     # }
     def register_collisions(self, collisions: tuple[BoardCollisionResult, ...]) -> None: ...
@@ -58,9 +58,9 @@ class StageRuntime(Protocol):
     def cleared(self) -> bool: ...
 
     # {
-    #   Responsibility: [block_snapshots: Handle block snapshots.]
-    #   Action: [1: Handle block snapshots.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [block_snapshots: Expose occupied blocks as render-ready snapshots]
+    #   Action: [1: return the current block snapshot collection]
+    #   Param: [self: Stage runtime queried for render data.]
     #   Return: [tuple[BlockSnapshot, ...]]
     # }
     def block_snapshots(self) -> tuple[BlockSnapshot, ...]: ...

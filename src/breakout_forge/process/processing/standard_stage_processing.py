@@ -20,9 +20,9 @@ class StandardStageProcessing:
     """Own the standard Board instance and its simple score rule."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [self: Processing instance. stage_size: Input stage size. stage_settings: Input stage settings. playfield: Input playfield.]
+    #   Responsibility: [__init__: Store standard-stage layout settings and create the initial block board]
+    #   Action: [1: retain grid, block-layout, and playfield settings; 2: initialize score; 3: build the initial board through reset]
+    #   Param: [self: Stage processor being initialized. stage_size: Grid dimensions for the block layout. stage_settings: Margins, gaps, block HP, and scoring settings. playfield: Dimensions containing the block layout.]
     #   Return: [None]
     # }
     def __init__(
@@ -39,9 +39,9 @@ class StandardStageProcessing:
         self.reset()
 
     # {
-    #   Responsibility: [board: Handle board.]
-    #   Action: [1: Handle board.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [board: Return the current standard-stage board]
+    #   Action: [1: expose the generated block grid]
+    #   Param: [self: Stage processor queried for its board.]
     #   Return: [Board]
     # }
     @property
@@ -49,9 +49,9 @@ class StandardStageProcessing:
         return self._board
 
     # {
-    #   Responsibility: [score: Handle score.]
-    #   Action: [1: Handle score.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [score: Return the score earned in the current stage]
+    #   Action: [1: expose the accumulated score]
+    #   Param: [self: Stage processor queried for its score.]
     #   Return: [int]
     # }
     @property
@@ -59,9 +59,9 @@ class StandardStageProcessing:
         return self._score
 
     # {
-    #   Responsibility: [reset: Handle reset.]
-    #   Action: [1: Handle reset.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [reset: Regenerate the standard block grid and clear its score]
+    #   Action: [1: compute usable cell dimensions after margins and gaps; 2: reject layouts with no cell area; 3: create one block layer per grid coordinate; 4: replace the board and reset score]
+    #   Param: [self: Stage processor whose board is rebuilt.]
     #   Return: [Board]
     # }
     def reset(self) -> Board:
@@ -111,9 +111,9 @@ class StandardStageProcessing:
         return self._board
 
     # {
-    #   Responsibility: [register_collisions: Handle register collisions.]
-    #   Action: [1: Handle register collisions.]
-    #   Param: [self: Processing instance. collisions: Input collisions.]
+    #   Responsibility: [register_collisions: Award points for each destroyed block layer in the collision results]
+    #   Action: [1: inspect each collision damage result; 2: add score_per_layer when a layer was destroyed]
+    #   Param: [self: Stage processor receiving collision outcomes. collisions: Block collision results from the latest frame.]
     #   Return: [None]
     # }
     def register_collisions(
@@ -125,9 +125,9 @@ class StandardStageProcessing:
                 self._score += self._settings.score_per_layer
 
     # {
-    #   Responsibility: [cleared: Handle cleared.]
-    #   Action: [1: Handle cleared.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [cleared: Report whether all standard-stage blocks have been removed]
+    #   Action: [1: return the board empty state]
+    #   Param: [self: Stage processor queried for completion.]
     #   Return: [bool]
     # }
     @property
@@ -135,9 +135,9 @@ class StandardStageProcessing:
         return self._board.empty
 
     # {
-    #   Responsibility: [block_snapshots: Handle block snapshots.]
-    #   Action: [1: Handle block snapshots.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [block_snapshots: Return visible occupied cells as immutable render snapshots]
+    #   Action: [1: visit non-empty cells; 2: skip cells without a visible living layer; 3: copy cell coordinates and bounds into snapshots]
+    #   Param: [self: Stage processor whose board is rendered.]
     #   Return: [tuple[BlockSnapshot, ...]]
     # }
     def block_snapshots(self) -> tuple[BlockSnapshot, ...]:

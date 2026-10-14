@@ -47,9 +47,9 @@ class PaddleBallProcessing:
     """Own mutable paddle/ball state without depending on pygame."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [self: Processing instance. gameplay: Input gameplay. playfield: Input playfield. board: Input board. board_collision_processing: Input board collision processing.]
+    #   Responsibility: [__init__: Store motion settings, board collision handling, and initial gameplay state]
+    #   Action: [1: retain settings and optional board; 2: use the supplied collision resolver or create the default; 3: initialize collision counters; 4: reset paddle and ball positions]
+    #   Param: [self: Processor being initialized. gameplay: Ball and paddle movement settings. playfield: Bounds used for movement and placement. board: Optional block board for collisions. board_collision_processing: Optional block-collision resolver.]
     #   Return: [None]
     # }
     def __init__(
@@ -104,9 +104,9 @@ class PaddleBallProcessing:
         self._last_board_collisions = ()
 
     # {
-    #   Responsibility: [reset: Handle reset.]
-    #   Action: [1: Handle reset.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [reset: Restore the paddle and single ball to their starting positions]
+    #   Action: [1: center the paddle above the playfield bottom margin; 2: normalize the initial ball direction to configured speed; 3: place the ball above the paddle; 4: clear per-frame collision counts]
+    #   Param: [self: Processor whose gameplay state is reset.]
     #   Return: [None]
     # }
     def reset(self) -> None:
@@ -196,9 +196,9 @@ class PaddleBallProcessing:
         return not self._balls
 
     # {
-    #   Responsibility: [_intersects_paddle: Handle intersects paddle.]
-    #   Action: [1: Handle intersects paddle.]
-    #   Param: [self: Processing instance. ball: Input ball.]
+    #   Responsibility: [_intersects_paddle: Test whether the ball rectangle overlaps the paddle rectangle]
+    #   Action: [1: compare the ball and paddle edges on both axes; 2: return true only when the rectangles overlap]
+    #   Param: [self: Processor providing the paddle bounds. ball: Ball position and size to test.]
     #   Return: [bool]
     # }
     def _intersects_paddle(self, ball: _Ball) -> bool:
@@ -210,9 +210,9 @@ class PaddleBallProcessing:
         )
 
     # {
-    #   Responsibility: [snapshot: Handle snapshot.]
-    #   Action: [1: Handle snapshot.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [snapshot: Return immutable gameplay geometry for UI rendering]
+    #   Action: [1: copy paddle bounds, active ball positions, and playfield dimensions into a GameplaySnapshot]
+    #   Param: [self: Processor whose current gameplay state is captured.]
     #   Return: [GameplaySnapshot]
     # }
     def snapshot(self) -> GameplaySnapshot:

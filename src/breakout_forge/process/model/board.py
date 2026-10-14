@@ -290,9 +290,9 @@ class Board:
         return tuple(cell for cell in self._cells if not cell.empty)
 
     # {
-    #   Responsibility: [empty: Handle empty.]
-    #   Action: [1: Handle empty.]
-    #   Param: [[]self: Owns the validated rectangular grid and coordinate index. ]
+    #   Responsibility: [empty: Report whether every board cell has no living layer]
+    #   Action: [1: collect non-empty cells; 2: report whether the collection is empty]
+    #   Param: [self: Board whose cells are checked.]
     #   Return: [bool]
     # }
     @property
