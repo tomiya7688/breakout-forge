@@ -36,7 +36,7 @@ def _minimal_license_layout(root: Path) -> None:
 # {
 #   Responsibility: [test_license_audit_rejects_undeclared_media: Reject repository media that has no provenance entry.]
 #   Action: [1: Reject repository media that has no provenance entry.]
-#   Param: [tmp_path: Input tmp path. monkeypatch: Input monkeypatch.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files. monkeypatch: Pytest fixture for replacing process environment values.]
 #   Return: [None]
 # }
 def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> None:
@@ -61,7 +61,7 @@ def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> 
 # {
 #   Responsibility: [test_license_audit_accepts_declared_media: Accept media with valid provenance and required notices.]
 #   Action: [1: Accept media with valid provenance and required notices.]
-#   Param: [tmp_path: Input tmp path. monkeypatch: Input monkeypatch.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files. monkeypatch: Pytest fixture for replacing process environment values.]
 #   Return: [None]
 # }
 def test_license_audit_accepts_declared_media(tmp_path: Path, monkeypatch) -> None:

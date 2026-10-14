@@ -267,7 +267,7 @@ def test_release_e2e_example_mod_imports_and_registers() -> None:
 # {
 #   Responsibility: [test_release_e2e_broken_mod_does_not_block_good_mod: Check that a broken MOD does not prevent another MOD from loading.]
 #   Action: [1: Check that a broken MOD does not prevent another MOD from loading.]
-#   Param: [tmp_path: Input tmp path. caplog: Input caplog.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files. caplog: Pytest fixture that captures emitted log records.]
 #   Return: [None]
 # }
 def test_release_e2e_broken_mod_does_not_block_good_mod(

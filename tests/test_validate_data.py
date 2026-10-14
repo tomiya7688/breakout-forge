@@ -8,7 +8,7 @@ from scripts.validate_data import validate_repository_data
 # {
 #   Responsibility: [test_repository_data_validation_accepts_minimal_valid_layout: Accept a valid project layout and sample stage.]
 #   Action: [1: Accept a valid project layout and sample stage.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path) -> None:
@@ -111,7 +111,7 @@ def _write_common(root: Path) -> None:
 # {
 #   Responsibility: [test_data_validation_rejects_missing_stage_image: Reject a stage that references a missing image.]
 #   Action: [1: Reject a stage that references a missing image.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
@@ -135,7 +135,7 @@ def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_data_validation_rejects_corrupt_stage_image: Reject an image file that cannot be decoded.]
 #   Action: [1: Reject an image file that cannot be decoded.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
@@ -160,7 +160,7 @@ def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_data_validation_rejects_mod_that_fails_setup: Reject a repository MOD that fails during setup.]
 #   Action: [1: Reject a repository MOD that fails during setup.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_data_validation_rejects_mod_that_fails_setup(tmp_path: Path) -> None:

@@ -6,7 +6,7 @@ from scripts.prepare_dist import prepare_distribution
 # {
 #   Responsibility: [test_prepare_distribution_copies_external_dirs_and_creates_userdata: Check distribution contents, user guide, and userdata creation.]
 #   Action: [1: Check distribution contents, user guide, and userdata creation.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_prepare_distribution_copies_external_dirs_and_creates_userdata(tmp_path: Path) -> None:
@@ -39,7 +39,7 @@ def test_prepare_distribution_copies_external_dirs_and_creates_userdata(tmp_path
 # {
 #   Responsibility: [test_prepare_distribution_replaces_stale_external_copy: Check that distribution preparation replaces stale external files.]
 #   Action: [1: Check that distribution preparation replaces stale external files.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_prepare_distribution_replaces_stale_external_copy(tmp_path: Path) -> None:

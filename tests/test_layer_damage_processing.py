@@ -5,8 +5,8 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   Responsibility: [_cell: Handle cell.]
-#   Action: [1: Handle cell.]
+#   Responsibility: [_cell: Construct a mutable board cell for layer-damage tests.]
+#   Action: [1: Create the cell state used by the test; 2: return it for damage processing.]
 #   Param: [*layers: Input *layers.]
 #   Return: [BlockCell]
 # }

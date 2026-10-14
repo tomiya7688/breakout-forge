@@ -40,9 +40,9 @@ COMMON = """{
 
 
 # {
-#   Responsibility: [_write: Handle  write.]
-#   Action: [1: Handle  write.]
-#   Param: [path: Input used by this operation. content: Input used by this operation.]
+#   Responsibility: [_write: Create a UTF-8 settings fixture and its parent directories.]
+#   Action: [1: create the destination parent directory; 2: write settings content; 3: return the fixture path.]
+#   Param: [path: Destination path for the settings fixture. content: JSON content written to the fixture.]
 #   Return: [Path]
 # }
 def _write(path: Path, content: str) -> Path:
@@ -54,7 +54,7 @@ def _write(path: Path, content: str) -> Path:
 # {
 #   Responsibility: [test_runtime_settings_merge_common_user_then_stage: Handle test runtime settings merge common user then stage.]
 #   Action: [1: Handle test runtime settings merge common user then stage.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_runtime_settings_merge_common_user_then_stage(tmp_path: Path) -> None:
@@ -96,7 +96,7 @@ def test_runtime_settings_merge_common_user_then_stage(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_missing_user_settings_file_is_optional: Handle test missing user settings file is optional.]
 #   Action: [1: Handle test missing user settings file is optional.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_missing_user_settings_file_is_optional(tmp_path: Path) -> None:

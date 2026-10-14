@@ -47,7 +47,7 @@ def _approved_report(version: str) -> dict:
 # {
 #   Responsibility: [test_ui_review_requires_all_four_approvals: Reject a review report when any required reviewer has not approved.]
 #   Action: [1: Reject a review report when any required reviewer has not approved.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
@@ -63,7 +63,7 @@ def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_ui_review_rejects_release_blocker: Reject UI evidence containing a release blocker.]
 #   Action: [1: Reject UI evidence containing a release blocker.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
@@ -79,7 +79,7 @@ def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_ui_review_accepts_complete_evidence: Accept a complete version-matched review report.]
 #   Action: [1: Accept a complete version-matched review report.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
@@ -92,7 +92,7 @@ def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_release_ui_capture_generates_expected_review_pack: Check the nine release screenshots and their manifest.]
 #   Action: [1: Check the nine release screenshots and their manifest.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> None:
@@ -121,7 +121,7 @@ def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> No
 # {
 #   Responsibility: [test_manual_only_ui_review_ignores_automated_sections: Allow manual-only approval when automated reviews are not requested.]
 #   Action: [1: Allow manual-only approval when automated reviews are not requested.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> None:
@@ -138,7 +138,7 @@ def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> Non
 # {
 #   Responsibility: [test_visual_baseline_detects_changed_screenshot: Detect screenshots whose hashes differ from the approved baseline.]
 #   Action: [1: Detect screenshots whose hashes differ from the approved baseline.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_visual_baseline_detects_changed_screenshot(tmp_path: Path) -> None:

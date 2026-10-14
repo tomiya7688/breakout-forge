@@ -9,9 +9,9 @@ from breakout_forge.modding.api import ModApi
 
 
 # {
-#   Responsibility: [_write: Create a test file with parent directories and UTF-8 content.]
-#   Action: [1: Create a test file with parent directories and UTF-8 content.]
-#   Param: [path: Input path. text: Input text.]
+#   Responsibility: [_write: Create a MOD fixture file and its parent directories.]
+#   Action: [1: create the destination parent directory; 2: write manifest or Python content; 3: return the fixture path.]
+#   Param: [path: Destination path for the MOD fixture file. text: Source or manifest content written to the fixture.]
 #   Return: [Path]
 # }
 def _write(path: Path, text: str) -> Path:
@@ -23,7 +23,7 @@ def _write(path: Path, text: str) -> Path:
 # {
 #   Responsibility: [test_mod_manifest_and_entry_are_loaded: Verify manifest metadata and entry paths are resolved.]
 #   Action: [1: Verify manifest metadata and entry paths are resolved.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
@@ -42,7 +42,7 @@ def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_mod_can_subscribe_to_multiple_events: Verify one MOD can subscribe to more than one event.]
 #   Action: [1: Verify one MOD can subscribe to more than one event.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_mod_can_subscribe_to_multiple_events(tmp_path: Path) -> None:
@@ -93,7 +93,7 @@ def test_handler_exception_does_not_stop_other_mod_handlers() -> None:
 # {
 #   Responsibility: [test_entry_cannot_escape_mod_directory: Verify an entry path cannot escape its MOD folder.]
 #   Action: [1: Verify an entry path cannot escape its MOD folder.]
-#   Param: [tmp_path: Input tmp path.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_entry_cannot_escape_mod_directory(tmp_path: Path) -> None:

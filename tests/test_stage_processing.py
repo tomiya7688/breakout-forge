@@ -48,9 +48,9 @@ COMMON = """{
 
 
 # {
-#   Responsibility: [_write: Handle  write.]
-#   Action: [1: Handle  write.]
-#   Param: [path: Input used by this operation. text: Input used by this operation.]
+#   Responsibility: [_write: Create a UTF-8 file fixture and its parent directories.]
+#   Action: [1: create the destination parent directory; 2: write fixture text; 3: return the destination path.]
+#   Param: [path: Destination path for the fixture file. text: UTF-8 content written to the fixture file.]
 #   Return: [Path]
 # }
 def _write(path: Path, text: str) -> Path:
@@ -62,7 +62,7 @@ def _write(path: Path, text: str) -> Path:
 # {
 #   Responsibility: [test_load_stage_resolves_common_overrides_and_layers: Handle test load stage resolves common overrides and layers.]
 #   Action: [1: Handle test load stage resolves common overrides and layers.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_load_stage_resolves_common_overrides_and_layers(tmp_path: Path) -> None:
@@ -119,7 +119,7 @@ def test_load_stage_resolves_common_overrides_and_layers(tmp_path: Path) -> None
 # {
 #   Responsibility: [test_layer_defaults_are_applied: Handle test layer defaults are applied.]
 #   Action: [1: Handle test layer defaults are applied.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_layer_defaults_are_applied(tmp_path: Path) -> None:
@@ -147,7 +147,7 @@ def test_layer_defaults_are_applied(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_data_messenger_routes_stage_load: Handle test data messenger routes stage load.]
 #   Action: [1: Handle test data messenger routes stage load.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_data_messenger_routes_stage_load(tmp_path: Path) -> None:
@@ -165,7 +165,7 @@ def test_data_messenger_routes_stage_load(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_duplicate_layer_ids_are_rejected: Handle test duplicate layer ids are rejected.]
 #   Action: [1: Handle test duplicate layer ids are rejected.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_duplicate_layer_ids_are_rejected(tmp_path: Path) -> None:
@@ -187,7 +187,7 @@ def test_duplicate_layer_ids_are_rejected(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_image_path_cannot_escape_stage_directory: Handle test image path cannot escape stage directory.]
 #   Action: [1: Handle test image path cannot escape stage directory.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_image_path_cannot_escape_stage_directory(tmp_path: Path) -> None:
@@ -209,7 +209,7 @@ def test_image_path_cannot_escape_stage_directory(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_invalid_layer_hp_is_rejected: Handle test invalid layer hp is rejected.]
 #   Action: [1: Handle test invalid layer hp is rejected.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_invalid_layer_hp_is_rejected(tmp_path: Path) -> None:
@@ -231,7 +231,7 @@ def test_invalid_layer_hp_is_rejected(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_invalid_layer_flag_is_rejected: Handle test invalid layer flag is rejected.]
 #   Action: [1: Handle test invalid layer flag is rejected.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_invalid_layer_flag_is_rejected(tmp_path: Path) -> None:
@@ -253,7 +253,7 @@ def test_invalid_layer_flag_is_rejected(tmp_path: Path) -> None:
 # {
 #   Responsibility: [test_unsupported_stage_version_is_rejected: Handle test unsupported stage version is rejected.]
 #   Action: [1: Handle test unsupported stage version is rejected.]
-#   Param: [tmp_path: Input used by this operation.]
+#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
 def test_unsupported_stage_version_is_rejected(tmp_path: Path) -> None:
