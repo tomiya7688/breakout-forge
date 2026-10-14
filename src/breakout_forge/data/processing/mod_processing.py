@@ -22,9 +22,9 @@ class ModLoadError(ValueError):
 
 
 # {
-#   Responsibility: [_read_manifest: Handle  read manifest.]
-#   Action: [1: Handle  read manifest.]
-#   Param: [path: Input used by this operation.]
+#   Responsibility: [_read_manifest: Read and validate one MOD manifest JSON object]
+#   Action: [1: read and parse UTF-8 JSON; 2: require an object root; 3: require format_version 1]
+#   Param: [path: Path to mod.json.]
 #   Return: [dict[str, Any]]
 # }
 def _read_manifest(path: Path) -> dict[str, Any]:
@@ -40,9 +40,9 @@ def _read_manifest(path: Path) -> dict[str, Any]:
 
 
 # {
-#   Responsibility: [_required_string: Handle  required string.]
-#   Action: [1: Handle  required string.]
-#   Param: [raw: Input used by this operation. key: Input used by this operation.]
+#   Responsibility: [_required_string: Read a required non-blank string from a MOD manifest]
+#   Action: [1: look up the requested manifest key; 2: reject missing, non-string, or blank values; 3: return the string]
+#   Param: [raw: Parsed MOD manifest. key: Required manifest field name.]
 #   Return: [str]
 # }
 def _required_string(raw: dict[str, Any], key: str) -> str:
@@ -53,9 +53,9 @@ def _required_string(raw: dict[str, Any], key: str) -> str:
 
 
 # {
-#   Responsibility: [load_mod_definition: Handle load mod definition.]
-#   Action: [1: Handle load mod definition.]
-#   Param: [manifest_path: Input used by this operation.]
+#   Responsibility: [load_mod_definition: Validate a MOD manifest and resolve its Python entry file]
+#   Action: [1: read the manifest and resolve its entry path; 2: require the entry to stay inside the MOD directory and be an existing Python file; 3: build the MOD definition]
+#   Param: [manifest_path: Path to the MOD manifest file.]
 #   Return: [ModDefinition]
 # }
 def load_mod_definition(manifest_path: Path) -> ModDefinition:
@@ -82,9 +82,9 @@ def load_mod_definition(manifest_path: Path) -> ModDefinition:
 
 
 # {
-#   Responsibility: [discover_mods: Handle discover mods.]
-#   Action: [1: Handle discover mods.]
-#   Param: [mods_dir: Input used by this operation.]
+#   Responsibility: [discover_mods: Discover and validate MOD definitions under a directory]
+#   Action: [1: return an empty tuple for a missing directory; 2: require an existing path to be a directory; 3: load manifests in sorted order and reject duplicate IDs]
+#   Param: [mods_dir: Directory containing one subdirectory per MOD.]
 #   Return: [tuple[ModDefinition, ...]]
 # }
 def discover_mods(mods_dir: Path) -> tuple[ModDefinition, ...]:
@@ -105,9 +105,9 @@ def discover_mods(mods_dir: Path) -> tuple[ModDefinition, ...]:
 
 
 # {
-#   Responsibility: [_import_mod: Handle  import mod.]
-#   Action: [1: Handle  import mod.]
-#   Param: [definition: Input used by this operation.]
+#   Responsibility: [_import_mod: Import a MOD entry module under a unique module name]
+#   Action: [1: create an import specification from the entry file; 2: reject missing loader metadata; 3: create and execute the module]
+#   Param: [definition: Validated MOD definition naming the entry file.]
 #   Return: [ModuleType]
 # }
 def _import_mod(definition: ModDefinition) -> ModuleType:
@@ -121,9 +121,9 @@ def _import_mod(definition: ModDefinition) -> ModuleType:
 
 
 # {
-#   Responsibility: [register_mod: Handle register mod.]
-#   Action: [1: Handle register mod.]
-#   Param: [definition: Input used by this operation. api: Input used by this operation.]
+#   Responsibility: [register_mod: Import a MOD and run its setup function inside the API registration boundary]
+#   Action: [1: import the MOD module; 2: require callable setup; 3: mark registration active; 4: call setup(api); 5: always leave registration mode]
+#   Param: [definition: MOD definition to register. api: API object that receives the MOD registrations.]
 #   Return: [None]
 # }
 def register_mod(
@@ -142,9 +142,9 @@ def register_mod(
 
 
 # {
-#   Responsibility: [load_and_register_mods: Handle load and register mods.]
-#   Action: [1: Handle load and register mods.]
-#   Param: [mods_dir: Input used by this operation. api: Input used by this operation. logger: Input used by this operation.]
+#   Responsibility: [load_and_register_mods: Discover MOD manifests, register valid MODs, and log each result]
+#   Action: [1: choose the supplied logger or the module logger; 2: process manifests in sorted order; 3: reject duplicate IDs and register each MOD; 4: log successful loads and continue after logged failures]
+#   Param: [mods_dir: Directory containing MOD subdirectories. api: API receiving MOD registrations. logger: Optional logger for load outcomes and exceptions.]
 #   Return: [tuple[ModDefinition, ...]]
 # }
 def load_and_register_mods(

@@ -21,9 +21,9 @@ class ImageAssetError(ValueError):
 
 
 # {
-#   Responsibility: [_channel_close: Handle  channel close.]
-#   Action: [1: Handle  channel close.]
-#   Param: [a: Input used by this operation. b: Input used by this operation. tolerance: Input used by this operation.]
+#   Responsibility: [_channel_close: Compare two RGB samples against a per-channel tolerance]
+#   Action: [1: Measure the absolute difference of each RGB channel; 2: accept when the greatest difference is within tolerance]
+#   Param: [a: First RGB sample. b: Second RGB sample. tolerance: Maximum allowed difference for each channel.]
 #   Return: [bool]
 # }
 def _channel_close(a: tuple[int, int, int], b: tuple[int, int, int], tolerance: int) -> bool:
@@ -31,9 +31,9 @@ def _channel_close(a: tuple[int, int, int], b: tuple[int, int, int], tolerance: 
 
 
 # {
-#   Responsibility: [_remove_corner_background: Handle  remove corner background.]
-#   Action: [1: Handle  remove corner background.]
-#   Param: [image: Input used by this operation. tolerance: Input used by this operation.]
+#   Responsibility: [_remove_corner_background: Make corner-colored connected pixels transparent]
+#   Action: [1: Convert the image to RGBA; 2: seed a flood fill from each corner; 3: clear alpha for connected pixels within the RGB tolerance]
+#   Param: [image: Source image whose corner background is removed. tolerance: Maximum RGB channel difference from each corner seed.]
 #   Return: [Image.Image]
 # }
 def _remove_corner_background(image: Image.Image, tolerance: int) -> Image.Image:
@@ -71,9 +71,9 @@ def _remove_corner_background(image: Image.Image, tolerance: int) -> Image.Image
 
 
 # {
-#   Responsibility: [_active_tiles: Handle  active tiles.]
-#   Action: [1: Handle  active tiles.]
-#   Param: [image: Input used by this operation. columns: Input used by this operation. rows: Input used by this operation.]
+#   Responsibility: [_active_tiles: Find grid cells containing at least one non-transparent pixel]
+#   Action: [1: Read the image alpha channel; 2: crop each proportional grid cell; 3: collect cells whose alpha crop has a bounding box]
+#   Param: [image: RGBA image to inspect. columns: Number of grid columns. rows: Number of grid rows.]
 #   Return: [frozenset[tuple[int, int]]]
 # }
 def _active_tiles(
@@ -98,9 +98,9 @@ def _active_tiles(
 
 
 # {
-#   Responsibility: [prepare_image_asset: Handle prepare image asset.]
-#   Action: [1: Handle prepare image asset.]
-#   Param: [layer: Input used by this operation. break_image: Input used by this operation.]
+#   Responsibility: [prepare_image_asset: Decode a stage layer image and prepare its RGBA pixels and active tiles]
+#   Action: [1: Require a supported image path; 2: decode and convert the image to RGBA; 3: validate split dimensions; 4: optionally remove corner background; 5: detect active tiles and build the prepared asset]
+#   Param: [layer: Stage layer that names the image asset. break_image: Settings for splitting and optional background removal.]
 #   Return: [PreparedImageAsset]
 # }
 def prepare_image_asset(

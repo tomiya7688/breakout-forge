@@ -22,9 +22,9 @@ class StageLoadError(ValueError):
 
 
 # {
-#   Responsibility: [_read_stage_json: Handle  read stage json.]
-#   Action: [1: Handle  read stage json.]
-#   Param: [stage_path: Input used by this operation.]
+#   Responsibility: [_read_stage_json: Read a supported stage JSON object from disk]
+#   Action: [1: Read and parse UTF-8 JSON; 2: require an object root and format_version 1; 3: raise StageLoadError for read or schema-root failures]
+#   Param: [stage_path: Path to the stage JSON file.]
 #   Return: [dict[str, Any]]
 # }
 def _read_stage_json(stage_path: Path) -> dict[str, Any]:
@@ -40,9 +40,9 @@ def _read_stage_json(stage_path: Path) -> dict[str, Any]:
 
 
 # {
-#   Responsibility: [_non_empty_string: Handle  non empty string.]
-#   Action: [1: Handle  non empty string.]
-#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Responsibility: [_non_empty_string: Validate a required non-empty string field]
+#   Action: [1: Require a non-blank string; 2: raise StageLoadError naming the field when invalid; 3: return the original string]
+#   Param: [value: Field value to validate. name: Field path used in validation errors.]
 #   Return: [str]
 # }
 def _non_empty_string(value: Any, name: str) -> str:
@@ -52,9 +52,9 @@ def _non_empty_string(value: Any, name: str) -> str:
 
 
 # {
-#   Responsibility: [_positive_int: Handle  positive int.]
-#   Action: [1: Handle  positive int.]
-#   Param: [value: Input used by this operation. name: Input used by this operation.]
+#   Responsibility: [_positive_int: Validate a positive integer stage field]
+#   Action: [1: Reject booleans, non-integers, and values less than one; 2: return the validated integer]
+#   Param: [value: Field value to validate. name: Field path used in validation errors.]
 #   Return: [int]
 # }
 def _positive_int(value: Any, name: str) -> int:
@@ -64,9 +64,9 @@ def _positive_int(value: Any, name: str) -> int:
 
 
 # {
-#   Responsibility: [_bool: Handle  bool.]
-#   Action: [1: Handle  bool.]
-#   Param: [value: Input used by this operation. name: Input used by this operation. default: Input used by this operation.]
+#   Responsibility: [_bool: Read an optional boolean field with its declared default]
+#   Action: [1: return the default for a missing value; 2: reject non-booleans; 3: return the supplied boolean]
+#   Param: [value: Optional field value. name: Field path used in validation errors. default: Boolean used when the field is missing.]
 #   Return: [bool]
 # }
 def _bool(value: Any, name: str, default: bool) -> bool:
@@ -78,9 +78,9 @@ def _bool(value: Any, name: str, default: bool) -> bool:
 
 
 # {
-#   Responsibility: [_resolve_image_path: Handle  resolve image path.]
-#   Action: [1: Handle  resolve image path.]
-#   Param: [stage_dir: Input used by this operation. value: Input used by this operation. name: Input used by this operation.]
+#   Responsibility: [_resolve_image_path: Resolve an optional layer image path without allowing stage-directory escape]
+#   Action: [1: return None for a missing image; 2: validate and resolve the relative path; 3: require it to remain inside the stage directory]
+#   Param: [stage_dir: Directory containing the stage definition. value: Optional relative image path from the JSON field. name: Field path used in validation errors.]
 #   Return: [Path | None]
 # }
 def _resolve_image_path(stage_dir: Path, value: Any, name: str) -> Path | None:
@@ -97,9 +97,9 @@ def _resolve_image_path(stage_dir: Path, value: Any, name: str) -> Path | None:
 
 
 # {
-#   Responsibility: [load_stage_definition: Resolve common/stage settings plus stage metadata and layers]
-#   Action: [1: Resolve common/stage settings plus stage metadata and layers]
-#   Param: [common_path: Input used by this operation. stage_path: Input used by this operation. user_path: Input used by this operation.]
+#   Responsibility: [load_stage_definition: Load validated stage metadata, merged settings, and layer definitions]
+#   Action: [1: Read stage JSON and runtime settings; 2: validate stage identity and optional number; 3: validate each layer and its image path; 4: return the resolved stage definition]
+#   Param: [common_path: Path to shared settings JSON. stage_path: Path to the stage definition JSON. user_path: Optional path to user settings JSON.]
 #   Return: [ResolvedStageDefinition]
 # }
 def load_stage_definition(

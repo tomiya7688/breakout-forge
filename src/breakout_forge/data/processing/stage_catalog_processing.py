@@ -11,9 +11,9 @@ from breakout_forge.data.processing.stage_processing import StageLoadError, load
 
 
 # {
-#   Responsibility: [load_stage_summaries: Return valid stage summaries in stage-number order; skip invalid definitions]
-#   Action: [1: Return valid stage summaries in stage-number order; skip invalid definitions]
-#   Param: [stages_dir: Input used by this operation. common_path: Input used by this operation. user_path: Input used by this operation.]
+#   Responsibility: [load_stage_summaries: Build an ordered catalog of valid, playable stages]
+#   Action: [1: Load each stage definition and validate its image assets; 2: skip invalid stages and IDs that do not match their folder; 3: derive stage kind and grid dimensions; 4: sort summaries by stage number, name, and ID]
+#   Param: [stages_dir: Directory containing stage folders. common_path: Path to shared settings JSON. user_path: Optional path to user settings JSON.]
 #   Return: [tuple[StageSummary, ...]]
 # }
 def load_stage_summaries(
