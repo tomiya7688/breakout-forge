@@ -12,18 +12,18 @@ class ProcessCommander:
     """Direct process-layer work without implementing game logic itself."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [frame_processing: Input frame processing.self: Dispatches frame requests to Process processing. ]
+    #   Responsibility: [__init__: Store the frame processor used to execute frame updates]
+    #   Action: [1: retain the supplied FrameProcessing coordinator]
+    #   Param: [self: Commander instance being initialized. frame_processing: Coordinator that processes frame requests.]
     #   Return: [None]
     # }
     def __init__(self, frame_processing: FrameProcessing) -> None:
         self._frame_processing = frame_processing
 
     # {
-    #   Responsibility: [update_frame: Handle update frame.]
-    #   Action: [1: Handle update frame.]
-    #   Param: [request: Input request.self: Dispatches frame requests to Process processing. ]
+    #   Responsibility: [update_frame: Dispatch one frame request to the frame processor]
+    #   Action: [1: execute the request through FrameProcessing; 2: return the resulting frame state]
+    #   Param: [self: Commander dispatching the frame. request: Input state and timing for the frame update.]
     #   Return: [FrameResult]
     # }
     def update_frame(self, request: FrameRequest) -> FrameResult:

@@ -43,7 +43,7 @@ def _smoke_test() -> int:
 # {
 #   Responsibility: [_stage_argument: Convert a stage id to its conventional JSON path while preserving explicit paths.]
 #   Action: [1: Convert a stage id to its conventional JSON path while preserving explicit paths.]
-#   Param: [value: Input value.]
+#   Param: [value: User-supplied stage ID or explicit stage JSON path.]
 #   Return: [Path]
 # }
 def _stage_argument(value: str) -> Path:

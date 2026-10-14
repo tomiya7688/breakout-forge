@@ -23,7 +23,7 @@ ALLOWED_STATUSES = {"open", "fixed", "accepted"}
 # {
 #   Responsibility: [check_release_blockers: Reject release candidates with open release blockers or must-fix issues.]
 #   Action: [1: Reject release candidates with open release blockers or must-fix issues.]
-#   Param: [path: Input path. expected_version: Input expected version.]
+#   Param: [path: Path to the release issue ledger JSON. expected_version: Product version that the ledger must describe.]
 #   Return: [None]
 # }
 def check_release_blockers(path: Path, expected_version: str) -> None:

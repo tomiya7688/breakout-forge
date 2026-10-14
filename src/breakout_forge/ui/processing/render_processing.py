@@ -66,7 +66,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_image_tile: Extract and scale one source-image tile for a rendered block.]
     #   Action: [1: Extract and scale one source-image tile for a rendered block.]
-    #   Param: [self: Processing instance. asset_id: Input asset id. source_rect: Input source rect. width: Input width. height: Input height.]
+    #   Param: [self: Renderer that owns the decoded surfaces and tile cache. asset_id: ID of the prepared image asset. source_rect: Source-image rectangle for the tile. width: Destination tile width in pixels. height: Destination tile height in pixels.]
     #   Return: [pygame.Surface]
     # }
     def _image_tile(
@@ -99,7 +99,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_scaled_rect: Scale a logical rectangle to the display surface.]
     #   Action: [1: Scale a logical rectangle to the display surface.]
-    #   Param: [x: Input x. y: Input y. width: Input width. height: Input height. scale_x: Input scale x. scale_y: Input scale y. offset_x: Input offset x. offset_y: Input offset y.]
+    #   Param: [x: Logical rectangle left coordinate. y: Logical rectangle top coordinate. width: Logical rectangle width. height: Logical rectangle height. scale_x: Horizontal display scale. scale_y: Vertical display scale. offset_x: Horizontal letterbox offset in pixels. offset_y: Vertical letterbox offset in pixels.]
     #   Return: [pygame.Rect]
     # }
     @staticmethod
@@ -137,7 +137,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_fit_text: Shorten rendered text until it fits its maximum pixel width.]
     #   Action: [1: Shorten rendered text until it fits its maximum pixel width.]
-    #   Param: [font: Input font. value: Input value. max_width: Input max width.]
+    #   Param: [font: Font used to measure the text. value: Text to fit. max_width: Maximum rendered width in pixels.]
     #   Return: [str]
     # }
     @staticmethod

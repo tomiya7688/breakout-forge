@@ -12,18 +12,18 @@ class ProcessMessenger:
     """Carry requests across the UI/Process boundary."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [commander: Input commander.self: Forwards frame requests across the UI boundary. ]
+    #   Responsibility: [__init__: Store the commander that receives UI frame requests]
+    #   Action: [1: retain the supplied ProcessCommander for subsequent forwarding]
+    #   Param: [self: Messenger instance being initialized. commander: ProcessCommander that handles frame requests.]
     #   Return: [None]
     # }
     def __init__(self, commander: ProcessCommander) -> None:
         self._commander = commander
 
     # {
-    #   Responsibility: [update_frame: Handle update frame.]
-    #   Action: [1: Handle update frame.]
-    #   Param: [request: Input request.self: Forwards frame requests across the UI boundary. ]
+    #   Responsibility: [update_frame: Forward a UI frame request to the Process commander]
+    #   Action: [1: pass the request to the commander; 2: return the resulting frame state]
+    #   Param: [self: Messenger forwarding the request. request: Input state and timing for the frame update.]
     #   Return: [FrameResult]
     # }
     def update_frame(self, request: FrameRequest) -> FrameResult:
