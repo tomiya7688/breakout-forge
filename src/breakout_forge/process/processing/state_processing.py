@@ -11,18 +11,18 @@ class StateProcessing:
     """Own the current game state and perform valid state transitions."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [__init__: Initialize the game in the ready state]
+    #   Action: [1: set the initial state to GameState.READY]
+    #   Param: [self: State processor being initialized.]
     #   Return: [None]
     # }
     def __init__(self) -> None:
         self._state = GameState.READY
 
     # {
-    #   Responsibility: [state: Handle state.]
-    #   Action: [1: Handle state.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [state: Return the current game state]
+    #   Action: [1: expose the stored state without changing it]
+    #   Param: [self: State processor being queried.]
     #   Return: [GameState]
     # }
     @property

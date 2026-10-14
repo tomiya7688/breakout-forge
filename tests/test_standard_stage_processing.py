@@ -16,9 +16,9 @@ from breakout_forge.process.processing.standard_stage_processing import Standard
 
 
 # {
-#   Responsibility: [_stage: Handle stage.]
-#   Action: [1: Handle stage.]
-#   Param: [columns: Input columns. rows: Input rows. block_hp: Input block hp. score_per_layer: Input score per layer.]
+#   Responsibility: [_stage: Build standard-stage processing with configurable grid and scoring values]
+#   Action: [1: create the grid and standard-stage settings; 2: return the processor for the requested dimensions and scoring rules]
+#   Param: [columns: Number of block columns. rows: Number of block rows. block_hp: Initial hit points per block. score_per_layer: Points awarded for each destroyed block layer.]
 #   Return: [StandardStageProcessing]
 # }
 def _stage(

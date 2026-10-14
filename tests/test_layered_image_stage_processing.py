@@ -21,10 +21,10 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   Responsibility: [_settings: Handle settings.]
-#   Action: [1: Handle settings.]
-#   Param: [[]]
-#   Return: [ResolvedStageSettings]
+#   Responsibility: [_settings: Build valid runtime settings for layered-image tests]
+#   Action: [1: construct settings for a two-column image grid and test playfield; 2: return the settings value]
+#   Param: []
+#   Return: []
 # }
 def _settings() -> ResolvedStageSettings:
     return ResolvedStageSettings(
@@ -68,9 +68,9 @@ def _settings() -> ResolvedStageSettings:
 
 
 # {
-#   Responsibility: [_layer: Handle layer.]
-#   Action: [1: Handle layer.]
-#   Param: [layer_id: Input layer id. hp: Input hp.]
+#   Responsibility: [_layer: Build a collidable, destructible image layer with configurable identity and HP]
+#   Action: [1: derive the image path from the layer ID; 2: create the layer with the requested hit points and visible defaults]
+#   Param: [layer_id: Unique layer ID and image filename stem. hp: Initial hit points for the layer.]
 #   Return: [StageLayerDefinition]
 # }
 def _layer(layer_id: str, hp: int = 1) -> StageLayerDefinition:

@@ -20,9 +20,9 @@ class RectValue:
     height: float
 
     # {
-    #   Responsibility: [__post_init__: Handle post init.]
-    #   Action: [1: Handle post init.]
-    #   Param: [[]self: Instance of RectValue. ]
+    #   Responsibility: [__post_init__: Require non-negative grid coordinates for the cell]
+    #   Action: [1: reject a negative column or row]
+    #   Param: [self: Cell being validated.]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -88,9 +88,9 @@ class BlockLayer:
             raise ValueError("hp must be between 0 and max_hp")
 
     # {
-    #   Responsibility: [alive: Handle alive.]
-    #   Action: [1: Handle alive.]
-    #   Param: [[]self: Instance of BlockLayer. ]
+    #   Responsibility: [alive: Report whether the layer still has hit points]
+    #   Action: [1: compare hp with zero]
+    #   Param: [self: Layer whose remaining hit points are checked.]
     #   Return: [bool]
     # }
     @property
@@ -176,9 +176,9 @@ class BlockCell:
         return None
 
     # {
-    #   Responsibility: [empty: Handle empty.]
-    #   Action: [1: Handle empty.]
-    #   Param: [[]self: Instance of BlockCell. ]
+    #   Responsibility: [empty: Report whether every board cell has no living layer]
+    #   Action: [1: collect non-empty cells; 2: report whether the collection is empty]
+    #   Param: [self: Board whose cells are checked.]
     #   Return: [bool]
     # }
     @property
@@ -194,9 +194,9 @@ class Board:
     """Rectangular grid of BlockCell instances."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [columns: Input columns. rows: Input rows. cells: Input cells.self: Owns the validated rectangular grid and coordinate index. ]
+    #   Responsibility: [__init__: Validate and index a complete rectangular grid of cells]
+    #   Action: [1: require positive dimensions; 2: verify the cell count and every unique in-range coordinate; 3: build the coordinate lookup]
+    #   Param: [self: Board being initialized. columns: Number of grid columns. rows: Number of grid rows. cells: Row-major cell collection that must cover the grid exactly.]
     #   Return: [None]
     # }
     def __init__(self, columns: int, rows: int, cells: Iterable[BlockCell]) -> None:
@@ -224,10 +224,10 @@ class Board:
         self._by_position = {(cell.column, cell.row): cell for cell in self._cells}
 
     # {
-    #   Responsibility: [create_grid: Handle create grid.]
-    #   Action: [1: Handle create grid.]
-    #   Param: [columns: Input columns. rows: Input rows. origin_x: Input origin x. origin_y: Input origin y. cell_width: Input cell width. cell_height: Input cell height.cls: Class object for Board. ]
-    #   Return: ['Board']
+    #   Responsibility: [create_grid: Create a rectangular board with evenly spaced cell bounds]
+    #   Action: [1: require positive cell dimensions; 2: compute each cell rectangle from the origin and grid coordinate; 3: construct a validated Board]
+    #   Param: [cls: Board class used to construct the result. columns: Number of grid columns. rows: Number of grid rows. origin_x: Left coordinate of the first cell. origin_y: Top coordinate of the first cell. cell_width: Width of each cell. cell_height: Height of each cell.]
+    #   Return: [Board]
     # }
     @classmethod
     def create_grid(
@@ -260,9 +260,9 @@ class Board:
         return cls(columns, rows, cells)
 
     # {
-    #   Responsibility: [cell_at: Handle cell at.]
-    #   Action: [1: Handle cell at.]
-    #   Param: [column: Input column. row: Input row.self: Owns the validated rectangular grid and coordinate index. ]
+    #   Responsibility: [cell_at: Return the cell at one grid coordinate]
+    #   Action: [1: look up the coordinate in the board index; 2: raise IndexError when the coordinate is outside the board]
+    #   Param: [self: Board containing the cell. column: Zero-based column to find. row: Zero-based row to find.]
     #   Return: [BlockCell]
     # }
     def cell_at(self, column: int, row: int) -> BlockCell:
@@ -272,18 +272,18 @@ class Board:
             raise IndexError("cell coordinate outside board") from exc
 
     # {
-    #   Responsibility: [cells: Handle cells.]
-    #   Action: [1: Handle cells.]
-    #   Param: [[]self: Owns the validated rectangular grid and coordinate index. ]
+    #   Responsibility: [cells: Return all board cells in row-major order]
+    #   Action: [1: expose the stored cell sequence as an immutable tuple]
+    #   Param: [self: Board whose cells are returned.]
     #   Return: [tuple[BlockCell, ...]]
     # }
     def cells(self) -> tuple[BlockCell, ...]:
         return tuple(self._cells)
 
     # {
-    #   Responsibility: [non_empty_cells: Handle non empty cells.]
-    #   Action: [1: Handle non empty cells.]
-    #   Param: [[]self: Owns the validated rectangular grid and coordinate index. ]
+    #   Responsibility: [non_empty_cells: Return cells that contain at least one living layer]
+    #   Action: [1: filter the board cells by the empty property; 2: return the remaining cells as a tuple]
+    #   Param: [self: Board whose occupied cells are returned.]
     #   Return: [tuple[BlockCell, ...]]
     # }
     def non_empty_cells(self) -> tuple[BlockCell, ...]:

@@ -19,10 +19,10 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   Responsibility: [_stage: Handle stage.]
-#   Action: [1: Handle stage.]
-#   Param: [[]]
-#   Return: [ResolvedStageDefinition]
+#   Responsibility: [_stage: Build a small resolved image stage for image-stage processing tests]
+#   Action: [1: create valid runtime settings and one image layer; 2: return a resolved stage definition]
+#   Param: []
+#   Return: []
 # }
 def _stage() -> ResolvedStageDefinition:
     settings = ResolvedStageSettings(

@@ -19,9 +19,9 @@ class LayerDamageProcessing:
     """
 
     # {
-    #   Responsibility: [apply: Handle apply.]
-    #   Action: [1: Handle apply.]
-    #   Param: [cell: Input cell. damage: Input damage.self: Instance of LayerDamageProcessing. ]
+    #   Responsibility: [apply: Apply a positive damage amount to the top collidable layer in a cell]
+    #   Action: [1: validate the requested damage; 2: return an ignored result when no target exists or it is indestructible; 3: subtract up to the target HP; 4: report the damage and newly exposed layer]
+    #   Param: [self: Damage handler applying the hit. cell: Cell whose top collidable layer may receive damage. damage: Positive integer hit points to subtract.]
     #   Return: [LayerDamageResult]
     # }
     def apply(self, cell: BlockCell, damage: int = 1) -> LayerDamageResult:

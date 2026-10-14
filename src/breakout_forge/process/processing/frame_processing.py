@@ -20,9 +20,9 @@ class FrameProcessing:
     """Coordinate process-layer work for one frame."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [self: Processing instance. state_processing: Input state processing. paddle_ball_processing: Input paddle ball processing. stage_processing: Input stage processing. mod_api: Input mod api.]
+    #   Responsibility: [__init__: Store frame handlers and create a default game-state processor when needed]
+    #   Action: [1: retain the supplied state processor or create one; 2: store optional gameplay, stage, and MOD handlers]
+    #   Param: [self: Frame coordinator being initialized. state_processing: Optional game-state transition handler. paddle_ball_processing: Optional paddle and ball update handler. stage_processing: Optional active stage runtime. mod_api: Optional MOD event publisher.]
     #   Return: [None]
     # }
     def __init__(
@@ -60,9 +60,9 @@ class FrameProcessing:
         )
 
     # {
-    #   Responsibility: [_emit: Handle emit.]
-    #   Action: [1: Handle emit.]
-    #   Param: [self: Processing instance. name: Input name. data: Input data.]
+    #   Responsibility: [_emit: Publish a MOD event when event handling is configured]
+    #   Action: [1: skip publication when no MOD API is present; 2: create and publish the named event with its data]
+    #   Param: [self: Frame coordinator publishing the event. name: Event name to publish. data: Event payload fields.]
     #   Return: [None]
     # }
     def _emit(self, name: ModEventName, data: dict[str, object]) -> None:
@@ -113,9 +113,9 @@ class FrameProcessing:
                 )
 
     # {
-    #   Responsibility: [execute: Handle execute.]
-    #   Action: [1: Handle execute.]
-    #   Param: [self: Processing instance. request: Input request.]
+    #   Responsibility: [execute: Apply inputs and gameplay updates for one frame and return the frame result]
+    #   Action: [1: reject negative frame duration; 2: apply start or restart requests and emit transitions; 3: update gameplay while playing and publish collision events; 4: update stage completion or game-over state; 5: return state, gameplay, and impact feedback]
+    #   Param: [self: Frame coordinator executing the update. request: Input flags, elapsed frame time, and movement direction.]
     #   Return: [FrameResult]
     # }
     def execute(self, request: FrameRequest) -> FrameResult:

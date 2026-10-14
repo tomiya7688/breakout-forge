@@ -46,18 +46,18 @@ class BoardCollisionProcessing:
     """Resolve one stable block collision per ball per frame."""
 
     # {
-    #   Responsibility: [__init__: Handle init.]
-    #   Action: [1: Handle init.]
-    #   Param: [damage_processing: Input damage processing.self: Resolves ball collisions and delegates layer damage. ]
+    #   Responsibility: [__init__: Select the layer-damage processor used after a block collision]
+    #   Action: [1: retain the supplied processor or create the default LayerDamageProcessing]
+    #   Param: [self: Collision processor being initialized. damage_processing: Optional handler for applying collision damage.]
     #   Return: [None]
     # }
     def __init__(self, damage_processing: LayerDamageProcessing | None = None) -> None:
         self._damage_processing = damage_processing or LayerDamageProcessing()
 
     # {
-    #   Responsibility: [resolve: Handle resolve.]
-    #   Action: [1: Handle resolve.]
-    #   Param: [ball: Input ball. board: Input board. previous_x: Input previous x. previous_y: Input previous y. damage: Input damage.self: Resolves ball collisions and delegates layer damage. ]
+    #   Responsibility: [resolve: Resolve the nearest eligible block collision and apply layer damage]
+    #   Action: [1: collect intersecting cells with a living collidable layer; 2: choose the shallowest penetration; 3: reflect and separate the ball; 4: apply damage and return collision details]
+    #   Param: [self: Collision processor resolving the frame. ball: Mutable ball state to test and update. board: Board containing candidate cells. previous_x: Ball x-coordinate before movement. previous_y: Ball y-coordinate before movement. damage: Hit points to subtract from the selected layer.]
     #   Return: [BoardCollisionResult]
     # }
     def resolve(
@@ -120,9 +120,9 @@ class BoardCollisionProcessing:
         )
 
     # {
-    #   Responsibility: [_intersects: Handle intersects.]
-    #   Action: [1: Handle intersects.]
-    #   Param: [ball: Input ball. rect: Input rect.]
+    #   Responsibility: [_intersects: Test whether the ball rectangle overlaps a cell rectangle]
+    #   Action: [1: compare the ball and cell edges on both axes; 2: return true only when both intervals overlap]
+    #   Param: [ball: Ball rectangle represented by its position and size. rect: Cell bounds to test.]
     #   Return: [bool]
     # }
     @staticmethod
@@ -135,9 +135,9 @@ class BoardCollisionProcessing:
         )
 
     # {
-    #   Responsibility: [_penetration_score: Handle penetration score.]
-    #   Action: [1: Handle penetration score.]
-    #   Param: [ball: Input ball. rect: Input rect.]
+    #   Responsibility: [_penetration_score: Measure the smaller overlap depth between a ball and a cell]
+    #   Action: [1: compute horizontal and vertical overlap; 2: return the shallower overlap for candidate ranking]
+    #   Param: [ball: Ball rectangle represented by its position and size. rect: Cell bounds used for overlap calculation.]
     #   Return: [float]
     # }
     @staticmethod
@@ -147,9 +147,9 @@ class BoardCollisionProcessing:
         return min(overlap_x, overlap_y)
 
     # {
-    #   Responsibility: [_reflection_axes: Handle reflection axes.]
-    #   Action: [1: Handle reflection axes.]
-    #   Param: [ball: Input ball. rect: Input rect. previous_x: Input previous x. previous_y: Input previous y.]
+    #   Responsibility: [_reflection_axes: Choose which velocity axes to reflect for a block impact]
+    #   Action: [1: use the previous ball position to detect a single-axis crossing; 2: when neither edge identifies an entry, compare overlap depths and choose the shallower axis]
+    #   Param: [ball: Current ball position and size. rect: Impacted cell bounds. previous_x: Ball x-coordinate before movement. previous_y: Ball y-coordinate before movement.]
     #   Return: [tuple[bool, bool]]
     # }
     @staticmethod
@@ -175,9 +175,9 @@ class BoardCollisionProcessing:
         return False, True
 
     # {
-    #   Responsibility: [_separate: Handle separate.]
-    #   Action: [1: Handle separate.]
-    #   Param: [ball: Input ball. rect: Input rect. previous_x: Input previous x. previous_y: Input previous y. reflect_x: Input reflect x. reflect_y: Input reflect y.]
+    #   Responsibility: [_separate: Move an overlapping ball outside the impacted cell after reflection]
+    #   Action: [1: use the previous position and reflected axes to choose the exit edge; 2: adjust the ball position so it no longer penetrates the cell]
+    #   Param: [ball: Mutable ball state to reposition. rect: Impacted cell bounds. previous_x: Ball x-coordinate before movement. previous_y: Ball y-coordinate before movement. reflect_x: Whether horizontal velocity was reflected. reflect_y: Whether vertical velocity was reflected.]
     #   Return: [None]
     # }
     @staticmethod

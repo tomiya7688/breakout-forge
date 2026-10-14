@@ -15,27 +15,27 @@ from breakout_forge.process.processing.collision import BoardCollisionResult
 # }
 class StageRuntime(Protocol):
     # {
-    #   Responsibility: [board: Handle board.]
-    #   Action: [1: Handle board.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [board: Expose the board currently used by the stage runtime]
+    #   Action: [1: return the active stage board]
+    #   Param: [self: Stage runtime queried for its board.]
     #   Return: [Board]
     # }
     @property
     def board(self) -> Board: ...
 
     # {
-    #   Responsibility: [score: Handle score.]
-    #   Action: [1: Handle score.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [score: Expose the score accumulated in the current stage]
+    #   Action: [1: return the active stage score]
+    #   Param: [self: Stage runtime queried for its score.]
     #   Return: [int]
     # }
     @property
     def score(self) -> int: ...
 
     # {
-    #   Responsibility: [reset: Handle reset.]
-    #   Action: [1: Handle reset.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [reset: Restore the stage board to its initial state]
+    #   Action: [1: reset stage data; 2: return the restored board for gameplay]
+    #   Param: [self: Stage runtime being reset.]
     #   Return: [Board]
     # }
     def reset(self) -> Board: ...
@@ -49,9 +49,9 @@ class StageRuntime(Protocol):
     def register_collisions(self, collisions: tuple[BoardCollisionResult, ...]) -> None: ...
 
     # {
-    #   Responsibility: [cleared: Handle cleared.]
-    #   Action: [1: Handle cleared.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [cleared: Report whether the active stage has no remaining targets]
+    #   Action: [1: check the stage completion condition; 2: return whether it is satisfied]
+    #   Param: [self: Stage runtime queried for completion.]
     #   Return: [bool]
     # }
     @property

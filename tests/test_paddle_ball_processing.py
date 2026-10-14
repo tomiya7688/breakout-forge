@@ -9,9 +9,9 @@ from breakout_forge.process.processing.paddle_ball_processing import PaddleBallP
 
 
 # {
-#   Responsibility: [_processing: Handle processing.]
-#   Action: [1: Handle processing.]
-#   Param: [board: Input board.]
+#   Responsibility: [_processing: Build paddle-and-ball processing with standard test settings]
+#   Action: [1: create fixed gameplay and playfield settings; 2: attach the optional board; 3: return the processor]
+#   Param: [board: Optional board used for collision scenarios.]
 #   Return: [PaddleBallProcessing]
 # }
 def _processing(board: Board | None = None) -> PaddleBallProcessing:
