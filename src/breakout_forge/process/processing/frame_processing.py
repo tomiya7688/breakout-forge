@@ -38,9 +38,9 @@ class FrameProcessing:
         self._mod_api = mod_api
 
     # {
-    #   Responsibility: [state_processing: Handle state processing.]
-    #   Action: [1: Handle state processing.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [state_processing: Expose the state-transition handler owned by the frame coordinator.]
+    #   Action: [1: return the owned StateProcessing instance.]
+    #   Param: [self: FrameProcessing coordinator for the current frame.]
     #   Return: [StateProcessing]
     # }
     @property
@@ -48,9 +48,9 @@ class FrameProcessing:
         return self._state_processing
 
     # {
-    #   Responsibility: [emit_stage_loaded: Handle emit stage loaded.]
-    #   Action: [1: Handle emit stage loaded.]
-    #   Param: [self: Processing instance. stage_id: Input stage id. stage_name: Input stage name.]
+    #   Responsibility: [emit_stage_loaded: Publish a STAGE_LOADED event with stage identity and display name.]
+    #   Action: [1: create the stage ID and name payload; 2: pass it to the shared MOD event publisher.]
+    #   Param: [self: FrameProcessing coordinator for the current frame. stage_id: Identifier of the stage that has finished loading. stage_name: Display name of the loaded stage.]
     #   Return: [None]
     # }
     def emit_stage_loaded(self, stage_id: str, stage_name: str) -> None:
@@ -70,9 +70,9 @@ class FrameProcessing:
             self._mod_api.emit(ModEvent(name=name, data=data))
 
     # {
-    #   Responsibility: [_emit_collision_events: Handle emit collision events.]
-    #   Action: [1: Handle emit collision events.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [_emit_collision_events: Publish block-hit, layer-destroyed, and cell-destroyed events from the latest collisions.]
+    #   Action: [1: emit BLOCK_HIT for each block collision; 2: emit LAYER_DESTROYED for a destroyed layer; 3: emit CELL_DESTROYED when the destroyed layer leaves its cell empty.]
+    #   Param: [self: FrameProcessing coordinator for the current frame.]
     #   Return: [None]
     # }
     def _emit_collision_events(self) -> None:
@@ -115,7 +115,7 @@ class FrameProcessing:
     # {
     #   Responsibility: [execute: Apply inputs and gameplay updates for one frame and return the frame result]
     #   Action: [1: reject negative frame duration; 2: apply start or restart requests and emit transitions; 3: update gameplay while playing and publish collision events; 4: update stage completion or game-over state; 5: return state, gameplay, and impact feedback]
-    #   Param: [self: Frame coordinator executing the update. request: Input flags, elapsed frame time, and movement direction.]
+    #   Param: [self: Frame coordinator executing the update. request: Start/restart flags, elapsed frame time in seconds, and normalized paddle movement direction.]
     #   Return: [FrameResult]
     # }
     def execute(self, request: FrameRequest) -> FrameResult:

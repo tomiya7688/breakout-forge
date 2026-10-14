@@ -15,7 +15,7 @@ from breakout_forge.process.processing.collision import (
 
 
 # {
-#   Responsibility: [_Paddle: Handle Paddle.]
+#   Responsibility: [_Paddle: Store the paddle rectangle in playfield coordinates.]
 #   Fields: [x: Left position in playfield coordinates. y: Top position in playfield coordinates. width: Paddle width. height: Paddle height.]
 # }
 @dataclass(slots=True)
@@ -27,7 +27,7 @@ class _Paddle:
 
 
 # {
-#   Responsibility: [_Ball: Handle Ball.]
+#   Responsibility: [_Ball: Store a moving ball rectangle and its velocity in playfield coordinates.]
 #   Fields: [x: Current left position in playfield coordinates. y: Current top position in playfield coordinates. vx: Horizontal velocity. vy: Vertical velocity. size: Ball diameter.]
 # }
 @dataclass(slots=True)
@@ -72,9 +72,9 @@ class PaddleBallProcessing:
         self.reset()
 
     # {
-    #   Responsibility: [last_board_collisions: Handle last board collisions.]
-    #   Action: [1: Handle last board collisions.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [last_board_collisions: Return block-collision results from the most recent update.]
+    #   Action: [1: expose the stored collision tuple without changing it.]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state.]
     #   Return: [tuple[BoardCollisionResult, ...]]
     # }
     @property
@@ -82,9 +82,9 @@ class PaddleBallProcessing:
         return self._last_board_collisions
 
     # {
-    #   Responsibility: [last_paddle_hits: Handle last paddle hits.]
-    #   Action: [1: Handle last paddle hits.]
-    #   Param: [self: Processing instance.]
+    #   Responsibility: [last_paddle_hits: Return the paddle-hit count from the most recent update.]
+    #   Action: [1: expose the stored hit count without changing it.]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state.]
     #   Return: [int]
     # }
     @property
@@ -94,7 +94,7 @@ class PaddleBallProcessing:
     # {
     #   Responsibility: [set_board: Replace the active board without coupling board creation to this processor]
     #   Action: [1: Replace the active board without coupling board creation to this processor]
-    #   Param: [self: Processing instance. board: Input board.]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state. board: Replacement collision board, or None to disable block collisions.]
     #   Return: [None]
     # }
     def set_board(self, board: Board | None) -> None:
@@ -140,7 +140,7 @@ class PaddleBallProcessing:
     # {
     #   Responsibility: [update: Advance gameplay and return True when all balls have fallen out]
     #   Action: [1: Advance gameplay and return True when all balls have fallen out]
-    #   Param: [self: Processing instance. delta_seconds: Input delta seconds. move_axis: Input move axis.]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state. delta_seconds: Elapsed frame time in seconds. move_axis: Normalized horizontal paddle movement, clamped to -1 through 1.]
     #   Return: [bool]
     # }
     def update(self, delta_seconds: float, move_axis: float) -> bool:

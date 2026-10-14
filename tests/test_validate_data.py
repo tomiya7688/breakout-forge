@@ -63,7 +63,7 @@ def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path)
 # {
 #   Responsibility: [_write_common: Write valid common settings used by the stage fixtures.]
 #   Action: [1: Write valid common settings used by the stage fixtures.]
-#   Param: [root: Input root.]
+#   Param: [root: Temporary repository root containing the data-validation fixtures.]
 #   Return: [None]
 # }
 def _write_common(root: Path) -> None:

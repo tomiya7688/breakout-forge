@@ -27,9 +27,9 @@ from breakout_forge.ui.processing.render_processing import RenderProcessing
 
 # {
 #   Responsibility: [_standard_runtime: Construct standard-stage settings and gameplay state for a deterministic screenshot.]
-#   Action: [1: Construct standard-stage settings and gameplay state for a deterministic screenshot.]
-#   Param: [root: Input root.]
-#   Return: [Operation result.]
+#   Action: [1: resolve common settings; 2: build the standard board; 3: initialize the paddle and ball against that board.]
+#   Param: [root: Repository root containing common settings and sample stages.]
+#   Return: [tuple[ResolvedStageSettings, StandardStageProcessing, PaddleBallProcessing]]
 # }
 def _standard_runtime(root: Path):
     settings = resolve_runtime_settings(root / "config" / "common.json")
@@ -48,9 +48,9 @@ def _standard_runtime(root: Path):
 
 # {
 #   Responsibility: [_standard_gameplay: Combine paddle-ball and stage snapshots for rendering.]
-#   Action: [1: Combine paddle-ball and stage snapshots for rendering.]
-#   Param: [stage: Input stage. paddle_ball: Input paddle ball.]
-#   Return: [Operation result.]
+#   Action: [1: capture paddle and ball state; 2: add visible block snapshots and current score.]
+#   Param: [stage: Standard-stage processor supplying blocks and score. paddle_ball: Paddle-and-ball processor supplying geometry and playfield dimensions.]
+#   Return: [GameplaySnapshot]
 # }
 def _standard_gameplay(stage, paddle_ball):
     return replace(
@@ -62,9 +62,9 @@ def _standard_gameplay(stage, paddle_ball):
 
 # {
 #   Responsibility: [_image_snapshot: Load an image stage and produce gameplay state, assets, and optional layer reveal.]
-#   Action: [1: Load an image stage and produce gameplay state, assets, and optional layer reveal.]
-#   Param: [root: Input root. stage_id: Input stage id. break_top: Input break top.]
-#   Return: [Operation result.]
+#   Action: [1: load the stage and image assets; 2: optionally damage the top layer; 3: create the gameplay snapshot; 4: return settings, gameplay, assets, and display name.]
+#   Param: [root: Repository root containing common settings and stage folders. stage_id: Folder ID of the image stage to load. break_top: Whether to damage the top layer in a multi-layer cell before capture.]
+#   Return: [tuple[ResolvedStageSettings, GameplaySnapshot, tuple[PreparedImageAsset, ...], str]]
 # }
 def _image_snapshot(root: Path, stage_id: str, *, break_top: bool = False):
     data = DataMessenger(DataCommander())
@@ -107,7 +107,7 @@ def _image_snapshot(root: Path, stage_id: str, *, break_top: bool = False):
 # {
 #   Responsibility: [_capture: Render one release state and save its screenshot metadata.]
 #   Action: [1: Render one release state and save its screenshot metadata.]
-#   Param: [output: Input output. name: Input name. settings: Input settings. result: Input result. assets: Input assets. stage_name: Input stage name.]
+#   Param: [output: Directory for the PNG screenshot. name: Stable screenshot name used for its file. settings: Resolved settings controlling window size and appearance. result: Frame state rendered into the screenshot. assets: Prepared image assets referenced by the frame. stage_name: Title shown by the renderer.]
 #   Return: [dict[str, object]]
 # }
 def _capture(
@@ -139,7 +139,7 @@ def _capture(
 # {
 #   Responsibility: [capture_release_ui: Generate the nine deterministic screenshots and their manifest for review.]
 #   Action: [1: Generate the nine deterministic screenshots and their manifest for review.]
-#   Param: [project_root: Input project root. output: Input output.]
+#   Param: [project_root: Repository root supplying settings and sample stages. output: Directory receiving screenshots and the manifest.]
 #   Return: [list[dict[str, object]]]
 # }
 def capture_release_ui(project_root: Path, output: Path) -> list[dict[str, object]]:

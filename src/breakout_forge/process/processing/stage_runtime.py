@@ -10,7 +10,7 @@ from breakout_forge.process.processing.collision import BoardCollisionResult
 
 
 # {
-#   Responsibility: [StageRuntime: Handle Stage Runtime.]
+#   Responsibility: [StageRuntime: Define the board, score, reset, collision, completion, and snapshot operations required by a stage runtime.]
 #   Fields: [[]]
 # }
 class StageRuntime(Protocol):

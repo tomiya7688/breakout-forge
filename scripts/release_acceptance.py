@@ -20,7 +20,7 @@ class ReleaseAcceptanceError(RuntimeError):
 # {
 #   Responsibility: [_run: Run a packaged executable command and include diagnostics on failure.]
 #   Action: [1: Run a packaged executable command and include diagnostics on failure.]
-#   Param: [executable: Input executable. cwd: Input cwd. *args: Input *args.]
+#   Param: [executable: Packaged executable to launch. cwd: Working directory used by the process. *args: Command-line arguments passed to the executable.]
 #   Return: [subprocess.CompletedProcess[str]]
 # }
 def _run(
@@ -47,7 +47,7 @@ def _run(
 # {
 #   Responsibility: [verify_release_distribution: Check packaged files, stage loading, release probe output, and working-directory independence.]
 #   Action: [1: Check packaged files, stage loading, release probe output, and working-directory independence.]
-#   Param: [dist_root: Input dist root. expected_version: Input expected version.]
+#   Param: [dist_root: Root directory of the packaged game distribution. expected_version: Release version expected from the executable and bundled metadata.]
 #   Return: [None]
 # }
 def verify_release_distribution(dist_root: Path, expected_version: str) -> None:

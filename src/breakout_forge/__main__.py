@@ -56,7 +56,7 @@ def _stage_argument(value: str) -> Path:
 # {
 #   Responsibility: [_validate_stage: Load a stage and decode each referenced image without starting pygame.]
 #   Action: [1: Load a stage and decode each referenced image without starting pygame.]
-#   Param: [stage_path: Input stage path.]
+#   Param: [stage_path: Stage ID or explicit stage JSON path to validate.]
 #   Return: [int]
 # }
 def _validate_stage(stage_path: Path) -> int:
@@ -82,7 +82,7 @@ def _validate_stage(stage_path: Path) -> int:
 # {
 #   Responsibility: [_release_probe: Validate release samples and write machine-readable diagnostics.]
 #   Action: [1: Validate release samples and write machine-readable diagnostics.]
-#   Param: [output_path: Input output path.]
+#   Param: [output_path: JSON file path that receives release-probe diagnostics.]
 #   Return: [int]
 # }
 def _release_probe(output_path: Path) -> int:
@@ -118,7 +118,7 @@ def _release_probe(output_path: Path) -> int:
 # {
 #   Responsibility: [main: Parse command-line options and route to validation, stage selection, or gameplay.]
 #   Action: [1: Parse command-line options and route to validation, stage selection, or gameplay.]
-#   Param: [argv: Input argv.]
+#   Param: [argv: Optional command-line tokens; when omitted, argparse reads the process arguments.]
 #   Return: [int]
 # }
 def main(argv: list[str] | None = None) -> int:

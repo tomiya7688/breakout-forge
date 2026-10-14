@@ -14,7 +14,7 @@ TOP_LEVEL_FILES = ("README.md", "LICENSE", "THIRD_PARTY_NOTICES.md")
 # {
 #   Responsibility: [prepare_distribution: Copy required editable data, notices, user guide, and userdata beside the executable.]
 #   Action: [1: Copy required editable data, notices, user guide, and userdata beside the executable.]
-#   Param: [project_root: Input project root. dist_root: Input dist root.]
+#   Param: [project_root: Repository root containing files to package. dist_root: Destination directory for the external distribution layout.]
 #   Return: [None]
 # }
 def prepare_distribution(project_root: Path, dist_root: Path) -> None:

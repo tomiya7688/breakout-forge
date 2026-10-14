@@ -29,8 +29,8 @@ COMMON = ROOT / "config" / "common.json"
 # {
 #   Responsibility: [_load_stage: Load a repository stage and prepare its referenced image assets.]
 #   Action: [1: Load a repository stage and prepare its referenced image assets.]
-#   Param: [stage_id: Input stage id.]
-#   Return: [Operation result.]
+#   Param: [stage_id: Stage folder ID passed to the packaged executable.]
+#   Return: [tuple[ResolvedStageDefinition, tuple[PreparedImageAsset, ...]]]
 # }
 def _load_stage(stage_id: str):
     data = DataMessenger(DataCommander())

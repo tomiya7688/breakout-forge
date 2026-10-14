@@ -18,7 +18,7 @@ from breakout_forge.ui.processing.render_processing import RenderProcessing
 
 # {
 #   Responsibility: [RuntimeProcessing: Own pygame initialization, frame timing, event polling, rendering, and shutdown.]
-#   Fields: [_messenger: UI-to-Process boundary. _display_settings: Window and frame-rate settings. _appearance_settings: Rendering settings. _event_processing: Input translator. _render_processing: Drawing unit.]
+#   Fields: [_messenger: UI-to-Process boundary. _display_settings: Window and frame-rate settings. _appearance_settings: Rendering settings. _event_processing: Converts pygame events and keyboard state into frame input. _render_processing: Draws the game surface, HUD, and result effects.]
 # }
 class RuntimeProcessing:
     """Own the pygame loop while delegating event and render work."""
@@ -26,7 +26,7 @@ class RuntimeProcessing:
     # {
     #   Responsibility: [__init__: Store the components and settings required by this processing unit.]
     #   Action: [1: Store the components and settings required by this processing unit.]
-    #   Param: [self: Processing instance. messenger: Input messenger. display_settings: Input display settings. appearance_settings: Input appearance settings. event_processing: Input event processing. render_processing: Input render processing. prepared_assets: Input prepared assets. stage_name: Input stage name. impact_feedback_settings: Input impact feedback settings.]
+    #   Param: [self: RuntimeProcessing loop controller managing pygame lifecycle. messenger: UI-to-Process frame request boundary. display_settings: Window dimensions, title, and frame rate. appearance_settings: Colors, fonts, HUD, and result-panel settings. event_processing: Optional pygame input translator. render_processing: Optional renderer override. prepared_assets: Image assets available to the renderer. stage_name: Stage title shown in the window. impact_feedback_settings: Optional settings for collision feedback.]
     #   Return: [None]
     # }
     def __init__(
@@ -54,7 +54,7 @@ class RuntimeProcessing:
     # {
     #   Responsibility: [run: Run the pygame game loop until the user exits or returns to stage selection.]
     #   Action: [1: Run the pygame game loop until the user exits or returns to stage selection.]
-    #   Param: [self: Processing instance.]
+    #   Param: [self: RuntimeProcessing loop controller managing pygame lifecycle.]
     #   Return: [int]
     # }
     def run(self) -> int:

@@ -5,7 +5,7 @@ from breakout_forge.process.processing.collision import BoardCollisionProcessing
 
 
 # {
-#   Responsibility: [Ball: Handle Ball.]
+#   Responsibility: [Ball: Store mutable position, velocity, and size for collision test scenarios.]
 #   Fields: [x: Current left position in playfield coordinates. y: Current top position in playfield coordinates. vx: Horizontal velocity. vy: Vertical velocity. size: Ball diameter.]
 # }
 @dataclass
@@ -18,9 +18,9 @@ class Ball:
 
 
 # {
-#   Responsibility: [_single_cell_board: Handle single cell board.]
-#   Action: [1: Handle single cell board.]
-#   Param: [*layers: Input *layers.]
+#   Responsibility: [_single_cell_board: Create a 1 by 1 board containing the supplied test layers.]
+#   Action: [1: create a cell at (0, 0); 2: append each supplied layer; 3: return the board.]
+#   Param: [*layers: Block layers appended to the single test cell in stack order.]
 #   Return: [Board]
 # }
 def _single_cell_board(*layers: BlockLayer) -> Board:

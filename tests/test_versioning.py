@@ -9,8 +9,8 @@ from scripts.check_release_version import verify_release_version
 
 
 # {
-#   Responsibility: [test_v1_version_source: Handle test v1 version source.]
-#   Action: [1: Handle test v1 version source.]
+#   Responsibility: [test_v1_version_source: Verify that v1 version source.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that v1 version source.]
 #   Param: [[]]
 #   Return: [None]
 # }
@@ -32,8 +32,8 @@ def test_release_tag_must_match_version() -> None:
 
 
 # {
-#   Responsibility: [test_pyproject_uses_dynamic_package_version: Handle test pyproject uses dynamic package version.]
-#   Action: [1: Handle test pyproject uses dynamic package version.]
+#   Responsibility: [test_pyproject_uses_dynamic_package_version: Verify that pyproject uses dynamic package version.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that pyproject uses dynamic package version.]
 #   Param: [[]]
 #   Return: [None]
 # }
@@ -50,9 +50,9 @@ def test_pyproject_uses_dynamic_package_version() -> None:
 
 
 # {
-#   Responsibility: [test_source_version_cli: Handle test source version cli.]
-#   Action: [1: Handle test source version cli.]
-#   Param: [capsys: Input capsys.]
+#   Responsibility: [test_source_version_cli: Verify that source version cli.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that source version cli.]
+#   Param: [capsys: Pytest fixture that captures standard output and error.]
 #   Return: [None]
 # }
 def test_source_version_cli(capsys: pytest.CaptureFixture[str]) -> None:

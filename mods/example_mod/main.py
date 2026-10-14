@@ -8,7 +8,7 @@ logger = logging.getLogger("breakout_forge.mods.example")
 # {
 #   Responsibility: [setup: Register the example handlers for supported game events.]
 #   Action: [1: Register the example handlers for supported game events.]
-#   Param: [api: Input api.]
+#   Param: [api: Public MOD API used to subscribe handlers to game events.]
 #   Return: [No return value.]
 # }
 def setup(api):
@@ -20,7 +20,7 @@ def setup(api):
 # {
 #   Responsibility: [on_stage_loaded: Log the name of a stage after it loads.]
 #   Action: [1: Log the name of a stage after it loads.]
-#   Param: [event: Input event.]
+#   Param: [event: Event name and payload delivered to this handler.]
 #   Return: [No return value.]
 # }
 def on_stage_loaded(event):
@@ -30,7 +30,7 @@ def on_stage_loaded(event):
 # {
 #   Responsibility: [on_layer_destroyed: Log the grid position and id of a destroyed layer.]
 #   Action: [1: Log the grid position and id of a destroyed layer.]
-#   Param: [event: Input event.]
+#   Param: [event: Event name and payload delivered to this handler.]
 #   Return: [No return value.]
 # }
 def on_layer_destroyed(event):
@@ -45,7 +45,7 @@ def on_layer_destroyed(event):
 # {
 #   Responsibility: [on_stage_cleared: Log the final score when a stage is cleared.]
 #   Action: [1: Log the final score when a stage is cleared.]
-#   Param: [event: Input event.]
+#   Param: [event: Event name and payload delivered to this handler.]
 #   Return: [No return value.]
 # }
 def on_stage_cleared(event):

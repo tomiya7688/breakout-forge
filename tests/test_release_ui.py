@@ -14,14 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 # {
 #   Responsibility: [_approved_report: Build complete UI-review evidence for validator tests.]
 #   Action: [1: Build complete UI-review evidence for validator tests.]
-#   Param: [version: Input version.]
+#   Param: [version: Release version written into the review fixture.]
 #   Return: [dict]
 # }
 def _approved_report(version: str) -> dict:
     # {
     #   Responsibility: [approved: Create one approved reviewer entry for a named tool.]
     #   Action: [1: Create one approved reviewer entry for a named tool.]
-    #   Param: [tool: Input tool.]
+    #   Param: [tool: Executable name used in the captured command record.]
     #   Return: [dict]
     # }
     def approved(tool: str) -> dict:

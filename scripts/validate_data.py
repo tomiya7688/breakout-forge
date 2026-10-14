@@ -15,7 +15,7 @@ from breakout_forge.data.processing.stage_processing import load_stage_definitio
 # {
 #   Responsibility: [validate_repository_data: Validate shared settings, stages, images, and repository MOD registration.]
 #   Action: [1: Validate shared settings, stages, images, and repository MOD registration.]
-#   Param: [project_root: Input project root.]
+#   Param: [project_root: Repository root whose settings, stages, assets, and MODs are validated.]
 #   Return: [None]
 # }
 def validate_repository_data(project_root: Path) -> None:

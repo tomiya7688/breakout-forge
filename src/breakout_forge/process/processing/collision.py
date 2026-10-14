@@ -12,7 +12,7 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   Responsibility: [MutableBall: Handle Mutable Ball.]
+#   Responsibility: [MutableBall: Define the mutable position, velocity, and size required by board collision resolution.]
 #   Fields: [x: Current left position. y: Current top position. vx: Horizontal velocity. vy: Vertical velocity. size: Ball diameter.]
 # }
 class MutableBall(Protocol):
@@ -24,7 +24,7 @@ class MutableBall(Protocol):
 
 
 # {
-#   Responsibility: [BoardCollisionResult: Handle Board Collision Result.]
+#   Responsibility: [BoardCollisionResult: Record whether a cell was hit, how the ball reflected, and any resulting layer damage.]
 #   Fields: [collided: Whether a board cell was hit. column: Hit cell column when collided. row: Hit cell row when collided. reflected_x: Whether horizontal velocity was reversed. reflected_y: Whether vertical velocity was reversed. damage: Layer damage result when a cell was hit. rect: Snapshot of the hit cell bounds.]
 # }
 @dataclass(frozen=True, slots=True)

@@ -26,7 +26,7 @@ from breakout_forge.ui.processing.runtime_processing import RuntimeProcessing
 # {
 #   Responsibility: [create_application: Compose Data, Process, and UI components for the selected stage.]
 #   Action: [1: Compose Data, Process, and UI components for the selected stage.]
-#   Param: [common_path: Input common path. stage_path: Input stage path. mods_dir: Input mods dir. base_dir: Input base dir. user_settings_path: Input user settings path.]
+#   Param: [common_path: Optional shared settings JSON path overriding the resolved application path. stage_path: Optional stage JSON path to launch directly. mods_dir: Optional MOD directory overriding the resolved application path. base_dir: Optional application root for resolving external paths. user_settings_path: Optional user settings JSON path overriding the resolved application path.]
 #   Return: [UiCommander]
 # }
 def create_application(

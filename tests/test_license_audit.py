@@ -9,7 +9,7 @@ from scripts.audit_licenses import LicenseAuditError, audit_repository_licenses
 # {
 #   Responsibility: [_minimal_license_layout: Create the smallest valid asset and license layout for audit tests.]
 #   Action: [1: Create the smallest valid asset and license layout for audit tests.]
-#   Param: [root: Input root.]
+#   Param: [root: Temporary repository root populated with license-audit fixtures.]
 #   Return: [None]
 # }
 def _minimal_license_layout(root: Path) -> None:

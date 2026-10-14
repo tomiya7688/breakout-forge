@@ -29,8 +29,8 @@ def _layer(path: Path) -> StageLayerDefinition:
 
 
 # {
-#   Responsibility: [test_supported_image_formats_are_decoded: Handle test supported image formats are decoded.]
-#   Action: [1: Handle test supported image formats are decoded.]
+#   Responsibility: [test_supported_image_formats_are_decoded: Verify that supported image formats are decoded.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that supported image formats are decoded.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files. suffix: File extension used for the encoded image. format_name: Pillow format used to encode the image.]
 #   Return: [None]
 # }
@@ -61,8 +61,8 @@ def test_supported_image_formats_are_decoded(
 
 
 # {
-#   Responsibility: [test_remove_background_makes_background_only_tiles_inactive: Handle test remove background makes background only tiles inactive.]
-#   Action: [1: Handle test remove background makes background only tiles inactive.]
+#   Responsibility: [test_remove_background_makes_background_only_tiles_inactive: Verify that remove background makes background only tiles inactive.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that remove background makes background only tiles inactive.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -87,8 +87,8 @@ def test_remove_background_makes_background_only_tiles_inactive(tmp_path: Path) 
 
 
 # {
-#   Responsibility: [test_keep_background_keeps_background_tiles_active: Handle test keep background keeps background tiles active.]
-#   Action: [1: Handle test keep background keeps background tiles active.]
+#   Responsibility: [test_keep_background_keeps_background_tiles_active: Verify that keep background keeps background tiles active.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that keep background keeps background tiles active.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -109,8 +109,8 @@ def test_keep_background_keeps_background_tiles_active(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_split_cannot_exceed_source_pixel_dimensions: Handle test split cannot exceed source pixel dimensions.]
-#   Action: [1: Handle test split cannot exceed source pixel dimensions.]
+#   Responsibility: [test_split_cannot_exceed_source_pixel_dimensions: Verify that split cannot exceed source pixel dimensions.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that split cannot exceed source pixel dimensions.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }

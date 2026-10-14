@@ -23,7 +23,7 @@ class ProcessMessenger:
     # {
     #   Responsibility: [update_frame: Forward a UI frame request to the Process commander]
     #   Action: [1: pass the request to the commander; 2: return the resulting frame state]
-    #   Param: [self: Messenger forwarding the request. request: Input state and timing for the frame update.]
+    #   Param: [self: Messenger forwarding the request. request: Frame state, elapsed time, and movement controls to forward.]
     #   Return: [FrameResult]
     # }
     def update_frame(self, request: FrameRequest) -> FrameResult:

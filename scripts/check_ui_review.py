@@ -26,7 +26,7 @@ REVIEW_KEYS = (
 # {
 #   Responsibility: [check_ui_review: Require version-matched approval evidence and no release blockers.]
 #   Action: [1: Require version-matched approval evidence and no release blockers.]
-#   Param: [report_path: Input report path. expected_version: Input expected version. manual_only: Input manual only.]
+#   Param: [report_path: Path to the UI review report JSON. expected_version: Release version that the report must cover. manual_only: Whether to require manual review evidence instead of automated capture evidence.]
 #   Return: [None]
 # }
 def check_ui_review(

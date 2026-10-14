@@ -30,7 +30,7 @@ class EventProcessing:
     # {
     #   Responsibility: [poll: Read pygame events and return one frame of UI input.]
     #   Action: [1: Read pygame events and return one frame of UI input.]
-    #   Param: [self: Processing instance. state: Input state.]
+    #   Param: [self: EventProcessing translator converting pygame input to frame input. state: Current game state used to decide whether the stage-select key is active.]
     #   Return: [UiFrameInput]
     # }
     def poll(self, state: GameState = GameState.READY) -> UiFrameInput:

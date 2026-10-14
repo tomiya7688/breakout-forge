@@ -19,7 +19,7 @@ class VisualRegressionError(RuntimeError):
 # {
 #   Responsibility: [check_visual_baseline: Compare screenshot names and hashes with the approved release baseline.]
 #   Action: [1: Compare screenshot names and hashes with the approved release baseline.]
-#   Param: [images_dir: Input images dir. baseline_path: Input baseline path. expected_version: Input expected version.]
+#   Param: [images_dir: Directory containing screenshots to compare. baseline_path: Path to the approved visual baseline manifest. expected_version: Release version required by the manifest.]
 #   Return: [None]
 # }
 def check_visual_baseline(images_dir: Path, baseline_path: Path, expected_version: str) -> None:

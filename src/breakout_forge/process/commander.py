@@ -23,7 +23,7 @@ class ProcessCommander:
     # {
     #   Responsibility: [update_frame: Dispatch one frame request to the frame processor]
     #   Action: [1: execute the request through FrameProcessing; 2: return the resulting frame state]
-    #   Param: [self: Commander dispatching the frame. request: Input state and timing for the frame update.]
+    #   Param: [self: Commander dispatching the frame. request: Frame state, elapsed time, and movement controls to process.]
     #   Return: [FrameResult]
     # }
     def update_frame(self, request: FrameRequest) -> FrameResult:

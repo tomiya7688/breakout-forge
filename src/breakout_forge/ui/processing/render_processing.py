@@ -21,7 +21,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [__init__: Store the components and settings required by this processing unit.]
     #   Action: [1: Store the components and settings required by this processing unit.]
-    #   Param: [self: Processing instance. appearance: Input appearance. prepared_assets: Input prepared assets. stage_name: Input stage name. impact_feedback_settings: Input impact feedback settings.]
+    #   Param: [self: Renderer storing resources and transient feedback state. appearance: Visual and HUD settings used for drawing. prepared_assets: Image assets referenced by rendered blocks. stage_name: Stage title displayed in the HUD. impact_feedback_settings: Optional collision-effect duration and intensity settings.]
     #   Return: [None]
     # }
     def __init__(
@@ -47,7 +47,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_surface_for: Find the prepared image surface by asset id.]
     #   Action: [1: Find the prepared image surface by asset id.]
-    #   Param: [self: Processing instance. asset_id: Input asset id.]
+    #   Param: [self: Renderer owning the decoded-surface cache. asset_id: ID of the prepared image asset to decode or retrieve.]
     #   Return: [pygame.Surface]
     # }
     def _surface_for(self, asset_id: str) -> pygame.Surface:
@@ -127,7 +127,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_font: Create the font used to render stage-selection text.]
     #   Action: [1: Create the font used to render stage-selection text.]
-    #   Param: [size: Input size.]
+    #   Param: [size: Font size in pixels.]
     #   Return: [pygame.font.Font]
     # }
     @staticmethod
@@ -154,7 +154,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_hud_layout: Calculate the HUD panel and text positions for the current display.]
     #   Action: [1: Calculate the HUD panel and text positions for the current display.]
-    #   Param: [self: Processing instance. screen: Input screen. state: Input state.]
+    #   Param: [self: Renderer applying state-specific overlays. screen: Pygame surface receiving the overlay. state: Current game state selecting the overlay text.]
     #   Return: [tuple[pygame.Rect, int, int, int, bool]]
     # }
     def _hud_layout(
@@ -182,7 +182,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_render_hud: Draw score, state, and help text on the display.]
     #   Action: [1: Draw score, state, and help text on the display.]
-    #   Param: [self: Processing instance. screen: Input screen. result: Input result. panel: Input panel. margin: Input margin. padding: Input padding. help_font_size: Input help font size. show_help: Input show help.]
+    #   Param: [self: Renderer drawing the result panel. screen: Pygame surface receiving the panel. result: Frame result supplying score and game state. panel: Panel rectangle in logical coordinates. margin: Space between panel content and its bounds. padding: Spacing between text elements. help_font_size: Help-text font size in pixels. show_help: Whether to render the control hint.]
     #   Return: [None]
     # }
     def _render_hud(
@@ -256,7 +256,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_advance_impacts: Advance transient impact and destruction feedback timers.]
     #   Action: [1: Advance transient impact and destruction feedback timers.]
-    #   Param: [self: Processing instance. feedback: Input feedback. delta_seconds: Input delta seconds.]
+    #   Param: [self: Renderer updating feedback animation state. feedback: Impact events from the current frame. delta_seconds: Elapsed frame time in seconds.]
     #   Return: [None]
     # }
     def _advance_impacts(
@@ -286,7 +286,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [_render_impacts: Draw active collision and destruction feedback.]
     #   Action: [1: Draw active collision and destruction feedback.]
-    #   Param: [self: Processing instance. screen: Input screen. scale: Input scale. offset_x: Input offset x. offset_y: Input offset y.]
+    #   Param: [self: Renderer drawing the playfield background. screen: Pygame surface receiving the background. scale: Scale from logical playfield coordinates to pixels. offset_x: Horizontal offset in pixels. offset_y: Vertical offset in pixels.]
     #   Return: [None]
     # }
     def _render_impacts(
@@ -344,7 +344,7 @@ class RenderProcessing:
     # {
     #   Responsibility: [render: Draw the current gameplay frame and update transient feedback.]
     #   Action: [1: Draw the current gameplay frame and update transient feedback.]
-    #   Param: [self: Processing instance. screen: Input screen. result: Input result. delta_seconds: Input delta seconds.]
+    #   Param: [self: Renderer drawing one frame. screen: Pygame surface receiving the frame. result: Frame state and gameplay snapshot to render. delta_seconds: Elapsed frame time used for impact feedback.]
     #   Return: [None]
     # }
     def render(

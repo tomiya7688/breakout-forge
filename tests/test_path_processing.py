@@ -11,8 +11,8 @@ from breakout_forge.data.processing.path_processing import (
 
 
 # {
-#   Responsibility: [test_source_base_dir_is_derived_from_package_location: Handle test source base dir is derived from package location.]
-#   Action: [1: Handle test source base dir is derived from package location.]
+#   Responsibility: [test_source_base_dir_is_derived_from_package_location: Verify source-mode root resolution walks from the package file to the repository root.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that source base dir is derived from package location.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -33,8 +33,8 @@ def test_source_base_dir_is_derived_from_package_location(tmp_path: Path) -> Non
 
 
 # {
-#   Responsibility: [test_frozen_base_dir_is_executable_parent: Handle test frozen base dir is executable parent.]
-#   Action: [1: Handle test frozen base dir is executable parent.]
+#   Responsibility: [test_frozen_base_dir_is_executable_parent: Verify that frozen base dir is executable parent.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that frozen base dir is executable parent.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -47,8 +47,8 @@ def test_frozen_base_dir_is_executable_parent(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_external_paths_use_one_shared_base_and_create_userdata: Handle test external paths use one shared base and create userdata.]
-#   Action: [1: Handle test external paths use one shared base and create userdata.]
+#   Responsibility: [test_external_paths_use_one_shared_base_and_create_userdata: Verify that external paths use one shared base and create userdata.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that external paths use one shared base and create userdata.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -67,8 +67,8 @@ def test_external_paths_use_one_shared_base_and_create_userdata(tmp_path: Path) 
 
 
 # {
-#   Responsibility: [test_stage_json_path_is_rooted_in_external_stages_dir: Handle test stage json path is rooted in external stages dir.]
-#   Action: [1: Handle test stage json path is rooted in external stages dir.]
+#   Responsibility: [test_stage_json_path_is_rooted_in_external_stages_dir: Verify that stage json path is rooted in external stages dir.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that stage json path is rooted in external stages dir.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -79,8 +79,8 @@ def test_stage_json_path_is_rooted_in_external_stages_dir(tmp_path: Path) -> Non
 
 
 # {
-#   Responsibility: [test_require_file_has_clear_missing_file_error: Handle test require file has clear missing file error.]
-#   Action: [1: Handle test require file has clear missing file error.]
+#   Responsibility: [test_require_file_has_clear_missing_file_error: Verify that require file has clear missing file error.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that require file has clear missing file error.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -92,8 +92,8 @@ def test_require_file_has_clear_missing_file_error(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_explicit_relative_path_is_anchored_to_external_base: Handle test explicit relative path is anchored to external base.]
-#   Action: [1: Handle test explicit relative path is anchored to external base.]
+#   Responsibility: [test_explicit_relative_path_is_anchored_to_external_base: Verify that explicit relative path is anchored to external base.]
+#   Action: [1: Arrange the scenario, perform the operation, and assert that explicit relative path is anchored to external base.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }

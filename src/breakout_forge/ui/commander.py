@@ -13,7 +13,7 @@ class UiCommander:
     # {
     #   Responsibility: [__init__: Store the components and settings required by this processing unit.]
     #   Action: [1: Store the components and settings required by this processing unit.]
-    #   Param: [self: Processing instance. runtime_processing: Input runtime processing.]
+    #   Param: [self: UiCommander exposing the application run operation. runtime_processing: Pygame loop controller responsible for event polling, rendering, and shutdown.]
     #   Return: [None]
     # }
     def __init__(self, runtime_processing: RuntimeProcessing) -> None:
@@ -22,7 +22,7 @@ class UiCommander:
     # {
     #   Responsibility: [run: Run the pygame game loop until the user exits or returns to stage selection.]
     #   Action: [1: Run the pygame game loop until the user exits or returns to stage selection.]
-    #   Param: [self: Processing instance.]
+    #   Param: [self: UiCommander exposing the application run operation.]
     #   Return: [int]
     # }
     def run(self) -> int:

@@ -31,7 +31,7 @@ class ModApi:
     # {
     #   Responsibility: [__init__: Initialize event subscription storage and its logger.]
     #   Action: [1: Initialize event subscription storage and its logger.]
-    #   Param: [self: Owning API instance. logger: Input logger.]
+    #   Param: [self: Owning API instance. logger: Optional logger for MOD handler failures.]
     #   Return: [None]
     # }
     def __init__(self, logger: logging.Logger | None = None) -> None:
@@ -44,7 +44,7 @@ class ModApi:
     # {
     #   Responsibility: [_enter_registration: Set the MOD identity used by subsequent subscribe calls.]
     #   Action: [1: Set the MOD identity used by subsequent subscribe calls.]
-    #   Param: [self: Owning API instance. mod_id: Input mod id.]
+    #   Param: [self: Owning API instance. mod_id: ID of the MOD currently registering handlers.]
     #   Return: [None]
     # }
     def _enter_registration(self, mod_id: str) -> None:
@@ -62,7 +62,7 @@ class ModApi:
     # {
     #   Responsibility: [subscribe: Validate and register an event handler for the active MOD.]
     #   Action: [1: Validate and register an event handler for the active MOD.]
-    #   Param: [self: Owning API instance. event_name: Input event name. handler: Input handler.]
+    #   Param: [self: Owning API instance. event_name: Supported event name to subscribe to. handler: Callable invoked when that event is emitted.]
     #   Return: [None]
     # }
     def subscribe(self, event_name: str | ModEventName, handler: ModHandler) -> None:
@@ -81,7 +81,7 @@ class ModApi:
     # {
     #   Responsibility: [emit: Dispatch an event to a stable snapshot of subscribed handlers.]
     #   Action: [1: Dispatch an event to a stable snapshot of subscribed handlers.]
-    #   Param: [self: Owning API instance. event: Input event.]
+    #   Param: [self: Owning API instance. event: Event and payload delivered to matching subscribers.]
     #   Return: [None]
     # }
     def emit(self, event: ModEvent) -> None:

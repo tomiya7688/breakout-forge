@@ -20,9 +20,9 @@ class RectValue:
     height: float
 
     # {
-    #   Responsibility: [__post_init__: Require non-negative grid coordinates for the cell]
-    #   Action: [1: reject a negative column or row]
-    #   Param: [self: Cell being validated.]
+    #   Responsibility: [__post_init__: Require positive width and height for a rectangle.]
+    #   Action: [1: reject non-positive rectangle dimensions.]
+    #   Param: [self: RectValue whose width and height are validated.]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -44,9 +44,9 @@ class SourceRectValue:
     height: int
 
     # {
-    #   Responsibility: [__post_init__: Handle post init.]
-    #   Action: [1: Handle post init.]
-    #   Param: [[]self: Instance of SourceRectValue. ]
+    #   Responsibility: [__post_init__: Require positive source-image rectangle dimensions.]
+    #   Action: [1: reject a non-positive source width or height.]
+    #   Param: [self: SourceRectValue whose pixel dimensions are validated.]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -74,9 +74,9 @@ class BlockLayer:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     # {
-    #   Responsibility: [__post_init__: Handle post init.]
-    #   Action: [1: Handle post init.]
-    #   Param: [[]self: Instance of BlockLayer. ]
+    #   Responsibility: [__post_init__: Validate the layer ID and hit-point bounds.]
+    #   Action: [1: require a non-empty ID; 2: require positive max_hp; 3: require hp between zero and max_hp.]
+    #   Param: [self: BlockLayer being validated.]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -113,9 +113,9 @@ class BlockCell:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     # {
-    #   Responsibility: [__post_init__: Handle post init.]
-    #   Action: [1: Handle post init.]
-    #   Param: [[]self: Instance of BlockCell. ]
+    #   Responsibility: [__post_init__: Require non-negative grid coordinates for the cell.]
+    #   Action: [1: reject a negative column or row.]
+    #   Param: [self: Board cell whose coordinates or layer stack are queried.]
     #   Return: [None]
     # }
     def __post_init__(self) -> None:
@@ -125,7 +125,7 @@ class BlockCell:
     # {
     #   Responsibility: [push_layer: Push a layer on top of the cell stack]
     #   Action: [1: Push a layer on top of the cell stack]
-    #   Param: [layer: Input layer.self: Instance of BlockCell. ]
+    #   Param: [self: Cell whose layer stack is extended. layer: Layer appended to the top of the stack.]
     #   Return: [None]
     # }
     def push_layer(self, layer: BlockLayer) -> None:
@@ -136,7 +136,7 @@ class BlockCell:
     # {
     #   Responsibility: [top_layer: Return the top alive layer regardless of collision/visibility flags]
     #   Action: [1: Return the top alive layer regardless of collision/visibility flags]
-    #   Param: [[]self: Instance of BlockCell. ]
+    #   Param: [self: Board cell whose coordinates or layer stack are queried.]
     #   Return: [BlockLayer | None]
     # }
     def top_layer(self) -> BlockLayer | None:
@@ -150,7 +150,7 @@ class BlockCell:
     # {
     #   Responsibility: [top_collidable_layer: Return the top alive collidable layer]
     #   Action: [1: Return the top alive collidable layer]
-    #   Param: [[]self: Instance of BlockCell. ]
+    #   Param: [self: Board cell whose coordinates or layer stack are queried.]
     #   Return: [BlockLayer | None]
     # }
     def top_collidable_layer(self) -> BlockLayer | None:
@@ -164,7 +164,7 @@ class BlockCell:
     # {
     #   Responsibility: [top_visible_layer: Return the top alive visible layer]
     #   Action: [1: Return the top alive visible layer]
-    #   Param: [[]self: Instance of BlockCell. ]
+    #   Param: [self: Board cell whose coordinates or layer stack are queried.]
     #   Return: [BlockLayer | None]
     # }
     def top_visible_layer(self) -> BlockLayer | None:

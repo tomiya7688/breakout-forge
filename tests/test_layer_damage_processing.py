@@ -158,7 +158,7 @@ def test_empty_or_non_collidable_cell_returns_ignored_result() -> None:
 # {
 #   Responsibility: [test_damage_must_be_positive_integer: Verify that damage must be positive integer.]
 #   Action: [1: Verify that damage must be positive integer.]
-#   Param: [damage: Input damage.]
+#   Param: [damage: Positive hit-point amount requested for the target layer.]
 #   Return: [None]
 # }
 @pytest.mark.parametrize("damage", [0, -1, 1.5, True])

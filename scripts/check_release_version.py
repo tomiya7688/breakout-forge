@@ -10,7 +10,7 @@ from breakout_forge import __version__
 # {
 #   Responsibility: [verify_release_version: Require a release tag matching the package version.]
 #   Action: [1: Require a release tag matching the package version.]
-#   Param: [tag: Input tag.]
+#   Param: [tag: Release tag whose version must match the project version.]
 #   Return: [None]
 # }
 def verify_release_version(tag: str) -> None:

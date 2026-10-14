@@ -14,7 +14,7 @@ class UiMessenger:
     # {
     #   Responsibility: [__init__: Store the components and settings required by this processing unit.]
     #   Action: [1: Store the components and settings required by this processing unit.]
-    #   Param: [self: Processing instance. process_messenger: Input process messenger.]
+    #   Param: [self: UiMessenger forwarding UI controls to the Process layer. process_messenger: Process-layer boundary that executes frame requests.]
     #   Return: [None]
     # }
     def __init__(self, process_messenger: ProcessMessenger) -> None:
@@ -23,7 +23,7 @@ class UiMessenger:
     # {
     #   Responsibility: [update_frame: Forward frame timing and user controls to Process and return its result.]
     #   Action: [1: Forward frame timing and user controls to Process and return its result.]
-    #   Param: [self: Processing instance. delta_seconds: Input delta seconds. start_requested: Input start requested. restart_requested: Input restart requested. move_axis: Input move axis.]
+    #   Param: [self: UiMessenger forwarding UI controls to the Process layer. delta_seconds: Elapsed frame time in seconds. start_requested: Whether the UI requested gameplay to start. restart_requested: Whether the UI requested a reset to the ready state. move_axis: Normalized horizontal movement in the range -1 to 1.]
     #   Return: [FrameResult]
     # }
     def update_frame(

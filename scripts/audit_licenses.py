@@ -58,7 +58,7 @@ class LicenseAuditError(RuntimeError):
 # {
 #   Responsibility: [_repository_media: List distributable media files under repository asset folders.]
 #   Action: [1: List distributable media files under repository asset folders.]
-#   Param: [project_root: Input project root.]
+#   Param: [project_root: Repository root whose assets, license notices, and installed-package requirements are audited.]
 #   Return: [set[str]]
 # }
 def _repository_media(project_root: Path) -> set[str]:
@@ -76,7 +76,7 @@ def _repository_media(project_root: Path) -> set[str]:
 # {
 #   Responsibility: [audit_repository_licenses: Check required notices, asset provenance, pygame notices, and installed distributions.]
 #   Action: [1: Check required notices, asset provenance, pygame notices, and installed distributions.]
-#   Param: [project_root: Input project root.]
+#   Param: [project_root: Repository root whose assets, license notices, and installed-package requirements are audited.]
 #   Return: [None]
 # }
 def audit_repository_licenses(project_root: Path) -> None:

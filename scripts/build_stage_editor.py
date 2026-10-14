@@ -10,7 +10,7 @@ import sys
 # {
 #   Responsibility: [build_stage_editor: Build the stage editor as a separate Windows executable.]
 #   Action: [1: Build the stage editor as a separate Windows executable.]
-#   Param: [project_root: Input project root.]
+#   Param: [project_root: Repository root containing the standalone stage-editor source and build configuration.]
 #   Return: [Path]
 # }
 def build_stage_editor(project_root: Path) -> Path:
