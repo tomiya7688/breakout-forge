@@ -61,8 +61,8 @@ COMMON = '''{
 
 
 # {
-#   Responsibility: [test_stage_overrides_only_selected_common_values: Verify that stage overrides only selected common values.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that stage overrides only selected common values.]
+#   Responsibility: [test_stage_overrides_only_selected_common_values: Apply a partial stage settings object over common settings while retaining omitted values.]
+#   Action: [1: Write common settings and a stage with partial overrides; 2: resolve both files; 3: verify overridden values and inherited defaults across display, gameplay, stage size, scoring, appearance, image splitting, and playfield.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -118,8 +118,8 @@ def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_common_settings_are_resolved_without_stage: Verify that common settings are resolved without stage.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that common settings are resolved without stage.]
+#   Responsibility: [test_common_settings_are_resolved_without_stage: Load common settings alone and verify representative display, gameplay, board, appearance, image, and playfield values.]
+#   Action: [1: Write the common settings file and resolve it without a stage file; 2: verify representative values from each resolved settings group.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -142,8 +142,8 @@ def test_common_settings_are_resolved_without_stage(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_stage_without_settings_uses_common_values: Verify that stage without settings uses common values.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that stage without settings uses common values.]
+#   Responsibility: [test_stage_without_settings_uses_common_values: Resolve a stage with no settings object and confirm common gameplay, grid, and image-loading values remain active.]
+#   Action: [1: Write common settings and a stage without overrides; 2: resolve the stage; 3: verify inherited gameplay, grid, and image-loading defaults.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -163,8 +163,8 @@ def test_stage_without_settings_uses_common_values(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_invalid_tunable_value_is_rejected: Verify that invalid tunable value is rejected.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that invalid tunable value is rejected.]
+#   Responsibility: [test_invalid_tunable_value_is_rejected: Reject common settings whose ball speed is zero.]
+#   Action: [1: Change common ball speed to zero and write a stage with no overrides; 2: resolve the stage; 3: require a SettingsError.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -183,8 +183,8 @@ def test_invalid_tunable_value_is_rejected(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_zero_initial_ball_direction_is_rejected: Verify that zero initial ball direction is rejected.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that zero initial ball direction is rejected.]
+#   Responsibility: [test_zero_initial_ball_direction_is_rejected: Reject common settings whose initial ball direction has no horizontal or vertical component.]
+#   Action: [1: Set both components of the common initial ball direction to zero; 2: resolve common settings; 3: require a SettingsError.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -203,8 +203,8 @@ def test_zero_initial_ball_direction_is_rejected(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_overlay_center_y_ratio_outside_screen_is_rejected: Verify that overlay center y ratio outside screen is rejected.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that overlay center y ratio outside screen is rejected.]
+#   Responsibility: [test_overlay_center_y_ratio_outside_screen_is_rejected: Reject an overlay center ratio above the normalized screen range and identify the invalid setting.]
+#   Action: [1: Set overlay_center_y_ratio to 1.2 in common settings; 2: resolve common settings; 3: require a SettingsError naming overlay_center_y_ratio.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
