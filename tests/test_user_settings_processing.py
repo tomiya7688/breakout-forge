@@ -52,8 +52,8 @@ def _write(path: Path, content: str) -> Path:
 
 
 # {
-#   Responsibility: [test_runtime_settings_merge_common_user_then_stage: Verify that runtime settings merge common user then stage.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that runtime settings merge common user then stage.]
+#   Responsibility: [test_runtime_settings_merge_common_user_then_stage: Apply user preferences over common settings, then let stage overrides take precedence.]
+#   Action: [1: Write common, user, and stage settings with overlapping display, gameplay, and grid values; 2: resolve runtime settings; 3: verify user display overrides, stage gameplay and grid overrides, and inherited defaults.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
@@ -94,8 +94,8 @@ def test_runtime_settings_merge_common_user_then_stage(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_missing_user_settings_file_is_optional: Verify that missing user settings file is optional.]
-#   Action: [1: Arrange the scenario, perform the operation, and assert that missing user settings file is optional.]
+#   Responsibility: [test_missing_user_settings_file_is_optional: Resolve runtime settings when the optional user settings file does not exist.]
+#   Action: [1: Write common settings without creating a user settings file; 2: resolve runtime settings with the missing path; 3: verify common display and gameplay values are retained.]
 #   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
 #   Return: [None]
 # }
