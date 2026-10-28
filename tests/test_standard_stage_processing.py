@@ -16,10 +16,21 @@ from breakout_forge.process.processing.standard_stage_processing import Standard
 
 
 # {
-#   Responsibility: [_stage: Build standard-stage processing with configurable grid and scoring values]
-#   Action: [1: create the grid and standard-stage settings; 2: return the processor for the requested dimensions and scoring rules]
-#   Param: [columns: Number of block columns. rows: Number of block rows. block_hp: Initial hit points per block. score_per_layer: Points awarded for each destroyed block layer.]
-#   Return: [StandardStageProcessing]
+#   "Responsibility": {
+#     "_stage": "Return StandardStageProcessing configured with the requested grid, block HP, and score."
+#   },
+#   "Action": [
+#     "Build grid settings from columns and rows.",
+#     "Build standard-stage settings from block HP and score using fixed left/right margins of 20, top margin 30, area height 80, and gaps of 2.",
+#     "Return the processor using a 400-by-300 contain-fit playfield."
+#   ],
+#   "Param": {
+#     "columns": "Number of block columns (default 2).",
+#     "rows": "Number of block rows (default 2).",
+#     "block_hp": "Initial hit points per block (default 1).",
+#     "score_per_layer": "Points per destroyed layer (default 100)."
+#   },
+#   "Returns": ["StandardStageProcessing"]
 # }
 def _stage(
     *,
@@ -45,10 +56,15 @@ def _stage(
 
 
 # {
-#   Responsibility: [test_standard_stage_builds_board_from_stage_size: Verify that standard stage builds board from stage size.]
-#   Action: [1: Verify that standard stage builds board from stage size.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_standard_stage_builds_board_from_stage_size": "Verify that grid settings determine board dimensions, cell count, and each block's initial HP."
+#   },
+#   "Action": [
+#     "Create a stage with three columns, four rows, and two HP per block.",
+#     "Assert the board dimensions, twelve non-empty cells, and two HP on every block."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_standard_stage_builds_board_from_stage_size() -> None:
     stage = _stage(columns=3, rows=4, block_hp=2)
@@ -57,16 +73,21 @@ def test_standard_stage_builds_board_from_stage_size() -> None:
     assert stage.board.rows == 4
     assert len(stage.board.non_empty_cells()) == 12
     assert all(
-        cell.top_layer() is not None and cell.top_layer().hp == 2
-        for cell in stage.board.cells()
+        cell.top_layer() is not None and cell.top_layer().hp == 2 for cell in stage.board.cells()
     )
 
 
 # {
-#   Responsibility: [test_destroyed_layer_adds_score: Verify that destroyed layer adds score.]
-#   Action: [1: Verify that destroyed layer adds score.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_destroyed_layer_adds_score": "Verify that destroying a block layer awards the configured score."
+#   },
+#   "Action": [
+#     "Create a stage configured to award 250 points per destroyed layer.",
+#     "Register a collision result for column zero and row zero with one damage applied, zero HP remaining, and layer_destroyed true.",
+#     "Assert that the stage score is 250."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_destroyed_layer_adds_score() -> None:
     stage = _stage(score_per_layer=250)
@@ -97,10 +118,17 @@ def test_destroyed_layer_adds_score() -> None:
 
 
 # {
-#   Responsibility: [test_reset_restores_blocks_and_score: Verify that reset restores blocks and score.]
-#   Action: [1: Verify that reset restores blocks and score.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_reset_restores_blocks_and_score": "Verify that resetting a cleared stage rebuilds its board and resets its score to zero."
+#   },
+#   "Action": [
+#     "Create a one-cell stage, set its block HP to zero, and register its destruction collision.",
+#     "Assert that the stage is cleared and has 100 points before reset.",
+#     "Call reset and assert it returns the rebuilt stage board, which is not the old board object.",
+#     "Assert that the stage is no longer cleared, its score is zero, and the restored block has one HP."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_reset_restores_blocks_and_score() -> None:
     stage = _stage(columns=1, rows=1)
@@ -141,10 +169,16 @@ def test_reset_restores_blocks_and_score() -> None:
 
 
 # {
-#   Responsibility: [test_frame_clear_and_restart_rebuild_standard_stage: Verify that frame clear and restart rebuild standard stage.]
-#   Action: [1: Verify that frame clear and restart rebuild standard stage.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_frame_clear_and_restart_rebuild_standard_stage": "Verify that a frame execution clears the standard stage and restart rebuilds it in READY state."
+#   },
+#   "Action": [
+#     "Create a one-cell standard stage and connect it to paddle-ball and frame processing.",
+#     "Execute a frame with start requested; assert CLEAR state, 100 points, and no remaining blocks.",
+#     "Execute a frame with restart requested; assert READY state, zero points, and one restored block."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_frame_clear_and_restart_rebuild_standard_stage() -> None:
     playfield = PlayfieldSettings(width=400, height=300, fit="contain")
@@ -179,18 +213,14 @@ def test_frame_clear_and_restart_rebuild_standard_stage() -> None:
         stage_processing=stage,
     )
 
-    result = frame.execute(
-        FrameRequest(delta_seconds=0.25, start_requested=True)
-    )
+    result = frame.execute(FrameRequest(delta_seconds=0.25, start_requested=True))
 
     assert result.state is GameState.CLEAR
     assert result.gameplay is not None
     assert result.gameplay.score == 100
     assert result.gameplay.blocks == ()
 
-    restarted = frame.execute(
-        FrameRequest(delta_seconds=0.0, restart_requested=True)
-    )
+    restarted = frame.execute(FrameRequest(delta_seconds=0.0, restart_requested=True))
 
     assert restarted.state is GameState.READY
     assert restarted.gameplay is not None
