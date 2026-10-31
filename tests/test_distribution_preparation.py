@@ -4,10 +4,18 @@ from scripts.prepare_dist import prepare_distribution
 
 
 # {
-#   Responsibility: [test_prepare_distribution_copies_external_dirs_and_creates_userdata: Check distribution contents, user guide, and userdata creation.]
-#   Action: [1: Check distribution contents, user guide, and userdata creation.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_prepare_distribution_copies_external_dirs_and_creates_userdata": "Verify that distribution preparation copies required external content and creates userdata."
+#   },
+#   "Action": [
+#     "Create source directories with marker files and add the README, license, third-party notices, and user guide.",
+#     "Prepare the distribution from the temporary project directory.",
+#     "Assert that marker files and documents are copied with matching contents and the userdata directory exists."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided temporary directory used to isolate project and distribution files."
+#   },
+#   "Returns": []
 # }
 def test_prepare_distribution_copies_external_dirs_and_creates_userdata(tmp_path: Path) -> None:
     project = tmp_path / "project"
@@ -37,10 +45,19 @@ def test_prepare_distribution_copies_external_dirs_and_creates_userdata(tmp_path
 
 
 # {
-#   Responsibility: [test_prepare_distribution_replaces_stale_external_copy: Check that distribution preparation replaces stale external files.]
-#   Action: [1: Check that distribution preparation replaces stale external files.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_prepare_distribution_replaces_stale_external_copy": "Verify that preparing a distribution removes dist/config/stale.txt and leaves dist/config/current.txt as a file."
+#   },
+#   "Action": [
+#     "Create current.txt in every external directory and create the README, license, third-party notices, and user guide.",
+#     "Create a dist/config directory containing stale.txt to simulate a previous build.",
+#     "Prepare the distribution from the temporary project directory.",
+#     "Assert that dist/config/stale.txt is absent and dist/config/current.txt exists as a file."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided temporary directory used to isolate project and distribution files."
+#   },
+#   "Returns": []
 # }
 def test_prepare_distribution_replaces_stale_external_copy(tmp_path: Path) -> None:
     project = tmp_path / "project"
