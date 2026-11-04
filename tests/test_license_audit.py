@@ -7,10 +7,17 @@ from scripts.audit_licenses import LicenseAuditError, audit_repository_licenses
 
 
 # {
-#   Responsibility: [_minimal_license_layout: Create the smallest valid asset and license layout for audit tests.]
-#   Action: [1: Create the smallest valid asset and license layout for audit tests.]
-#   Param: [root: Temporary repository root populated with license-audit fixtures.]
-#   Return: [None]
+#   "Responsibility": {
+#     "_minimal_license_layout": "Create the minimal valid license and asset layout for audit tests."
+#   },
+#   "Action": [
+#     "Write the project license and third-party notices.",
+#     "Create the required third-party license files and pygame dependency notices."
+#   ],
+#   "Param": {
+#     "root": "Temporary repository root populated with license-audit fixtures."
+#   },
+#   "Returns": []
 # }
 def _minimal_license_layout(root: Path) -> None:
     (root / "LICENSE").write_text("MIT License\n", encoding="utf-8")
@@ -34,10 +41,19 @@ def _minimal_license_layout(root: Path) -> None:
 
 
 # {
-#   Responsibility: [test_license_audit_rejects_undeclared_media: Reject repository media that has no provenance entry.]
-#   Action: [1: Reject repository media that has no provenance entry.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files. monkeypatch: Pytest fixture for replacing process environment values.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_license_audit_rejects_undeclared_media": "Reject repository media that has no provenance entry."
+#   },
+#   "Action": [
+#     "Create a valid license layout and an image without a provenance entry.",
+#     "Write an empty asset provenance manifest.",
+#     "Verify that the license audit raises LicenseAuditError for missing provenance."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for temporary files.",
+#     "monkeypatch": "Pytest fixture for replacing process environment values."
+#   },
+#   "Returns": []
 # }
 def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> None:
     _minimal_license_layout(tmp_path)
@@ -59,10 +75,19 @@ def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> 
 
 
 # {
-#   Responsibility: [test_license_audit_accepts_declared_media: Accept media with valid provenance and required notices.]
-#   Action: [1: Accept media with valid provenance and required notices.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files. monkeypatch: Pytest fixture for replacing process environment values.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_license_audit_accepts_declared_media": "Accept media with valid provenance and required notices."
+#   },
+#   "Action": [
+#     "Create a valid license layout and an image with a provenance entry.",
+#     "Declare the image origin and MIT license in the provenance manifest.",
+#     "Verify that the license audit accepts the repository."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for temporary files.",
+#     "monkeypatch": "Pytest fixture for replacing process environment values."
+#   },
+#   "Returns": []
 # }
 def test_license_audit_accepts_declared_media(tmp_path: Path, monkeypatch) -> None:
     _minimal_license_layout(tmp_path)
