@@ -6,10 +6,18 @@ from scripts.validate_data import validate_repository_data
 
 
 # {
-#   Responsibility: [test_repository_data_validation_accepts_minimal_valid_layout: Accept a valid project layout and sample stage.]
-#   Action: [1: Accept a valid project layout and sample stage.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_repository_data_validation_accepts_minimal_valid_layout": "Accept a minimal valid project layout containing a sample stage."
+#   },
+#   "Action": [
+#     "Create config, stages/plain, and mods directories.",
+#     "Write valid common settings and a plain stage manifest.",
+#     "Verify that repository data validation completes without an exception."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   },
+#   "Returns": []
 # }
 def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path) -> None:
     (tmp_path / "config").mkdir()
@@ -61,10 +69,18 @@ def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path)
 
 
 # {
-#   Responsibility: [_write_common: Write valid common settings used by the stage fixtures.]
-#   Action: [1: Write valid common settings used by the stage fixtures.]
-#   Param: [root: Temporary repository root containing the data-validation fixtures.]
-#   Return: [None]
+#   "Responsibility": {
+#     "_write_common": "Write valid common settings and create the mods directory for data-validation fixtures."
+#   },
+#   "Action": [
+#     "Create the config directory if needed.",
+#     "Write valid common settings with a two-column, one-row image split.",
+#     "Create the mods directory if needed."
+#   ],
+#   "Param": {
+#     "root": "Temporary repository root containing the data-validation fixtures."
+#   },
+#   "Returns": []
 # }
 def _write_common(root: Path) -> None:
     (root / "config").mkdir(parents=True, exist_ok=True)
@@ -109,10 +125,17 @@ def _write_common(root: Path) -> None:
 
 
 # {
-#   Responsibility: [test_data_validation_rejects_missing_stage_image: Reject a stage that references a missing image.]
-#   Action: [1: Reject a stage that references a missing image.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_data_validation_rejects_missing_stage_image": "Reject a stage that references an image file that does not exist."
+#   },
+#   "Action": [
+#     "Write common settings and a stage manifest that references missing.png.",
+#     "Verify that repository data validation raises FileNotFoundError for the missing image."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   },
+#   "Returns": []
 # }
 def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
     _write_common(tmp_path)
@@ -133,10 +156,18 @@ def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_data_validation_rejects_corrupt_stage_image: Reject an image file that cannot be decoded.]
-#   Action: [1: Reject an image file that cannot be decoded.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_data_validation_rejects_corrupt_stage_image": "Reject a stage image file that cannot be decoded."
+#   },
+#   "Action": [
+#     "Write common settings and a stage manifest that references main.png.",
+#     "Write non-PNG bytes to main.png.",
+#     "Verify that repository data validation raises ValueError when loading the image fails."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   },
+#   "Returns": []
 # }
 def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
     _write_common(tmp_path)
@@ -158,10 +189,18 @@ def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_data_validation_rejects_mod_that_fails_setup: Reject a repository MOD that fails during setup.]
-#   Action: [1: Reject a repository MOD that fails during setup.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_data_validation_rejects_mod_that_fails_setup": "Reject a repository MOD whose setup function raises an exception."
+#   },
+#   "Action": [
+#     "Write common settings and a MOD manifest with a setup entry point.",
+#     "Write a setup function that raises RuntimeError.",
+#     "Verify that repository data validation raises RuntimeError when MOD setup fails."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   },
+#   "Returns": []
 # }
 def test_data_validation_rejects_mod_that_fails_setup(tmp_path: Path) -> None:
     _write_common(tmp_path)
