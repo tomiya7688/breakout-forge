@@ -10,17 +10,27 @@ from breakout_forge.data.processing.settings_processing import (
 
 
 # {
-#   Responsibility: [_write: Write UTF-8 settings text to a fixture path.]
-#   Action: [1: write the supplied settings text; 2: return the settings file path.]
-#   Param: [path: Destination path for the settings fixture. text: JSON text written to the settings fixture.]
-#   Return: [Path]
+#   "Responsibility": {
+#     "_write": "Write UTF-8 settings text to a fixture path."
+#   },
+#   "Action": [
+#     "write the supplied settings text.",
+#     "return the settings file path."
+#   ],
+#   "Param": {
+#     "path": "Destination path for the settings fixture.",
+#     "text": "JSON text written to the settings fixture."
+#   },
+#   "Returns": [
+#     "Path"
+#   ]
 # }
 def _write(path: Path, text: str) -> Path:
     path.write_text(text, encoding="utf-8")
     return path
 
 
-COMMON = '''{
+COMMON = """{
   "format_version": 1,
   "display": {"width": 800, "height": 600, "fps": 60, "title": "Breakout Forge"},
   "gameplay": {
@@ -57,20 +67,28 @@ COMMON = '''{
     "overlay_font_size": 36,
     "score_font_size": 28
   }
-}'''
+}"""
 
 
 # {
-#   Responsibility: [test_stage_overrides_only_selected_common_values: Apply a partial stage settings object over common settings while retaining omitted values.]
-#   Action: [1: Write common settings and a stage with partial overrides; 2: resolve both files; 3: verify overridden values and inherited defaults across display, gameplay, stage size, scoring, appearance, image splitting, and playfield.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_stage_overrides_only_selected_common_values": "Apply a partial stage settings object over common settings while retaining omitted values."
+#   },
+#   "Action": [
+#     "Write common settings and a stage overriding display width to 1280, ball speed to 420, ball size to 16, paddle width to 160, columns to 24, score per layer to 250, block color, image split rows to 18, image load mode, and playfield width to 1000.",
+#     "Resolve the common and stage settings.",
+#     "Assert overridden values plus inherited display height 600, paddle speed 520, paddle height 18, columns-independent rows 15, image split columns 20, playfield height 600, and contain fit."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
         tmp_path / "stage.json",
-        '''{
+        """{
           "format_version": 1,
           "id": "test",
           "name": "Test",
@@ -90,7 +108,7 @@ def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
             },
             "playfield": {"width": 1000}
           }
-        }''',
+        }""",
     )
 
     resolved = resolve_stage_settings(common, stage)
@@ -118,10 +136,17 @@ def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_common_settings_are_resolved_without_stage: Load common settings alone and verify representative display, gameplay, board, appearance, image, and playfield values.]
-#   Action: [1: Write the common settings file and resolve it without a stage file; 2: verify representative values from each resolved settings group.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_common_settings_are_resolved_without_stage": "Load common settings alone and verify representative display, gameplay, board, appearance, image, and playfield values."
+#   },
+#   "Action": [
+#     "Write the common settings file and resolve it without a stage file.",
+#     "Assert display is 800 by 600 at 60 fps; ball size is 14 with positive x and negative y direction; grid is 20 by 15; block area height is 240; overlay font is 36 at center ratio 0.68; image split rows are 15; and playfield width is 800."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_common_settings_are_resolved_without_stage(tmp_path: Path) -> None:
     resolved = resolve_common_settings(_write(tmp_path / "common.json", COMMON))
@@ -142,10 +167,18 @@ def test_common_settings_are_resolved_without_stage(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_stage_without_settings_uses_common_values: Resolve a stage with no settings object and confirm common gameplay, grid, and image-loading values remain active.]
-#   Action: [1: Write common settings and a stage without overrides; 2: resolve the stage; 3: verify inherited gameplay, grid, and image-loading defaults.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_stage_without_settings_uses_common_values": "Resolve a stage with no settings object and confirm common gameplay, grid, and image-loading values remain active."
+#   },
+#   "Action": [
+#     "Write common settings and a stage without overrides.",
+#     "Resolve the stage.",
+#     "Assert inherited ball speed 360, ball size 14, grid columns 20, and image mode keep_background."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_stage_without_settings_uses_common_values(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
@@ -163,10 +196,17 @@ def test_stage_without_settings_uses_common_values(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_invalid_tunable_value_is_rejected: Reject common settings whose ball speed is zero.]
-#   Action: [1: Change common ball speed to zero and write a stage with no overrides; 2: resolve the stage; 3: require a SettingsError.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_invalid_tunable_value_is_rejected": "Verify zero common ball speed causes settings resolution to raise SettingsError."
+#   },
+#   "Action": [
+#     "Replace common ball_speed 360.0 with 0 and write a stage without overrides.",
+#     "Assert resolving common and stage settings raises SettingsError; this test does not assert the error message."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_invalid_tunable_value_is_rejected(tmp_path: Path) -> None:
     common = _write(
@@ -183,10 +223,17 @@ def test_invalid_tunable_value_is_rejected(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_zero_initial_ball_direction_is_rejected: Reject common settings whose initial ball direction has no horizontal or vertical component.]
-#   Action: [1: Set both components of the common initial ball direction to zero; 2: resolve common settings; 3: require a SettingsError.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_zero_initial_ball_direction_is_rejected": "Verify a zero initial ball direction causes common settings resolution to raise SettingsError."
+#   },
+#   "Action": [
+#     "Replace the common initial direction (0.70710678, -0.70710678) with (0, 0).",
+#     "Assert resolving common settings raises SettingsError; this test does not assert the error message."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_zero_initial_ball_direction_is_rejected(tmp_path: Path) -> None:
     common = _write(
@@ -201,12 +248,19 @@ def test_zero_initial_ball_direction_is_rejected(tmp_path: Path) -> None:
         resolve_common_settings(common)
 
 
-
 # {
-#   Responsibility: [test_overlay_center_y_ratio_outside_screen_is_rejected: Reject an overlay center ratio above the normalized screen range and identify the invalid setting.]
-#   Action: [1: Set overlay_center_y_ratio to 1.2 in common settings; 2: resolve common settings; 3: require a SettingsError naming overlay_center_y_ratio.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_overlay_center_y_ratio_outside_screen_is_rejected": "Reject an overlay center ratio above the normalized screen range and identify the invalid setting."
+#   },
+#   "Action": [
+#     "Set overlay_center_y_ratio to 1.2 in common settings.",
+#     "resolve common settings.",
+#     "require a SettingsError naming overlay_center_y_ratio."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_overlay_center_y_ratio_outside_screen_is_rejected(tmp_path: Path) -> None:
     common = _write(
