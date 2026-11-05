@@ -12,17 +12,34 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 # {
-#   Responsibility: [_approved_report: Build complete UI-review evidence for validator tests.]
-#   Action: [1: Build complete UI-review evidence for validator tests.]
-#   Param: [version: Release version written into the review fixture.]
-#   Return: [dict]
+#   "Responsibility": {
+#     "_approved_report": "Build a complete UI-review report fixture for a release version."
+#   },
+#   "Action": [
+#     "Create approved entries for three automated reviewers and the manual owner, with evidence, tool names, and no release blockers.",
+#     "Return the versioned report referencing the screenshot manifest."
+#   ],
+#   "Param": {
+#     "version": "Release version recorded in the fixture."
+#   },
+#   "Returns": [
+#     "dict"
+#   ]
 # }
 def _approved_report(version: str) -> dict:
     # {
-    #   Responsibility: [approved: Create one approved reviewer entry for a named tool.]
-    #   Action: [1: Create one approved reviewer entry for a named tool.]
-    #   Param: [tool: Executable name used in the captured command record.]
-    #   Return: [dict]
+    #   "Responsibility": {
+    #     "approved": "Build one approved reviewer entry with evidence and no release blockers."
+    #   },
+    #   "Action": [
+    #     "Return a reviewer record for tool with approved status, reviewer identity, artifact evidence, and an empty release_blockers list."
+    #   ],
+    #   "Param": {
+    #     "tool": "Tool name recorded for this reviewer."
+    #   },
+    #   "Returns": [
+    #     "dict"
+    #   ]
     # }
     def approved(tool: str) -> dict:
         return {
@@ -45,10 +62,17 @@ def _approved_report(version: str) -> dict:
 
 
 # {
-#   Responsibility: [test_ui_review_requires_all_four_approvals: Reject a review report when any required reviewer has not approved.]
-#   Action: [1: Reject a review report when any required reviewer has not approved.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_ui_review_requires_all_four_approvals": "Require approval from all four reviewers in a standard UI-review report."
+#   },
+#   "Action": [
+#     "Change the independent vision reviewer status to pending in an otherwise complete report.",
+#     "Assert validation raises UiReviewError containing not approved."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
@@ -61,10 +85,17 @@ def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_ui_review_rejects_release_blocker: Reject UI evidence containing a release blocker.]
-#   Action: [1: Reject UI evidence containing a release blocker.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_ui_review_rejects_release_blocker": "Reject UI-review evidence that reports a release blocker."
+#   },
+#   "Action": [
+#     "Add score overlaps paddle to the vision UX reviewer's release blockers.",
+#     "Assert validation raises UiReviewError containing release blockers."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
@@ -77,10 +108,17 @@ def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_ui_review_accepts_complete_evidence: Accept a complete version-matched review report.]
-#   Action: [1: Accept a complete version-matched review report.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_ui_review_accepts_complete_evidence": "Accept a complete reviewer report for the requested release version."
+#   },
+#   "Action": [
+#     "Write the approved 1.0.0 report as JSON.",
+#     "Validate it against release version 1.0.0 without expecting an exception."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
     path = tmp_path / "review.json"
@@ -90,10 +128,18 @@ def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_release_ui_capture_generates_expected_review_pack: Check the nine release screenshots and their manifest.]
-#   Action: [1: Check the nine release screenshots and their manifest.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_release_ui_capture_generates_expected_review_pack": "Capture the nine release UI screenshots and their manifest."
+#   },
+#   "Action": [
+#     "Capture release UI states into tmp_path.",
+#     "Assert the returned screenshot names and generated PNG files match the nine expected states.",
+#     "Load manifest.json and assert format_version is 1 with nine screenshot entries."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for generated screenshots and manifest."
+#   },
+#   "Returns": []
 # }
 def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> None:
     screenshots = capture_release_ui(ROOT, tmp_path)
@@ -117,12 +163,18 @@ def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> No
     assert len(manifest["screenshots"]) == 9
 
 
-
 # {
-#   Responsibility: [test_manual_only_ui_review_ignores_automated_sections: Allow manual-only approval when automated reviews are not requested.]
-#   Action: [1: Allow manual-only approval when automated reviews are not requested.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_manual_only_ui_review_ignores_automated_sections": "Allow manual-only approval without requiring automated reviewer approval."
+#   },
+#   "Action": [
+#     "Set all three automated reviewer statuses to automatic while retaining the manual owner's approval.",
+#     "Validate with manual_only enabled without expecting an exception."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
@@ -136,10 +188,18 @@ def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> Non
 
 
 # {
-#   Responsibility: [test_visual_baseline_detects_changed_screenshot: Detect screenshots whose hashes differ from the approved baseline.]
-#   Action: [1: Detect screenshots whose hashes differ from the approved baseline.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_visual_baseline_detects_changed_screenshot": "Detect a screenshot whose SHA-256 no longer matches the approved baseline."
+#   },
+#   "Action": [
+#     "Write an image containing approved and create a version 1.0.0 baseline with its SHA-256.",
+#     "Verify the approved image matches the baseline.",
+#     "Replace the image contents with changed and assert validation raises VisualRegressionError containing visual regression."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for the image and baseline fixtures."
+#   },
+#   "Returns": []
 # }
 def test_visual_baseline_detects_changed_screenshot(tmp_path: Path) -> None:
     images = tmp_path / "images"
