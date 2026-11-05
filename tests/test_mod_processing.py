@@ -9,10 +9,19 @@ from breakout_forge.modding.api import ModApi
 
 
 # {
-#   Responsibility: [_write: Create a MOD fixture file and its parent directories.]
-#   Action: [1: create the destination parent directory; 2: write manifest or Python content; 3: return the fixture path.]
-#   Param: [path: Destination path for the MOD fixture file. text: Source or manifest content written to the fixture.]
-#   Return: [Path]
+#   "Responsibility": {
+#     "_write": "Create a MOD fixture file and its parent directories."
+#   },
+#   "Action": [
+#     "Create the destination parent directory.",
+#     "Write manifest or Python content to the file.",
+#     "Return the fixture path."
+#   ],
+#   "Param": {
+#     "path": "Destination path for the MOD fixture file.",
+#     "text": "Source or manifest content written to the fixture."
+#   },
+#   "Returns": ["Path"]
 # }
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -21,10 +30,18 @@ def _write(path: Path, text: str) -> Path:
 
 
 # {
-#   Responsibility: [test_mod_manifest_and_entry_are_loaded: Verify manifest metadata and entry paths are resolved.]
-#   Action: [1: Verify manifest metadata and entry paths are resolved.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_mod_manifest_and_entry_are_loaded": "Verify manifest metadata and entry paths are resolved."
+#   },
+#   "Action": [
+#     "Create a MOD manifest and entry script in an isolated temporary directory.",
+#     "Load the MOD definition from its manifest.",
+#     "Assert the MOD id and resolved entry path."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
     manifest = _write(
@@ -40,10 +57,18 @@ def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_mod_can_subscribe_to_multiple_events: Verify one MOD can subscribe to more than one event.]
-#   Action: [1: Verify one MOD can subscribe to more than one event.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_mod_can_subscribe_to_multiple_events": "Verify one MOD can subscribe to more than one event."
+#   },
+#   "Action": [
+#     "Create a MOD manifest and entry script that subscribe to two events.",
+#     "Load and register the MOD with a ModApi.",
+#     "Assert the MOD is loaded and emit both subscribed events."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_mod_can_subscribe_to_multiple_events(tmp_path: Path) -> None:
     mod_dir = tmp_path / "mods" / "one"
@@ -68,10 +93,16 @@ def test_mod_can_subscribe_to_multiple_events(tmp_path: Path) -> None:
 
 
 # {
-#   Responsibility: [test_handler_exception_does_not_stop_other_mod_handlers: Verify a failed handler does not prevent later handlers from running.]
-#   Action: [1: Verify a failed handler does not prevent later handlers from running.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_handler_exception_does_not_stop_other_mod_handlers": "Verify a failed handler does not prevent later handlers from running."
+#   },
+#   "Action": [
+#     "Register a handler that raises an exception and a handler that records its event.",
+#     "Emit the event for both handlers.",
+#     "Assert the later handler received the event."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_handler_exception_does_not_stop_other_mod_handlers() -> None:
     received: list[str] = []
@@ -91,10 +122,18 @@ def test_handler_exception_does_not_stop_other_mod_handlers() -> None:
 
 
 # {
-#   Responsibility: [test_entry_cannot_escape_mod_directory: Verify an entry path cannot escape its MOD folder.]
-#   Action: [1: Verify an entry path cannot escape its MOD folder.]
-#   Param: [tmp_path: Pytest-provided isolated directory for this test's temporary files.]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_entry_cannot_escape_mod_directory": "Verify an entry path cannot escape its MOD folder."
+#   },
+#   "Action": [
+#     "Create a MOD manifest whose entry path points outside its directory.",
+#     "Attempt to load the MOD definition.",
+#     "Assert the path escape is rejected with a ValueError."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
 # }
 def test_entry_cannot_escape_mod_directory(tmp_path: Path) -> None:
     manifest = _write(
