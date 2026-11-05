@@ -10,10 +10,15 @@ from breakout_forge.process.model.board import (
 
 
 # {
-#   Responsibility: [test_board_create_grid_builds_all_cells: Verify that board create grid builds all cells.]
-#   Action: [1: Verify that board create grid builds all cells.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_board_create_grid_builds_all_cells": "Verify that board create grid builds all cells."
+#   },
+#   "Action": [
+#     "Create a three-column by two-row grid with a non-zero origin.",
+#     "Assert it contains six cells and verify the top-left and bottom-right cell bounds."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_board_create_grid_builds_all_cells() -> None:
     board = Board.create_grid(
@@ -31,10 +36,16 @@ def test_board_create_grid_builds_all_cells() -> None:
 
 
 # {
-#   Responsibility: [test_cell_returns_top_alive_layer: Verify that cell returns top alive layer.]
-#   Action: [1: Verify that cell returns top alive layer.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_cell_returns_top_alive_layer": "Verify that cell returns top alive layer."
+#   },
+#   "Action": [
+#     "Stack a live bottom layer, a destroyed middle layer, and a live top layer.",
+#     "Assert the top layer is returned.",
+#     "Destroy it and assert the bottom live layer is returned."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_cell_returns_top_alive_layer() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
@@ -53,10 +64,15 @@ def test_cell_returns_top_alive_layer() -> None:
 
 
 # {
-#   Responsibility: [test_collidable_and_visible_layers_are_resolved_independently: Verify that collidable and visible layers are resolved independently.]
-#   Action: [1: Verify that collidable and visible layers are resolved independently.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_collidable_and_visible_layers_are_resolved_independently": "Verify that collidable and visible layers are resolved independently."
+#   },
+#   "Action": [
+#     "Stack an invisible collidable layer and a visible non-collidable layer.",
+#     "Assert visibility selects the visual layer while collision selects the collidable layer."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_collidable_and_visible_layers_are_resolved_independently() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
@@ -71,10 +87,15 @@ def test_collidable_and_visible_layers_are_resolved_independently() -> None:
 
 
 # {
-#   Responsibility: [test_empty_cell_ignores_destroyed_layers: Verify that empty cell ignores destroyed layers.]
-#   Action: [1: Verify that empty cell ignores destroyed layers.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_empty_cell_ignores_destroyed_layers": "Verify that empty cell ignores destroyed layers."
+#   },
+#   "Action": [
+#     "Create a cell containing only a destroyed layer.",
+#     "Assert the cell is empty."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_empty_cell_ignores_destroyed_layers() -> None:
     cell = BlockCell(
@@ -88,10 +109,15 @@ def test_empty_cell_ignores_destroyed_layers() -> None:
 
 
 # {
-#   Responsibility: [test_layer_supports_asset_reference_and_source_rect_without_pygame: Verify that layer supports asset reference and source rect without pygame.]
-#   Action: [1: Verify that layer supports asset reference and source rect without pygame.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_layer_supports_asset_reference_and_source_rect_without_pygame": "Verify that layer supports asset reference and source rect without pygame."
+#   },
+#   "Action": [
+#     "Create a layer with an asset id, source rectangle, tags, and custom metadata.",
+#     "Assert the asset reference, rectangle, and tag are preserved without importing pygame."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_layer_supports_asset_reference_and_source_rect_without_pygame() -> None:
     layer = BlockLayer(
@@ -108,10 +134,16 @@ def test_layer_supports_asset_reference_and_source_rect_without_pygame() -> None
 
 
 # {
-#   Responsibility: [test_board_rejects_incomplete_or_duplicate_grid: Verify that board rejects incomplete or duplicate grid.]
-#   Action: [1: Verify that board rejects incomplete or duplicate grid.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_board_rejects_incomplete_or_duplicate_grid": "Verify that board rejects incomplete or duplicate grid."
+#   },
+#   "Action": [
+#     "Construct a two-cell board with a missing cell.",
+#     "Construct a board with the same cell listed twice.",
+#     "Assert both invalid grids raise ValueError."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_board_rejects_incomplete_or_duplicate_grid() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
@@ -124,10 +156,16 @@ def test_board_rejects_incomplete_or_duplicate_grid() -> None:
 
 
 # {
-#   Responsibility: [test_board_non_empty_cells_tracks_layer_stack: Verify that board non empty cells tracks layer stack.]
-#   Action: [1: Verify that board non empty cells tracks layer stack.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_board_non_empty_cells_tracks_layer_stack": "Verify that board non empty cells tracks layer stack."
+#   },
+#   "Action": [
+#     "Create a board and add a live target layer to one cell.",
+#     "Assert the board is non-empty and reports that cell.",
+#     "Destroy the layer and assert the board is empty."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_board_non_empty_cells_tracks_layer_stack() -> None:
     board = Board.create_grid(
@@ -148,10 +186,15 @@ def test_board_non_empty_cells_tracks_layer_stack() -> None:
 
 
 # {
-#   Responsibility: [test_invalid_hp_is_rejected: Verify that invalid hp is rejected.]
-#   Action: [1: Verify that invalid hp is rejected.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_invalid_hp_is_rejected": "Verify that invalid hp is rejected."
+#   },
+#   "Action": [
+#     "Create a layer whose current hit points exceed its maximum.",
+#     "Assert construction raises ValueError."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_invalid_hp_is_rejected() -> None:
     with pytest.raises(ValueError):
