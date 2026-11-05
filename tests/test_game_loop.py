@@ -5,10 +5,16 @@ from breakout_forge.process.processing.state_processing import StateProcessing
 
 
 # {
-#   Responsibility: [test_state_starts_ready_and_enters_playing: Verify initial state and start transition.]
-#   Action: [1: Create state processing. 2: Start play and assert both states.]
-#   Param: []
-#   Return: [None]
+#   "Responsibility": {
+#     "test_state_starts_ready_and_enters_playing": "Verify the initial state and start transition."
+#   },
+#   "Action": [
+#     "Create state processing.",
+#     "Assert the initial state is READY.",
+#     "Request start and assert the state becomes PLAYING."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_state_starts_ready_and_enters_playing() -> None:
     state = StateProcessing()
@@ -18,10 +24,16 @@ def test_state_starts_ready_and_enters_playing() -> None:
 
 
 # {
-#   Responsibility: [test_clear_and_restart_flow: Verify clear state can restart to ready.]
-#   Action: [1: Start play. 2: Mark clear. 3: Request restart and check ready state.]
-#   Param: []
-#   Return: [None]
+#   "Responsibility": {
+#     "test_clear_and_restart_flow": "Verify a cleared game can restart to READY."
+#   },
+#   "Action": [
+#     "Start play.",
+#     "Mark the game clear and assert the CLEAR state.",
+#     "Request restart and assert the state returns to READY."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_clear_and_restart_flow() -> None:
     state = StateProcessing()
@@ -32,10 +44,16 @@ def test_clear_and_restart_flow() -> None:
 
 
 # {
-#   Responsibility: [test_game_over_and_restart_flow: Verify game-over state can restart to ready.]
-#   Action: [1: Start play. 2: Mark game over. 3: Request restart and check ready state.]
-#   Param: []
-#   Return: [None]
+#   "Responsibility": {
+#     "test_game_over_and_restart_flow": "Verify a game-over state can restart to READY."
+#   },
+#   "Action": [
+#     "Start play.",
+#     "Mark game over and assert the GAME_OVER state.",
+#     "Request restart and assert the state returns to READY."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_game_over_and_restart_flow() -> None:
     state = StateProcessing()
@@ -46,28 +64,38 @@ def test_game_over_and_restart_flow() -> None:
 
 
 # {
-#   Responsibility: [test_frame_processing_reports_current_state: Verify frame results expose state transitions.]
-#   Action: [1: Process a ready frame. 2: Process a start request. 3: Check returned states.]
-#   Param: []
-#   Return: [None]
+#   "Responsibility": {
+#     "test_frame_processing_reports_current_state": "Verify frame results expose state transitions."
+#   },
+#   "Action": [
+#     "Process a frame without a start request.",
+#     "Process a frame with a start request.",
+#     "Assert the returned states are READY and PLAYING, respectively."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_frame_processing_reports_current_state() -> None:
     processing = FrameProcessing()
 
     ready = processing.execute(FrameRequest(delta_seconds=0.016))
-    playing = processing.execute(
-        FrameRequest(delta_seconds=0.016, start_requested=True)
-    )
+    playing = processing.execute(FrameRequest(delta_seconds=0.016, start_requested=True))
 
     assert ready.state is GameState.READY
     assert playing.state is GameState.PLAYING
 
 
 # {
-#   Responsibility: [test_negative_delta_is_rejected: Verify negative frame duration is rejected.]
-#   Action: [1: Execute a frame with negative delta_seconds. 2: Require ValueError.]
-#   Param: []
-#   Return: [None]
+#   "Responsibility": {
+#     "test_negative_delta_is_rejected": "Verify a negative frame duration is rejected."
+#   },
+#   "Action": [
+#     "Execute a frame with a negative delta_seconds value.",
+#     "Require the execution to raise ValueError.",
+#     "Fail if the negative duration is accepted."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_negative_delta_is_rejected() -> None:
     processing = FrameProcessing()
