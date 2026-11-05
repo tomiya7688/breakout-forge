@@ -19,10 +19,15 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   Responsibility: [_stage: Build a small resolved image stage for image-stage processing tests]
-#   Action: [1: create valid runtime settings and one image layer; 2: return a resolved stage definition]
-#   Param: []
-#   Return: []
+#   "Responsibility": {
+#     "_stage": "Build a small resolved image stage for image-stage processing tests."
+#   },
+#   "Action": [
+#     "Create valid runtime settings and one image layer.",
+#     "Return a resolved stage definition."
+#   ],
+#   "Param": {},
+#   "Returns": ["ResolvedStageDefinition"]
 # }
 def _stage() -> ResolvedStageDefinition:
     settings = ResolvedStageSettings(
@@ -81,10 +86,16 @@ def _stage() -> ResolvedStageDefinition:
 
 
 # {
-#   Responsibility: [test_image_split_is_independent_from_stage_size: Verify that image split is independent from stage size.]
-#   Action: [1: Verify that image split is independent from stage size.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_image_split_is_independent_from_stage_size": "Verify that image split is independent from stage size."
+#   },
+#   "Action": [
+#     "Create an image asset split into two active tiles for a stage with a different grid size.",
+#     "Build image-stage processing for the stage and asset.",
+#     "Assert the board follows the image split and each tile has the expected source rectangle."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_image_split_is_independent_from_stage_size() -> None:
     stage = _stage()
@@ -118,10 +129,16 @@ def test_image_split_is_independent_from_stage_size() -> None:
 
 
 # {
-#   Responsibility: [test_contain_preserves_source_aspect_ratio: Verify that contain preserves source aspect ratio.]
-#   Action: [1: Verify that contain preserves source aspect ratio.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_contain_preserves_source_aspect_ratio": "Verify that contain preserves source aspect ratio."
+#   },
+#   "Action": [
+#     "Create an image asset with a 2:1 source aspect ratio and a two-column split.",
+#     "Build image-stage processing with contain fitting.",
+#     "Assert both tile rectangles preserve the source ratio and are positioned as expected."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_contain_preserves_source_aspect_ratio() -> None:
     stage = _stage()
@@ -153,10 +170,16 @@ def test_contain_preserves_source_aspect_ratio() -> None:
 
 
 # {
-#   Responsibility: [test_destroyed_image_tile_disappears_from_render_snapshot: Verify that destroyed image tile disappears from render snapshot.]
-#   Action: [1: Verify that destroyed image tile disappears from render snapshot.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_destroyed_image_tile_disappears_from_render_snapshot": "Verify that a destroyed image tile disappears from the render snapshot."
+#   },
+#   "Action": [
+#     "Create image-stage processing with two active image tiles.",
+#     "Assert both tiles appear in the render snapshot.",
+#     "Damage the first tile and assert the snapshot contains only the remaining tile."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_destroyed_image_tile_disappears_from_render_snapshot() -> None:
     stage = _stage()
@@ -187,10 +210,16 @@ def test_destroyed_image_tile_disappears_from_render_snapshot() -> None:
 
 
 # {
-#   Responsibility: [test_background_removed_empty_tiles_create_empty_board_cells: Verify that background removed empty tiles create empty board cells.]
-#   Action: [1: Verify that background removed empty tiles create empty board cells.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_background_removed_empty_tiles_create_empty_board_cells": "Verify that background-removed empty tiles create empty board cells."
+#   },
+#   "Action": [
+#     "Create an image asset with only the second tile active.",
+#     "Build image-stage processing for the asset.",
+#     "Assert the first board cell is empty, the second is occupied, and one tile appears in the render snapshot."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_background_removed_empty_tiles_create_empty_board_cells() -> None:
     stage = _stage()
