@@ -9,10 +9,18 @@ from breakout_forge.process.processing.paddle_ball_processing import PaddleBallP
 
 
 # {
-#   Responsibility: [_processing: Build paddle-and-ball processing with standard test settings]
-#   Action: [1: create fixed gameplay and playfield settings; 2: attach the optional board; 3: return the processor]
-#   Param: [board: Optional board used for collision scenarios.]
-#   Return: [PaddleBallProcessing]
+#   "Responsibility": {
+#     "_processing": "Build paddle-and-ball processing with standard test settings."
+#   },
+#   "Action": [
+#     "Create fixed gameplay and playfield settings.",
+#     "Attach the optional board.",
+#     "Return the processor."
+#   ],
+#   "Param": {
+#     "board": "Optional board used for collision scenarios."
+#   },
+#   "Returns": ["PaddleBallProcessing"]
 # }
 def _processing(board: Board | None = None) -> PaddleBallProcessing:
     return PaddleBallProcessing(
@@ -30,10 +38,16 @@ def _processing(board: Board | None = None) -> PaddleBallProcessing:
 
 
 # {
-#   Responsibility: [test_paddle_moves_and_is_clamped_to_playfield: Verify that paddle moves and is clamped to playfield.]
-#   Action: [1: Verify that paddle moves and is clamped to playfield.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_paddle_moves_and_is_clamped_to_playfield": "Verify that the paddle moves and is clamped to the playfield."
+#   },
+#   "Action": [
+#     "Create paddle-and-ball processing without a board.",
+#     "Move the paddle to the right for a long update.",
+#     "Assert the paddle stops at the playfield boundary."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_paddle_moves_and_is_clamped_to_playfield() -> None:
     processing = _processing()
@@ -45,10 +59,16 @@ def test_paddle_moves_and_is_clamped_to_playfield() -> None:
 
 
 # {
-#   Responsibility: [test_ball_moves_while_playing_update_runs: Verify that ball moves while playing update runs.]
-#   Action: [1: Verify that ball moves while playing update runs.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_ball_moves_while_playing_update_runs": "Verify that the ball moves during an update."
+#   },
+#   "Action": [
+#     "Capture the initial ball snapshot.",
+#     "Run an update with no paddle movement.",
+#     "Assert the ball position changed."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_ball_moves_while_playing_update_runs() -> None:
     processing = _processing()
@@ -61,10 +81,16 @@ def test_ball_moves_while_playing_update_runs() -> None:
 
 
 # {
-#   Responsibility: [test_reset_restores_ball_and_paddle: Verify that reset restores ball and paddle.]
-#   Action: [1: Verify that reset restores ball and paddle.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_reset_restores_ball_and_paddle": "Verify that reset restores the ball and paddle."
+#   },
+#   "Action": [
+#     "Capture the initial snapshot.",
+#     "Update the processor to move the paddle and ball.",
+#     "Reset the processor and assert the snapshot matches the initial state."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_reset_restores_ball_and_paddle() -> None:
     processing = _processing()
@@ -77,10 +103,16 @@ def test_reset_restores_ball_and_paddle() -> None:
 
 
 # {
-#   Responsibility: [test_update_routes_ball_collision_damage_to_board: Verify that update routes ball collision damage to board.]
-#   Action: [1: Verify that update routes ball collision damage to board.]
-#   Param: [[]]
-#   Return: [None]
+#   "Responsibility": {
+#     "test_update_routes_ball_collision_damage_to_board": "Verify that an update routes ball-collision damage to the board."
+#   },
+#   "Action": [
+#     "Create a one-cell board with a two-hit target layer.",
+#     "Run an update that collides the ball with the target.",
+#     "Assert the target loses one hit and the collision identifies its cell and layer."
+#   ],
+#   "Param": {},
+#   "Returns": []
 # }
 def test_update_routes_ball_collision_damage_to_board() -> None:
     board = Board.create_grid(
