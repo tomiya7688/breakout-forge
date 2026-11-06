@@ -28,12 +28,12 @@ COMMON = ROOT / "config" / "common.json"
 
 # {
 #   "責務": {
-#     "_load_stage": "リポジトリ内のステージを読み込み、画像レイヤー用の資産を準備する。"
+#     "_load_stage": "リポジトリ内のステージを読み込み、画像レイヤーに対応するアセットを準備する。"
 #   },
 #   "処理": [
 #     "本番用のDataMessengerとDataCommanderを作成する。",
 #     "共通設定とstages配下のstage_idからステージを読み込む。",
-#     "画像参照があるレイヤーの画像資産を準備し、ステージと資産一覧を返す。"
+#     "画像参照があるレイヤーの画像アセットを準備し、ステージとアセット一覧を返す。"
 #   ],
 #   "引数": {
 #     "stage_id": "読み込むステージのディレクトリID。"
@@ -60,7 +60,7 @@ def _load_stage(stage_id: str):
 #   "処理": [
 #     "standard_sample、sample、remove_background_sample、layered_sampleを_load_stageで読み込む。",
 #     "各ステージのIDが期待値と一致することを確認する。",
-#     "レイヤーを持つステージでは画像資産が準備されていることを確認する。"
+#     "レイヤーを持つステージでは画像アセットが準備されていることを確認する。"
 #   ],
 #   "引数": {},
 #   "戻り値": []
@@ -85,8 +85,8 @@ def test_release_e2e_repository_stages_load_through_real_data_pipeline() -> None
 #   },
 #   "処理": [
 #     "keep_backgroundモードでsampleを、remove_backgroundモードでremove_background_sampleを読み込む。",
-#     "準備した画像資産の幅・高さが等しく、それぞれの読み込みモードが期待どおりであることを確認する。",
-#     "背景除去後の有効タイル数が、背景を残した資産の有効タイル数以下であることを確認する。"
+#     "準備した画像アセットの幅・高さが等しく、それぞれの読み込みモードが期待どおりであることを確認する。",
+#     "背景除去後の有効タイル数が、背景を残した画像アセットの有効タイル数以下であることを確認する。"
 #   ],
 #   "引数": {},
 #   "戻り値": []
@@ -110,7 +110,7 @@ def test_release_e2e_remove_background_changes_destructible_tiles() -> None:
 #     "test_release_e2e_layered_hp_reveal_and_restart": "多層画像へのダメージでHPが減り、下層が露出し、reset後に上層が復元することを確認する。"
 #   },
 #   "処理": [
-#     "layered_sampleを読み込み、画像レイヤーと準備済み資産からランタイムを作る。",
+#     "layered_sampleを読み込み、画像レイヤーと準備済みアセットからランタイムを作る。",
 #     "2層以上のセルを見つけ、上層のasset_idがtopでHPが2であることを確認する。",
 #     "2回ダメージを与え、1回目はtopが残り、2回目は上層が破壊されてbottomが見えることを確認する。",
 #     "ランタイムをresetし、topとHP2が復元することを確認する。"
@@ -316,7 +316,7 @@ def test_release_e2e_example_mod_imports_and_registers() -> None:
 #     "正常なMODだけが読み込まれ、ログに「MOD load failed」と壊れたMODの例外メッセージが含まれることを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "一時MODのテストデータを作る、pytest提供の隔離ディレクトリ。",
+#     "tmp_path": "一時MODのテストデータを置く、pytestが提供する一時ディレクトリ。",
 #     "caplog": "MODローダーのエラーログを記録するpytest fixture。"
 #   },
 #   "戻り値": []

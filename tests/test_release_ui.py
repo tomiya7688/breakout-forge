@@ -70,7 +70,7 @@ def _approved_report(version: str) -> dict:
 #     "検証でUiReviewErrorが発生し、not approvedを含むことを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテストの一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -93,7 +93,7 @@ def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
 #     "検証でUiReviewErrorが発生し、release blockersを含むことを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテストの一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -116,7 +116,7 @@ def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
 #     "例外が発生しないことを確認しながら、版1.0.0の報告書を検証する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテストの一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -137,7 +137,7 @@ def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
 #     "manifest.jsonのformat_versionが1で、screenshotsが9件あることを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "生成されたスクリーンショットとmanifestを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "生成したスクリーンショットとmanifestを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -172,7 +172,7 @@ def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> No
 #     "manual_onlyを有効にして、例外なく検証できることを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテストの一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -197,7 +197,7 @@ def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> Non
 #     "画像をchangedへ置き換え、検証でVisualRegressionErrorが発生し、visual regressionを含むことを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "画像とbaselineのテストデータを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "画像とbaselineのテストデータを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }

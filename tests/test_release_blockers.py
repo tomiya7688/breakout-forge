@@ -44,7 +44,7 @@ def _write(path: Path, issues: list[dict]) -> None:
 #     "版1.0.0の検査でReleaseBlockerErrorが発生し、問題のsummaryを含むことを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテスト専用の一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -75,7 +75,7 @@ def test_open_release_blocker_fails(tmp_path: Path) -> None:
 #     "版1.0.0の検査でReleaseBlockerErrorが発生し、問題のsummaryを含むことを確認する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテスト専用の一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -106,7 +106,7 @@ def test_open_must_fix_fails(tmp_path: Path) -> None:
 #     "例外が発生しないことを期待して版1.0.0を検査する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテスト専用の一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }
@@ -136,7 +136,7 @@ def test_known_issue_may_remain_open(tmp_path: Path) -> None:
 #     "例外が発生しないことを期待して版1.0.0を検査する。"
 #   ],
 #   "引数": {
-#     "tmp_path": "このテスト専用の一時ファイルを置く、pytest提供の隔離ディレクトリ。"
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
 #   "戻り値": []
 # }

@@ -12,17 +12,17 @@ from breakout_forge.data.processing.image_processing import (
 
 
 # {
-#   "Responsibility": {
-#     "_layer": "Create a visible, destructible one-hit layer for image preparation tests."
+#   "責務": {
+#     "_layer": "画像準備テスト用に、表示可能で1回の攻撃で壊れるレイヤーを作る。"
 #   },
-#   "Action": [
-#     "Use the supplied image path.",
-#     "Return a StageLayerDefinition with standard collision and visibility flags."
+#   "処理": [
+#     "指定された画像パスを使う。",
+#     "標準の衝突・表示フラグを持つStageLayerDefinitionを返す。"
 #   ],
-#   "Param": {
-#     "path": "Image file path assigned to the layer fixture."
+#   "引数": {
+#     "path": "_layerがレイヤーに設定する画像ファイルのパス。"
 #   },
-#   "Returns": ["StageLayerDefinition"]
+#   "戻り値": ["StageLayerDefinition"]
 # }
 def _layer(path: Path) -> StageLayerDefinition:
     return StageLayerDefinition(
@@ -36,20 +36,20 @@ def _layer(path: Path) -> StageLayerDefinition:
 
 
 # {
-#   "Responsibility": {
-#     "test_supported_image_formats_are_decoded": "Decode PNG, JPEG, and WEBP source images into image assets."
+#   "責務": {
+#     "test_supported_image_formats_are_decoded": "PNG、JPEG、WEBP形式の元画像を画像アセットとしてデコードする。"
 #   },
-#   "Action": [
-#     "Encode an 8-by-4 RGB image using the parametrized format.",
-#     "Prepare the image asset with a two-by-one split and keep_background mode.",
-#     "Verify the asset dimensions, active tiles, and RGBA buffer size."
+#   "処理": [
+#     "パラメーターで指定した形式を使い、8×4のRGB画像をエンコードする。",
+#     "分割数を2×1、読み込みモードをkeep_backgroundにして画像アセットを準備する。",
+#     "画像アセットの寸法、有効なタイル、RGBAバッファーのサイズを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files.",
-#     "suffix": "File extension used for the encoded image.",
-#     "format_name": "Pillow format used to encode the image."
+#   "引数": {
+#     "tmp_path": "一時ファイルを置くための、pytestが提供する一時ディレクトリ。",
+#     "suffix": "エンコードした画像に使う拡張子。",
+#     "format_name": "画像のエンコードに使うPillowの形式名。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 @pytest.mark.parametrize(
     ("suffix", "format_name"),
@@ -78,18 +78,18 @@ def test_supported_image_formats_are_decoded(
 
 
 # {
-#   "Responsibility": {
-#     "test_remove_background_makes_background_only_tiles_inactive": "Exclude background-only tiles when background removal is enabled."
+#   "責務": {
+#     "test_remove_background_makes_background_only_tiles_inactive": "背景除去が有効な場合、背景だけのタイルを有効タイルに含めない。"
 #   },
-#   "Action": [
-#     "Create a white image with a red subject confined to the second tile.",
-#     "Prepare the image asset with remove_background mode.",
-#     "Verify that only the subject tile is active."
+#   "処理": [
+#     "2つ目のタイル内だけに赤い被写体がある白い画像を作る。",
+#     "読み込みモードをremove_backgroundにして画像アセットを準備する。",
+#     "被写体があるタイルだけが有効であることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時ファイルを置くための、pytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_remove_background_makes_background_only_tiles_inactive(tmp_path: Path) -> None:
     path = tmp_path / "subject.png"
@@ -112,18 +112,18 @@ def test_remove_background_makes_background_only_tiles_inactive(tmp_path: Path) 
 
 
 # {
-#   "Responsibility": {
-#     "test_keep_background_keeps_background_tiles_active": "Keep background-only tiles active when background removal is disabled."
+#   "責務": {
+#     "test_keep_background_keeps_background_tiles_active": "背景除去が無効な場合、背景だけのタイルを有効なままにする。"
 #   },
-#   "Action": [
-#     "Create an 8-by-4 white image.",
-#     "Prepare the image asset with a two-by-one split and keep_background mode.",
-#     "Verify that both tiles are active."
+#   "処理": [
+#     "8×4の白い画像を作る。",
+#     "分割数を2×1、読み込みモードをkeep_backgroundにして画像アセットを準備する。",
+#     "両方のタイルが有効であることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時ファイルを置くための、pytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_keep_background_keeps_background_tiles_active(tmp_path: Path) -> None:
     path = tmp_path / "subject.png"
@@ -142,18 +142,18 @@ def test_keep_background_keeps_background_tiles_active(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_split_cannot_exceed_source_pixel_dimensions": "Reject an image split whose grid exceeds the source pixel dimensions."
+#   "責務": {
+#     "test_split_cannot_exceed_source_pixel_dimensions": "分割列数または行数が、元画像のピクセル幅または高さを超える場合、その分割を拒否する。"
 #   },
-#   "Action": [
-#     "Create a two-by-two source image.",
-#     "Request a three-by-two split.",
-#     "Verify that image preparation raises ImageAssetError mentioning the split."
+#   "処理": [
+#     "2×2ピクセルの元画像を作る。",
+#     "分割数を3×2に指定する。",
+#     "画像準備処理がsplitに言及するImageAssetErrorを送出することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時ファイルを置くための、pytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_split_cannot_exceed_source_pixel_dimensions(tmp_path: Path) -> None:
     path = tmp_path / "tiny.png"
