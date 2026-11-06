@@ -16,21 +16,21 @@ from breakout_forge.process.processing.standard_stage_processing import Standard
 
 
 # {
-#   "Responsibility": {
-#     "_stage": "Return StandardStageProcessing configured with the requested grid, block HP, and score."
+#   "責務": {
+#     "_stage": "指定されたグリッド、ブロック耐久値、スコアを設定したStandardStageProcessingを返す。"
 #   },
-#   "Action": [
-#     "Build grid settings from columns and rows.",
-#     "Build standard-stage settings from block HP and score using fixed left/right margins of 20, top margin 30, area height 80, and gaps of 2.",
-#     "Return the processor using a 400-by-300 contain-fit playfield."
+#   "処理": [
+#     "列数と行数からグリッド設定を作る。",
+#     "左右余白20、上余白30、ブロック領域の高さ80、間隔2を固定し、ブロック耐久値とスコアから標準ステージ設定を作る。",
+#     "400×300でcontain配置するプレイフィールドを使い、処理器を返す。"
 #   ],
-#   "Param": {
-#     "columns": "Number of block columns (default 2).",
-#     "rows": "Number of block rows (default 2).",
-#     "block_hp": "Initial hit points per block (default 1).",
-#     "score_per_layer": "Points per destroyed layer (default 100)."
+#   "引数": {
+#     "columns": "ブロック列数（既定値2）。",
+#     "rows": "ブロック行数（既定値2）。",
+#     "block_hp": "各ブロックの初期耐久値（既定値1）。",
+#     "score_per_layer": "レイヤー破壊時に加算する点数（既定値100）。"
 #   },
-#   "Returns": ["StandardStageProcessing"]
+#   "戻り値": ["StandardStageProcessing"]
 # }
 def _stage(
     *,
@@ -56,15 +56,15 @@ def _stage(
 
 
 # {
-#   "Responsibility": {
-#     "test_standard_stage_builds_board_from_stage_size": "Verify that grid settings determine board dimensions, cell count, and each block's initial HP."
+#   "責務": {
+#     "test_standard_stage_builds_board_from_stage_size": "グリッド設定に従ってボードの寸法とセル数が決まり、各ブロックの初期耐久値が設定されることを確認する。"
 #   },
-#   "Action": [
-#     "Create a stage with three columns, four rows, and two HP per block.",
-#     "Assert the board dimensions, twelve non-empty cells, and two HP on every block."
+#   "処理": [
+#     "列数3、行数4、各ブロックの耐久値2でステージを作る。",
+#     "ボードの寸法、空でないセルが12個あること、および全ブロックの耐久値が2であることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_standard_stage_builds_board_from_stage_size() -> None:
     stage = _stage(columns=3, rows=4, block_hp=2)
@@ -78,16 +78,16 @@ def test_standard_stage_builds_board_from_stage_size() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_destroyed_layer_adds_score": "Verify that destroying a block layer awards the configured score."
+#   "責務": {
+#     "test_destroyed_layer_adds_score": "ブロックレイヤーを破壊すると設定したスコアが加算されることを確認する。"
 #   },
-#   "Action": [
-#     "Create a stage configured to award 250 points per destroyed layer.",
-#     "Register a collision result for column zero and row zero with one damage applied, zero HP remaining, and layer_destroyed true.",
-#     "Assert that the stage score is 250."
+#   "処理": [
+#     "レイヤー破壊ごとに250点を加算するステージを作る。",
+#     "0列0行でダメージ1、残り耐久値0、layer_destroyedがtrueの衝突結果を登録する。",
+#     "ステージのスコアが250点であることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_destroyed_layer_adds_score() -> None:
     stage = _stage(score_per_layer=250)
@@ -118,17 +118,17 @@ def test_destroyed_layer_adds_score() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_reset_restores_blocks_and_score": "Verify that resetting a cleared stage rebuilds its board and resets its score to zero."
+#   "責務": {
+#     "test_reset_restores_blocks_and_score": "クリア済みステージをリセットするとボードが再構築され、スコアが0に戻ることを確認する。"
 #   },
-#   "Action": [
-#     "Create a one-cell stage, set its block HP to zero, and register its destruction collision.",
-#     "Assert that the stage is cleared and has 100 points before reset.",
-#     "Call reset and assert it returns the rebuilt stage board, which is not the old board object.",
-#     "Assert that the stage is no longer cleared, its score is zero, and the restored block has one HP."
+#   "処理": [
+#     "1セルのステージを作り、ブロック耐久値を0にして破壊衝突を登録する。",
+#     "リセット前にステージがクリア済みでスコアが100点であることを検証する。",
+#     "resetを呼び、以前のボードとは異なる再構築済みのボードが返ることを検証する。",
+#     "ステージが未クリアに戻り、スコアが0点で、ブロックの耐久値が1に復元されることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_reset_restores_blocks_and_score() -> None:
     stage = _stage(columns=1, rows=1)
@@ -169,16 +169,16 @@ def test_reset_restores_blocks_and_score() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_frame_clear_and_restart_rebuild_standard_stage": "Verify that a frame execution clears the standard stage and restart rebuilds it in READY state."
+#   "責務": {
+#     "test_frame_clear_and_restart_rebuild_standard_stage": "フレーム実行で標準ステージがクリアされ、再開時にREADY状態で再構築されることを確認する。"
 #   },
-#   "Action": [
-#     "Create a one-cell standard stage and connect it to paddle-ball and frame processing.",
-#     "Execute a frame with start requested; assert CLEAR state, 100 points, and no remaining blocks.",
-#     "Execute a frame with restart requested; assert READY state, zero points, and one restored block."
+#   "処理": [
+#     "1セルの標準ステージを作り、パドル・ボール処理とフレーム処理に接続する。",
+#     "開始要求付きでフレームを実行し、状態がCLEAR、スコアが100点、残存ブロックなしであることを検証する。",
+#     "再開要求付きでフレームを実行し、状態がREADY、スコアが0点、ブロックが1個復元されることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_frame_clear_and_restart_rebuild_standard_stage() -> None:
     playfield = PlayfieldSettings(width=400, height=300, fit="contain")
