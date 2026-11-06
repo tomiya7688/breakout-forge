@@ -5,15 +5,15 @@ from breakout_forge.ui.commander import UiCommander
 
 
 # {
-#   "Responsibility": {
-#     "test_frame_processing_accepts_non_negative_delta": "Verify that frame processing accepts a request with a positive delta."
+#   "責務": {
+#     "test_frame_processing_accepts_non_negative_delta": "フレーム処理が正の時間差分を持つ要求を受け付けることを確認する。"
 #   },
-#   "Action": [
-#     "Execute frame processing with delta_seconds set to 1/60.",
-#     "Assert that the result keeps the application running."
+#   "処理": [
+#     "delta_secondsを1/60にしてフレーム処理を実行する。",
+#     "処理結果でアプリケーションが実行中のままであることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_frame_processing_accepts_non_negative_delta() -> None:
     result = FrameProcessing().execute(FrameRequest(delta_seconds=1 / 60))
@@ -21,16 +21,16 @@ def test_frame_processing_accepts_non_negative_delta() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_frame_processing_rejects_negative_delta": "Verify that frame processing rejects a request with a negative delta."
+#   "責務": {
+#     "test_frame_processing_rejects_negative_delta": "フレーム処理が負の時間差分を持つ要求を拒否することを確認する。"
 #   },
-#   "Action": [
-#     "Execute frame processing with delta_seconds set to -0.1.",
-#     "Assert that a ValueError mentions the non-negative requirement.",
-#     "Fail if frame processing accepts the negative delta."
+#   "処理": [
+#     "delta_secondsを-0.1にしてフレーム処理を実行する。",
+#     "ValueErrorに0以上である必要があることが示されるのを確認する。",
+#     "負の時間差分が受け付けられた場合はテストを失敗させる。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_frame_processing_rejects_negative_delta() -> None:
     try:
@@ -42,15 +42,15 @@ def test_frame_processing_rejects_negative_delta() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_application_composition_returns_ui_commander": "Verify that application creation returns a UiCommander."
+#   "責務": {
+#     "test_application_composition_returns_ui_commander": "アプリケーション生成処理がUiCommanderを返すことを確認する。"
 #   },
-#   "Action": [
-#     "Create the application with its default configuration.",
-#     "Assert that the returned object is a UiCommander."
+#   "処理": [
+#     "既定の設定でアプリケーションを生成する。",
+#     "返されたオブジェクトがUiCommanderであることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_application_composition_returns_ui_commander() -> None:
     app = create_application()
