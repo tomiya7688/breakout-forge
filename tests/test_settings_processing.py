@@ -10,18 +10,18 @@ from breakout_forge.data.processing.settings_processing import (
 
 
 # {
-#   "Responsibility": {
-#     "_write": "Write UTF-8 settings text to a fixture path."
+#   "責務": {
+#     "_write": "設定ファイル用パスにUTF-8の設定テキストを書き込む。"
 #   },
-#   "Action": [
-#     "write the supplied settings text.",
-#     "return the settings file path."
+#   "処理": [
+#     "指定された設定テキストを書き込む。",
+#     "設定ファイルのパスを返す。"
 #   ],
-#   "Param": {
-#     "path": "Destination path for the settings fixture.",
-#     "text": "JSON text written to the settings fixture."
+#   "引数": {
+#     "path": "設定ファイルの書き込み先。",
+#     "text": "設定ファイルに書き込むJSONテキスト。"
 #   },
-#   "Returns": [
+#   "戻り値": [
 #     "Path"
 #   ]
 # }
@@ -71,18 +71,18 @@ COMMON = """{
 
 
 # {
-#   "Responsibility": {
-#     "test_stage_overrides_only_selected_common_values": "Apply a partial stage settings object over common settings while retaining omitted values."
+#   "責務": {
+#     "test_stage_overrides_only_selected_common_values": "共通設定の未指定値を引き継ぎながら、ステージ設定で指定項目だけを上書きする。"
 #   },
-#   "Action": [
-#     "Write common settings and a stage overriding display width to 1280, ball speed to 420, ball size to 16, paddle width to 160, columns to 24, score per layer to 250, block color, image split rows to 18, image load mode, and playfield width to 1000.",
-#     "Resolve the common and stage settings.",
-#     "Assert overridden values plus inherited display height 600, paddle speed 520, paddle height 18, columns-independent rows 15, image split columns 20, playfield height 600, and contain fit."
+#   "処理": [
+#     "共通設定を書き、表示幅1280、ボール速度420、ボールサイズ16、パドル幅160、列数24、レイヤーごとの得点250、ブロック色、画像分割行数18、画像読み込みモード、プレイフィールド幅1000を指定したステージ設定を書く。",
+#     "共通設定とステージ設定を解決する。",
+#     "上書き値に加え、表示高さ600、パドル速度520、パドル高さ18、列数を上書きしても行数15、画像分割列数20、プレイフィールド高さ600、containのfitが引き継がれることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
@@ -136,17 +136,17 @@ def test_stage_overrides_only_selected_common_values(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_common_settings_are_resolved_without_stage": "Load common settings alone and verify representative display, gameplay, board, appearance, image, and playfield values."
+#   "責務": {
+#     "test_common_settings_are_resolved_without_stage": "ステージを指定せずに共通設定を読み込み、表示・ゲーム進行・ボード・外観・画像・プレイフィールドの代表値を確認する。"
 #   },
-#   "Action": [
-#     "Write the common settings file and resolve it without a stage file.",
-#     "Assert display is 800 by 600 at 60 fps; ball size is 14 with positive x and negative y direction; grid is 20 by 15; block area height is 240; overlay font is 36 at center ratio 0.68; image split rows are 15; and playfield width is 800."
+#   "処理": [
+#     "共通設定ファイルを書き込み、ステージファイルを指定せずに設定を解決する。",
+#     "表示サイズが800×600で60fps、ボールサイズが14で方向のxが正・yが負、グリッドが20×15、ブロック領域の高さが240、オーバーレイ文字サイズが36で中央比率が0.68、画像分割行数が15、プレイフィールド幅が800であることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_common_settings_are_resolved_without_stage(tmp_path: Path) -> None:
     resolved = resolve_common_settings(_write(tmp_path / "common.json", COMMON))
@@ -167,18 +167,18 @@ def test_common_settings_are_resolved_without_stage(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_stage_without_settings_uses_common_values": "Resolve a stage with no settings object and confirm common gameplay, grid, and image-loading values remain active."
+#   "責務": {
+#     "test_stage_without_settings_uses_common_values": "settingsオブジェクトがないステージを解決し、共通設定のゲーム進行・グリッド・画像読み込み値が使われることを確認する。"
 #   },
-#   "Action": [
-#     "Write common settings and a stage without overrides.",
-#     "Resolve the stage.",
-#     "Assert inherited ball speed 360, ball size 14, grid columns 20, and image mode keep_background."
+#   "処理": [
+#     "共通設定と、上書き項目のないステージを作成する。",
+#     "ステージ設定を解決する。",
+#     "ボール速度360、ボールサイズ14、グリッド列数20、画像モードkeep_backgroundが引き継がれることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_stage_without_settings_uses_common_values(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
@@ -196,17 +196,17 @@ def test_stage_without_settings_uses_common_values(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_invalid_tunable_value_is_rejected": "Verify zero common ball speed causes settings resolution to raise SettingsError."
+#   "責務": {
+#     "test_invalid_tunable_value_is_rejected": "共通設定のボール速度が0の場合、設定解決がSettingsErrorを送出することを確認する。"
 #   },
-#   "Action": [
-#     "Replace common ball_speed 360.0 with 0 and write a stage without overrides.",
-#     "Assert resolving common and stage settings raises SettingsError; this test does not assert the error message."
+#   "処理": [
+#     "共通設定のball_speed 360.0を0に置き換え、上書き項目のないステージを書く。",
+#     "共通設定とステージ設定の解決時にSettingsErrorが発生することを確認する。このテストではエラーメッセージを検証しない。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_invalid_tunable_value_is_rejected(tmp_path: Path) -> None:
     common = _write(
@@ -223,17 +223,17 @@ def test_invalid_tunable_value_is_rejected(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_zero_initial_ball_direction_is_rejected": "Verify a zero initial ball direction causes common settings resolution to raise SettingsError."
+#   "責務": {
+#     "test_zero_initial_ball_direction_is_rejected": "ボールの初期方向がゼロの場合、共通設定の解決がSettingsErrorを送出することを確認する。"
 #   },
-#   "Action": [
-#     "Replace the common initial direction (0.70710678, -0.70710678) with (0, 0).",
-#     "Assert resolving common settings raises SettingsError; this test does not assert the error message."
+#   "処理": [
+#     "共通設定の初期方向(0.70710678, -0.70710678)を(0, 0)に置き換える。",
+#     "共通設定の解決時にSettingsErrorが発生することを確認する。このテストではエラーメッセージを検証しない。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_zero_initial_ball_direction_is_rejected(tmp_path: Path) -> None:
     common = _write(
@@ -249,18 +249,18 @@ def test_zero_initial_ball_direction_is_rejected(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_overlay_center_y_ratio_outside_screen_is_rejected": "Reject an overlay center ratio above the normalized screen range and identify the invalid setting."
+#   "責務": {
+#     "test_overlay_center_y_ratio_outside_screen_is_rejected": "画面の正規化範囲を超えるオーバーレイ中央比率を拒否し、不正な設定項目を示す。"
 #   },
-#   "Action": [
-#     "Set overlay_center_y_ratio to 1.2 in common settings.",
-#     "resolve common settings.",
-#     "require a SettingsError naming overlay_center_y_ratio."
+#   "処理": [
+#     "共通設定のoverlay_center_y_ratioを1.2にする。",
+#     "共通設定を解決する。",
+#     "overlay_center_y_ratioを示すSettingsErrorが発生することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_overlay_center_y_ratio_outside_screen_is_rejected(tmp_path: Path) -> None:
     common = _write(

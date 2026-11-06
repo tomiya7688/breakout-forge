@@ -11,18 +11,18 @@ from breakout_forge.data.processing.path_processing import (
 
 
 # {
-#   "Responsibility": {
-#     "test_source_base_dir_is_derived_from_package_location": "Verify source-mode root resolution walks from the package file to the repository root."
+#   "責務": {
+#     "test_source_base_dir_is_derived_from_package_location": "ソース実行時にパッケージファイルの位置からリポジトリルートが解決されることを確認する。"
 #   },
-#   "Action": [
-#     "Create a synthetic package path at tmp_path/project/src/breakout_forge/data/processing/path_processing.py.",
-#     "Resolve the source-mode base directory.",
-#     "Assert it resolves to tmp_path/project."
+#   "処理": [
+#     "tmp_path/project/src/breakout_forge/data/processing/path_processing.pyに仮のパッケージパスを作る。",
+#     "ソース実行時の基準ディレクトリを解決する。",
+#     "tmp_path/projectに解決されることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_source_base_dir_is_derived_from_package_location(tmp_path: Path) -> None:
     package_file = (
@@ -41,18 +41,18 @@ def test_source_base_dir_is_derived_from_package_location(tmp_path: Path) -> Non
 
 
 # {
-#   "Responsibility": {
-#     "test_frozen_base_dir_is_executable_parent": "Verify that frozen base dir is executable parent."
+#   "責務": {
+#     "test_frozen_base_dir_is_executable_parent": "凍結実行時の基準ディレクトリが実行ファイルの親ディレクトリになることを確認する。"
 #   },
-#   "Action": [
-#     "Create an executable path under dist/BreakoutForge.",
-#     "Resolve the frozen base directory.",
-#     "Assert it is the resolved executable parent directory."
+#   "処理": [
+#     "dist/BreakoutForge内に実行ファイルのパスを作る。",
+#     "凍結実行時の基準ディレクトリを解決する。",
+#     "実行ファイルの親ディレクトリに解決されることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_frozen_base_dir_is_executable_parent(tmp_path: Path) -> None:
     executable = tmp_path / "dist" / "BreakoutForge" / "breakout-forge.exe"
@@ -63,18 +63,18 @@ def test_frozen_base_dir_is_executable_parent(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_external_paths_use_one_shared_base_and_create_userdata": "Verify that external paths use one shared base and create userdata."
+#   "責務": {
+#     "test_external_paths_use_one_shared_base_and_create_userdata": "外部パスが共通の基準ディレクトリを使い、userdataを作成することを確認する。"
 #   },
-#   "Action": [
-#     "Resolve external paths using tmp_path/game as the base.",
-#     "Assert config, assets, stages, mods, userdata, common settings, and user settings all share that base.",
-#     "Assert the userdata directory is created."
+#   "処理": [
+#     "tmp_path/gameを基準に外部パスを解決する。",
+#     "config、assets、stages、mods、userdata、共通設定、ユーザー設定がすべて同じ基準ディレクトリに属することを確認する。",
+#     "userdataディレクトリが作成されることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_external_paths_use_one_shared_base_and_create_userdata(tmp_path: Path) -> None:
     paths = resolve_external_paths(tmp_path / "game")
@@ -91,18 +91,18 @@ def test_external_paths_use_one_shared_base_and_create_userdata(tmp_path: Path) 
 
 
 # {
-#   "Responsibility": {
-#     "test_stage_json_path_is_rooted_in_external_stages_dir": "Verify that stage json path is rooted in external stages dir."
+#   "責務": {
+#     "test_stage_json_path_is_rooted_in_external_stages_dir": "ステージJSONのパスが外部stagesディレクトリを基準にすることを確認する。"
 #   },
-#   "Action": [
-#     "Resolve external paths rooted at tmp_path.",
-#     "Request the stage JSON path for sample.",
-#     "Assert the path is stages/sample/stage.json beneath the resolved base."
+#   "処理": [
+#     "tmp_pathを基準に外部パスを解決する。",
+#     "sampleのステージJSONパスを取得する。",
+#     "解決した基準ディレクトリ配下のstages/sample/stage.jsonになることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_stage_json_path_is_rooted_in_external_stages_dir(tmp_path: Path) -> None:
     paths = resolve_external_paths(tmp_path)
@@ -111,17 +111,17 @@ def test_stage_json_path_is_rooted_in_external_stages_dir(tmp_path: Path) -> Non
 
 
 # {
-#   "Responsibility": {
-#     "test_require_file_has_clear_missing_file_error": "Verify that require file has clear missing file error."
+#   "責務": {
+#     "test_require_file_has_clear_missing_file_error": "require_fileがファイル不在を明確なエラーで通知することを確認する。"
 #   },
-#   "Action": [
-#     "Pass a nonexistent config/common.json path with the label common settings.",
-#     "Assert require_file raises ExternalPathError matching common settings not found."
+#   "処理": [
+#     "存在しないconfig/common.jsonのパスとcommon settingsのラベルを渡す。",
+#     "require_fileが「common settings not found」を含むメッセージのExternalPathErrorを送出することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_require_file_has_clear_missing_file_error(tmp_path: Path) -> None:
     missing = tmp_path / "config" / "common.json"
@@ -131,18 +131,18 @@ def test_require_file_has_clear_missing_file_error(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_explicit_relative_path_is_anchored_to_external_base": "Verify that explicit relative path is anchored to external base."
+#   "責務": {
+#     "test_explicit_relative_path_is_anchored_to_external_base": "明示した相対パスが外部基準ディレクトリを起点に解決されることを確認する。"
 #   },
-#   "Action": [
-#     "Resolve external paths rooted at tmp_path/game.",
-#     "Resolve the relative path stages/sample/stage.json.",
-#     "Assert the result is anchored under the external base directory."
+#   "処理": [
+#     "tmp_path/gameを基準に外部パスを解決する。",
+#     "相対パスstages/sample/stage.jsonを解決する。",
+#     "結果が外部基準ディレクトリ配下になることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_explicit_relative_path_is_anchored_to_external_base(tmp_path: Path) -> None:
     paths = resolve_external_paths(tmp_path / "game")
