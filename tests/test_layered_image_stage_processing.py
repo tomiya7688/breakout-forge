@@ -21,15 +21,15 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   "Responsibility": {
-#     "_settings": "Build valid runtime settings for layered-image tests"
+#   "責務": {
+#     "_settings": "画像レイヤーを使うテスト用の有効な実行設定を作成する。"
 #   },
-#   "Action": [
-#     "construct settings for a two-column image grid and test playfield.",
-#     "return the settings value."
+#   "処理": [
+#     "画像グリッドを2列にし、テスト用プレイフィールドの設定を作る。",
+#     "設定値を返す。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def _settings() -> ResolvedStageSettings:
     return ResolvedStageSettings(
@@ -73,18 +73,18 @@ def _settings() -> ResolvedStageSettings:
 
 
 # {
-#   "Responsibility": {
-#     "_layer": "Build a collidable, destructible image layer with configurable identity and HP"
+#   "責務": {
+#     "_layer": "識別子と耐久値を指定できる、衝突可能で破壊可能な画像レイヤーを作成する。"
 #   },
-#   "Action": [
-#     "derive the image path from the layer ID.",
-#     "create the layer with the requested hit points and visible defaults."
+#   "処理": [
+#     "レイヤーIDから画像パスを決める。",
+#     "指定された耐久値と既定の表示設定でレイヤーを作成する。"
 #   ],
-#   "Param": {
-#     "layer_id": "Unique layer id and corresponding image filename stem.",
-#     "hp": "Initial hit points for the layer."
+#   "引数": {
+#     "layer_id": "一意なレイヤーIDで、対応する画像ファイル名の基部としても使う。",
+#     "hp": "レイヤーの初期耐久値。"
 #   },
-#   "Returns": [
+#   "戻り値": [
 #     "StageLayerDefinition"
 #   ]
 # }
@@ -100,16 +100,16 @@ def _layer(layer_id: str, hp: int = 1) -> StageLayerDefinition:
 
 
 # {
-#   "Responsibility": {
-#     "test_layers_are_stacked_bottom_to_top_and_top_is_visible": "Verify that layers are stacked bottom to top and top is visible."
+#   "責務": {
+#     "test_layers_are_stacked_bottom_to_top_and_top_is_visible": "レイヤーが下から上へ積まれ、最上段が表示されることを確認する。"
 #   },
-#   "Action": [
-#     "Create bottom and top layers with matching assets at 8x4 and 16x8.",
-#     "Build image-stage processing with the layers ordered bottom then top.",
-#     "Assert the cell stack preserves that order and the top layer appears in visibility and render snapshots."
+#   "処理": [
+#     "8×4と16×8の対応する画像アセットで下段と上段のレイヤーを作る。",
+#     "下段、上段の順にレイヤーを並べて画像ステージ処理を構築する。",
+#     "セル内の積層順が保たれ、表示スナップショットと描画スナップショットに最上段が含まれることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_layers_are_stacked_bottom_to_top_and_top_is_visible() -> None:
     settings = _settings()
@@ -152,16 +152,16 @@ def test_layers_are_stacked_bottom_to_top_and_top_is_visible() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_hp_top_layer_reveals_lower_layer_only_after_destroyed": "Verify that hp top layer reveals lower layer only after destroyed."
+#   "責務": {
+#     "test_hp_top_layer_reveals_lower_layer_only_after_destroyed": "耐久値のある最上段レイヤーが破壊された後にだけ下段レイヤーが現れることを確認する。"
 #   },
-#   "Action": [
-#     "Create a bottom layer and a top layer with two hit points using matching-aspect-ratio assets.",
-#     "Apply damage once and assert the top layer remains visible.",
-#     "Apply damage again and assert the bottom layer is revealed in the cell and render snapshot."
+#   "処理": [
+#     "縦横比が一致する画像アセットを使い、下段レイヤーと耐久値2の上段レイヤーを作る。",
+#     "1回ダメージを与え、上段レイヤーが表示されたままであることを検証する。",
+#     "さらにダメージを与え、セルと描画スナップショットに下段レイヤーが現れることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_hp_top_layer_reveals_lower_layer_only_after_destroyed() -> None:
     settings = _settings()
@@ -212,16 +212,16 @@ def test_hp_top_layer_reveals_lower_layer_only_after_destroyed() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_empty_top_tile_exposes_lower_from_start": "Verify that empty top tile exposes lower from start."
+#   "責務": {
+#     "test_empty_top_tile_exposes_lower_from_start": "上段タイルが空の場合、開始時から下段が見えることを確認する。"
 #   },
-#   "Action": [
-#     "Create a bottom asset active in both columns and a top asset active only in the second column.",
-#     "Build layered image-stage processing.",
-#     "Assert the first column shows bottom and the second shows top."
+#   "処理": [
+#     "両列で有効な下段アセットと、2列目だけで有効な上段アセットを作る。",
+#     "画像レイヤーを使うステージ処理を構築する。",
+#     "1列目では下段が、2列目では上段が表示されることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_empty_top_tile_exposes_lower_from_start() -> None:
     settings = _settings()
@@ -262,16 +262,16 @@ def test_empty_top_tile_exposes_lower_from_start() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_different_resolution_same_aspect_ratio_is_allowed": "Verify that different resolution same aspect ratio is allowed."
+#   "責務": {
+#     "test_different_resolution_same_aspect_ratio_is_allowed": "解像度が異なっても縦横比が同じなら許可されることを確認する。"
 #   },
-#   "Action": [
-#     "Create bottom and top assets at 8x4 and 20x10, which share a 2:1 aspect ratio.",
-#     "Build layered image-stage processing.",
-#     "Assert their source rectangle widths are 4 and 10, respectively."
+#   "処理": [
+#     "縦横比が2:1で共通する8×4と20×10の下段・上段アセットを作る。",
+#     "画像レイヤーを使うステージ処理を構築する。",
+#     "各アセットの元画像矩形の幅が、それぞれ4と10であることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_different_resolution_same_aspect_ratio_is_allowed() -> None:
     settings = _settings()
@@ -315,16 +315,16 @@ def test_different_resolution_same_aspect_ratio_is_allowed() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_different_aspect_ratio_is_rejected": "Verify that different aspect ratio is rejected."
+#   "責務": {
+#     "test_different_aspect_ratio_is_rejected": "縦横比が異なる画像アセットが拒否されることを確認する。"
 #   },
-#   "Action": [
-#     "Create assets at 8x4 and 8x8 with different aspect ratios.",
-#     "Attempt to build layered image-stage processing.",
-#     "Assert construction raises ValueError matching aspect ratio."
+#   "処理": [
+#     "縦横比が異なる8×4と8×8のアセットを作る。",
+#     "画像レイヤーを使うステージ処理の構築を試みる。",
+#     "縦横比に関するメッセージを含むValueErrorが発生することを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_different_aspect_ratio_is_rejected() -> None:
     settings = _settings()
@@ -364,16 +364,16 @@ def test_different_aspect_ratio_is_rejected() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_reset_restores_all_layers_and_hp": "Verify that reset restores all layers and hp."
+#   "責務": {
+#     "test_reset_restores_all_layers_and_hp": "リセットですべてのレイヤーと耐久値が復元されることを確認する。"
 #   },
-#   "Action": [
-#     "Create bottom and top layers, with two hit points on top, and build the runtime.",
-#     "Damage top twice and assert bottom becomes visible.",
-#     "Reset the runtime and assert both layers, top visibility, and top hit points are restored."
+#   "処理": [
+#     "下段と耐久値2の上段レイヤーを作り、実行時処理を構築する。",
+#     "上段に2回ダメージを与え、下段が表示されることを検証する。",
+#     "実行時処理をリセットし、両レイヤー、上段の表示、上段の耐久値が復元されることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_reset_restores_all_layers_and_hp() -> None:
     settings = _settings()
