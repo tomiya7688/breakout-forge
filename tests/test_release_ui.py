@@ -12,33 +12,33 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 # {
-#   "Responsibility": {
-#     "_approved_report": "Build a complete UI-review report fixture for a release version."
+#   "責務": {
+#     "_approved_report": "指定したリリース版について、UIレビュー承認報告書のテストデータを作る。"
 #   },
-#   "Action": [
-#     "Create approved entries for three automated reviewers and the manual owner, with evidence, tool names, and no release blockers.",
-#     "Return the versioned report referencing the screenshot manifest."
+#   "処理": [
+#     "3人の自動レビュー担当者と手動レビュー担当者について、証跡・ツール名・空のrelease_blockersを持つ承認済み記録を作る。",
+#     "スクリーンショットmanifestを参照する形式バージョン1の報告書を返す。"
 #   ],
-#   "Param": {
-#     "version": "Release version recorded in the fixture."
+#   "引数": {
+#     "version": "報告書に記録するリリースバージョン。"
 #   },
-#   "Returns": [
-#     "dict"
+#   "戻り値": [
+#     "承認済みレビュー記録をまとめた辞書。"
 #   ]
 # }
 def _approved_report(version: str) -> dict:
     # {
-    #   "Responsibility": {
-    #     "approved": "Build one approved reviewer entry with evidence and no release blockers."
+    #   "責務": {
+    #     "approved": "指定ツールのレビュー担当が承認したことを表す記録を作る。"
     #   },
-    #   "Action": [
-    #     "Return a reviewer record for tool with approved status, reviewer identity, artifact evidence, and an empty release_blockers list."
+    #   "処理": [
+    #     "ツール名、承認状態、レビュー担当、artifact証跡、空のrelease_blockersを含む辞書を返す。"
     #   ],
-    #   "Param": {
-    #     "tool": "Tool name recorded for this reviewer."
+    #   "引数": {
+    #     "tool": "レビュー記録に記載するツール名。"
     #   },
-    #   "Returns": [
-    #     "dict"
+    #   "戻り値": [
+    #     "1人分の承認済みレビュー記録。"
     #   ]
     # }
     def approved(tool: str) -> dict:
@@ -62,17 +62,17 @@ def _approved_report(version: str) -> dict:
 
 
 # {
-#   "Responsibility": {
-#     "test_ui_review_requires_all_four_approvals": "Require approval from all four reviewers in a standard UI-review report."
+#   "責務": {
+#     "test_ui_review_requires_all_four_approvals": "標準UIレビューで4人全員の承認を必須にする。"
 #   },
-#   "Action": [
-#     "Change the independent vision reviewer status to pending in an otherwise complete report.",
-#     "Assert validation raises UiReviewError containing not approved."
+#   "処理": [
+#     "独立Visionレビュー担当の状態をpendingに変え、ほかは承認済みの報告書を作る。",
+#     "検証でUiReviewErrorが発生し、not approvedを含むことを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
@@ -85,17 +85,17 @@ def test_ui_review_requires_all_four_approvals(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_ui_review_rejects_release_blocker": "Reject UI-review evidence that reports a release blocker."
+#   "責務": {
+#     "test_ui_review_rejects_release_blocker": "UIレビュー証跡にリリースブロッカーがある場合は拒否する。"
 #   },
-#   "Action": [
-#     "Add score overlaps paddle to the vision UX reviewer's release blockers.",
-#     "Assert validation raises UiReviewError containing release blockers."
+#   "処理": [
+#     "Vision UX担当のrelease_blockersへscore overlaps paddleを追加する。",
+#     "検証でUiReviewErrorが発生し、release blockersを含むことを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
@@ -108,17 +108,17 @@ def test_ui_review_rejects_release_blocker(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_ui_review_accepts_complete_evidence": "Accept a complete reviewer report for the requested release version."
+#   "責務": {
+#     "test_ui_review_accepts_complete_evidence": "要求されたリリース版の完全なレビュー報告書を受け入れる。"
 #   },
-#   "Action": [
-#     "Write the approved 1.0.0 report as JSON.",
-#     "Validate it against release version 1.0.0 without expecting an exception."
+#   "処理": [
+#     "承認済みの版1.0.0報告書をJSONで書き出す。",
+#     "例外が発生しないことを確認しながら、版1.0.0の報告書を検証する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
     path = tmp_path / "review.json"
@@ -128,18 +128,18 @@ def test_ui_review_accepts_complete_evidence(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_release_ui_capture_generates_expected_review_pack": "Capture the nine release UI screenshots and their manifest."
+#   "責務": {
+#     "test_release_ui_capture_generates_expected_review_pack": "リリースUI用の9画面とmanifestを生成する。"
 #   },
-#   "Action": [
-#     "Capture release UI states into tmp_path.",
-#     "Assert the returned screenshot names and generated PNG files match the nine expected states.",
-#     "Load manifest.json and assert format_version is 1 with nine screenshot entries."
+#   "処理": [
+#     "リリースUI状態をtmp_pathへ撮影する。",
+#     "戻り値と生成されたPNGの名前が9種類の期待値と一致することを確認する。",
+#     "manifest.jsonのformat_versionが1で、screenshotsが9件あることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for generated screenshots and manifest."
+#   "引数": {
+#     "tmp_path": "生成されたスクリーンショットとmanifestを置く、pytest提供の隔離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> None:
     screenshots = capture_release_ui(ROOT, tmp_path)
@@ -164,17 +164,17 @@ def test_release_ui_capture_generates_expected_review_pack(tmp_path: Path) -> No
 
 
 # {
-#   "Responsibility": {
-#     "test_manual_only_ui_review_ignores_automated_sections": "Allow manual-only approval without requiring automated reviewer approval."
+#   "責務": {
+#     "test_manual_only_ui_review_ignores_automated_sections": "自動レビュー担当者の承認がなくても、手動のみの承認を許可する。"
 #   },
-#   "Action": [
-#     "Set all three automated reviewer statuses to automatic while retaining the manual owner's approval.",
-#     "Validate with manual_only enabled without expecting an exception."
+#   "処理": [
+#     "手動レビュー担当の承認を保ったまま、3件の自動レビュー状態をautomaticにする。",
+#     "manual_onlyを有効にして、例外なく検証できることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテストの一時ファイルを置く、pytest提供の隔離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> None:
     report = _approved_report("1.0.0")
@@ -188,18 +188,18 @@ def test_manual_only_ui_review_ignores_automated_sections(tmp_path: Path) -> Non
 
 
 # {
-#   "Responsibility": {
-#     "test_visual_baseline_detects_changed_screenshot": "Detect a screenshot whose SHA-256 no longer matches the approved baseline."
+#   "責務": {
+#     "test_visual_baseline_detects_changed_screenshot": "スクリーンショットのSHA-256が承認済みbaselineと異なる場合に検出する。"
 #   },
-#   "Action": [
-#     "Write an image containing approved and create a version 1.0.0 baseline with its SHA-256.",
-#     "Verify the approved image matches the baseline.",
-#     "Replace the image contents with changed and assert validation raises VisualRegressionError containing visual regression."
+#   "処理": [
+#     "approvedの内容を持つ画像と、そのSHA-256を記録した版1.0.0のbaselineを作る。",
+#     "承認済み画像がbaselineと一致することを確認する。",
+#     "画像をchangedへ置き換え、検証でVisualRegressionErrorが発生し、visual regressionを含むことを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for the image and baseline fixtures."
+#   "引数": {
+#     "tmp_path": "画像とbaselineのテストデータを置く、pytest提供の隔離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_visual_baseline_detects_changed_screenshot(tmp_path: Path) -> None:
     images = tmp_path / "images"

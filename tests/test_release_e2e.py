@@ -27,19 +27,19 @@ COMMON = ROOT / "config" / "common.json"
 
 
 # {
-#   "Responsibility": {
-#     "_load_stage": "Load one repository stage and prepare assets for every image layer."
+#   "責務": {
+#     "_load_stage": "リポジトリ内のステージを読み込み、画像レイヤー用の資産を準備する。"
 #   },
-#   "Action": [
-#     "Create the production DataMessenger and DataCommander.",
-#     "Load stage_id from the repository stages directory using the common configuration.",
-#     "Prepare image assets for layers that reference images and return the stage with those assets."
+#   "処理": [
+#     "本番用のDataMessengerとDataCommanderを作成する。",
+#     "共通設定とstages配下のstage_idからステージを読み込む。",
+#     "画像参照があるレイヤーの画像資産を準備し、ステージと資産一覧を返す。"
 #   ],
-#   "Param": {
-#     "stage_id": "Repository stage directory ID to load."
+#   "引数": {
+#     "stage_id": "読み込むステージのディレクトリID。"
 #   },
-#   "Returns": [
-#     "tuple[ResolvedStageDefinition, tuple[PreparedImageAsset, ...]]"
+#   "戻り値": [
+#     "ResolvedStageDefinitionと、画像レイヤーに対応するPreparedImageAssetのタプル。"
 #   ]
 # }
 def _load_stage(stage_id: str):
@@ -54,16 +54,16 @@ def _load_stage(stage_id: str):
 
 
 # {
-#   "Responsibility": {
-#     "test_release_e2e_repository_stages_load_through_real_data_pipeline": "Verify each repository sample stage loads through the production data pipeline with its expected ID."
+#   "責務": {
+#     "test_release_e2e_repository_stages_load_through_real_data_pipeline": "各サンプルステージが本番データ経路で期待するIDとして読み込まれることを確認する。"
 #   },
-#   "Action": [
-#     "Load standard_sample, sample, remove_background_sample, and layered_sample through _load_stage.",
-#     "Assert each loaded stage ID matches its expected ID.",
-#     "For each stage with layers, assert image assets were prepared."
+#   "処理": [
+#     "standard_sample、sample、remove_background_sample、layered_sampleを_load_stageで読み込む。",
+#     "各ステージのIDが期待値と一致することを確認する。",
+#     "レイヤーを持つステージでは画像資産が準備されていることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_release_e2e_repository_stages_load_through_real_data_pipeline() -> None:
     expected_ids = {
@@ -80,16 +80,16 @@ def test_release_e2e_repository_stages_load_through_real_data_pipeline() -> None
 
 
 # {
-#   "Responsibility": {
-#     "test_release_e2e_remove_background_changes_destructible_tiles": "Verify remove-background mode changes the active image tiles while preserving image dimensions."
+#   "責務": {
+#     "test_release_e2e_remove_background_changes_destructible_tiles": "背景除去設定が画像ステージの有効タイル数を変え、画像寸法を保つことを確認する。"
 #   },
-#   "Action": [
-#     "Load the sample stage in keep_background mode and the remove_background_sample stage in remove_background mode.",
-#     "Assert both prepared assets have equal width and height and each stage has its expected load mode.",
-#     "Assert the removed-background asset has no more active tiles than the kept-background asset."
+#   "処理": [
+#     "keep_backgroundモードでsampleを、remove_backgroundモードでremove_background_sampleを読み込む。",
+#     "準備した画像資産の幅・高さが等しく、それぞれの読み込みモードが期待どおりであることを確認する。",
+#     "背景除去後の有効タイル数が、背景を残した資産の有効タイル数以下であることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_release_e2e_remove_background_changes_destructible_tiles() -> None:
     keep_stage, keep_assets = _load_stage("sample")
@@ -106,17 +106,17 @@ def test_release_e2e_remove_background_changes_destructible_tiles() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_release_e2e_layered_hp_reveal_and_restart": "Verify layered image damage reduces hit points, reveals the lower layer, and restores the top layer on reset."
+#   "責務": {
+#     "test_release_e2e_layered_hp_reveal_and_restart": "多層画像へのダメージでHPが減り、下層が露出し、reset後に上層が復元することを確認する。"
 #   },
-#   "Action": [
-#     "Load layered_sample and create image-stage runtime from its image layers and prepared assets.",
-#     "Find a board cell with at least two layers and assert top is visible with two hit points.",
-#     "Apply damage twice; assert the first hit keeps top visible and the second destroys it to reveal bottom.",
-#     "Reset the runtime and assert the cell restores top with two hit points."
+#   "処理": [
+#     "layered_sampleを読み込み、画像レイヤーと準備済み資産からランタイムを作る。",
+#     "2層以上のセルを見つけ、上層のasset_idがtopでHPが2であることを確認する。",
+#     "2回ダメージを与え、1回目はtopが残り、2回目は上層が破壊されてbottomが見えることを確認する。",
+#     "ランタイムをresetし、topとHP2が復元することを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_release_e2e_layered_hp_reveal_and_restart() -> None:
     stage, assets = _load_stage("layered_sample")
@@ -149,17 +149,17 @@ def test_release_e2e_layered_hp_reveal_and_restart() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_release_e2e_clear_restart_and_mod_events": "Verify clearing the final block scores points, emits the subscribed MOD events, and restart restores a ready stage."
+#   "責務": {
+#     "test_release_e2e_clear_restart_and_mod_events": "最後のブロック破壊時の得点とMOD通知、およびrestart後の初期状態を確認する。"
 #   },
-#   "Action": [
-#     "Create a one-cell, one-hit-point stage and subscribe to game start, block hit, layer destroyed, cell destroyed, and stage cleared events.",
-#     "Execute a start frame that clears the only cell.",
-#     "Assert CLEAR state, score 100, and receipt of every subscribed event.",
-#     "Restart and assert READY state, score zero, and one block restored."
+#   "処理": [
+#     "1マス・HP1のステージを作り、GAME_START、BLOCK_HIT、LAYER_DESTROYED、CELL_DESTROYED、STAGE_CLEAREDを購読する。",
+#     "開始フレームを実行して唯一のセルを破壊する。",
+#     "CLEAR状態、スコア100、および購読した全イベントの発火を確認する。",
+#     "restart後にREADY、スコア0、ブロック1個へ戻ることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_release_e2e_clear_restart_and_mod_events() -> None:
     playfield = PlayfieldSettings(width=400, height=300, fit="contain")
@@ -227,16 +227,16 @@ def test_release_e2e_clear_restart_and_mod_events() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_release_e2e_game_over_and_mod_event": "Verify losing the ball emits GAME_OVER and restarting returns the game to READY."
+#   "責務": {
+#     "test_release_e2e_game_over_and_mod_event": "ボールを失ったときにGAME_OVERが通知され、restartでREADYへ戻ることを確認する。"
 #   },
-#   "Action": [
-#     "Subscribe a MOD API listener to GAME_OVER and start a game with the ball directed downward.",
-#     "Advance up to 200 frames, stopping when GAME_OVER occurs.",
-#     "Assert GAME_OVER state and event delivery, then restart and assert READY."
+#   "処理": [
+#     "下方向へ進むボールでゲームを開始し、MOD APIでGAME_OVERを購読する。",
+#     "GAME_OVERになるまで最大200フレーム進める。",
+#     "GAME_OVER状態とイベント発火を確認し、restart後にREADYへ戻ることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_release_e2e_game_over_and_mod_event() -> None:
     playfield = PlayfieldSettings(width=120, height=100, fit="contain")
@@ -288,15 +288,15 @@ def test_release_e2e_game_over_and_mod_event() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_release_e2e_example_mod_imports_and_registers": "Verify the repository example MOD loads through the production MOD loader."
+#   "責務": {
+#     "test_release_e2e_example_mod_imports_and_registers": "リポジトリ内のexample MODが本番MODローダー経由で読み込まれることを確認する。"
 #   },
-#   "Action": [
-#     "Load MODs from the repository mods directory into a new ModApi.",
-#     "Assert example_mod appears among the loaded MOD IDs."
+#   "処理": [
+#     "新しいModApiを使い、リポジトリのmodsディレクトリからMODを読み込む。",
+#     "読み込まれたMOD IDにexample_modが含まれることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_release_e2e_example_mod_imports_and_registers() -> None:
     data = DataMessenger(DataCommander())
@@ -307,19 +307,19 @@ def test_release_e2e_example_mod_imports_and_registers() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_release_e2e_broken_mod_does_not_block_good_mod": "Verify a MOD setup failure is logged and does not prevent a valid MOD from loading."
+#   "責務": {
+#     "test_release_e2e_broken_mod_does_not_block_good_mod": "MODのsetup失敗を記録し、正常なMODの読み込みを妨げないことを確認する。"
 #   },
-#   "Action": [
-#     "Create temporary broken and good MODs; make broken raise RuntimeError during setup and make good register a listener.",
-#     "Capture breakout_forge.mods error logs while loading both MODs.",
-#     "Assert only good loads and the logs include the MOD load failure and broken MOD exception message."
+#   "処理": [
+#     "一時ディレクトリに壊れたMODと正常なMODを作る。壊れたMODはsetupでRuntimeErrorを送出し、正常なMODはイベント購読を登録する。",
+#     "MOD読み込み中のbreakout_forge.modsエラーログを記録する。",
+#     "正常なMODだけが読み込まれ、ログに「MOD load failed」と壊れたMODの例外メッセージが含まれることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for the temporary MOD fixtures.",
-#     "caplog": "Pytest fixture used to capture MOD loader error logs."
+#   "引数": {
+#     "tmp_path": "一時MODのテストデータを作る、pytest提供の隔離ディレクトリ。",
+#     "caplog": "MODローダーのエラーログを記録するpytest fixture。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_release_e2e_broken_mod_does_not_block_good_mod(
     tmp_path: Path,
