@@ -6,18 +6,18 @@ from scripts.validate_data import validate_repository_data
 
 
 # {
-#   "Responsibility": {
-#     "test_repository_data_validation_accepts_minimal_valid_layout": "Accept a minimal valid project layout containing a sample stage."
+#   "責務": {
+#     "test_repository_data_validation_accepts_minimal_valid_layout": "サンプルステージを含む最小限の有効なプロジェクト構成を受け入れる。"
 #   },
-#   "Action": [
-#     "Create config, stages/plain, and mods directories.",
-#     "Write valid common settings and a plain stage manifest.",
-#     "Verify that repository data validation completes without an exception."
+#   "処理": [
+#     "config、stages/plain、modsディレクトリを作成する。",
+#     "有効な共通設定とplainステージのマニフェストを書き込む。",
+#     "リポジトリデータの検証が例外なく完了することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path) -> None:
     (tmp_path / "config").mkdir()
@@ -69,18 +69,18 @@ def test_repository_data_validation_accepts_minimal_valid_layout(tmp_path: Path)
 
 
 # {
-#   "Responsibility": {
-#     "_write_common": "Write valid common settings and create the mods directory for data-validation fixtures."
+#   "責務": {
+#     "_write_common": "有効な共通設定を書き込み、データ検証テスト用のmodsディレクトリを作成する。"
 #   },
-#   "Action": [
-#     "Create the config directory if needed.",
-#     "Write valid common settings with a two-column, one-row image split.",
-#     "Create the mods directory if needed."
+#   "処理": [
+#     "必要に応じてconfigディレクトリを作成する。",
+#     "画像分割を2列1行にした有効な共通設定を書き込む。",
+#     "必要に応じてmodsディレクトリを作成する。"
 #   ],
-#   "Param": {
-#     "root": "Temporary repository root containing the data-validation fixtures."
+#   "引数": {
+#     "root": "データ検証テスト用ファイルを置く一時リポジトリのルート。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def _write_common(root: Path) -> None:
     (root / "config").mkdir(parents=True, exist_ok=True)
@@ -125,17 +125,17 @@ def _write_common(root: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_data_validation_rejects_missing_stage_image": "Reject a stage that references an image file that does not exist."
+#   "責務": {
+#     "test_data_validation_rejects_missing_stage_image": "存在しない画像ファイルを参照するステージを拒否する。"
 #   },
-#   "Action": [
-#     "Write common settings and a stage manifest that references missing.png.",
-#     "Verify that repository data validation raises FileNotFoundError for the missing image."
+#   "処理": [
+#     "共通設定とmissing.pngを参照するステージマニフェストを書き込む。",
+#     "存在しない画像に対してリポジトリデータ検証がFileNotFoundErrorを送出することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
     _write_common(tmp_path)
@@ -156,18 +156,18 @@ def test_data_validation_rejects_missing_stage_image(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_data_validation_rejects_corrupt_stage_image": "Reject a stage image file that cannot be decoded."
+#   "責務": {
+#     "test_data_validation_rejects_corrupt_stage_image": "デコードできないステージ画像ファイルを拒否する。"
 #   },
-#   "Action": [
-#     "Write common settings and a stage manifest that references main.png.",
-#     "Write non-PNG bytes to main.png.",
-#     "Verify that repository data validation raises ValueError when loading the image fails."
+#   "処理": [
+#     "共通設定とmain.pngを参照するステージマニフェストを書き込む。",
+#     "main.pngにPNG形式ではないバイト列を書き込む。",
+#     "画像の読み込みに失敗したとき、リポジトリデータ検証がValueErrorを送出することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
     _write_common(tmp_path)
@@ -189,18 +189,18 @@ def test_data_validation_rejects_corrupt_stage_image(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_data_validation_rejects_mod_that_fails_setup": "Reject a repository MOD whose setup function raises an exception."
+#   "責務": {
+#     "test_data_validation_rejects_mod_that_fails_setup": "setup関数が例外を送出するリポジトリMODを拒否する。"
 #   },
-#   "Action": [
-#     "Write common settings and a MOD manifest with a setup entry point.",
-#     "Write a setup function that raises RuntimeError.",
-#     "Verify that repository data validation raises RuntimeError when MOD setup fails."
+#   "処理": [
+#     "共通設定とsetupエントリーポイントを持つMODマニフェストを書き込む。",
+#     "RuntimeErrorを送出するsetup関数を書き込む。",
+#     "MODのsetupに失敗したとき、リポジトリデータ検証がRuntimeErrorを送出することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時データ用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_data_validation_rejects_mod_that_fails_setup(tmp_path: Path) -> None:
     _write_common(tmp_path)
