@@ -9,18 +9,18 @@ from breakout_forge.process.processing.paddle_ball_processing import PaddleBallP
 
 
 # {
-#   "Responsibility": {
-#     "_processing": "Build paddle-and-ball processing with standard test settings."
+#   "責務": {
+#     "_processing": "標準のテスト設定でパドルとボールの処理器を作成する。"
 #   },
-#   "Action": [
-#     "Create fixed gameplay and playfield settings.",
-#     "Attach the optional board.",
-#     "Return the processor."
+#   "処理": [
+#     "固定のゲームプレイ設定とプレイフィールド設定を作成する。",
+#     "指定されている場合はボードを渡す。",
+#     "処理器を返す。"
 #   ],
-#   "Param": {
-#     "board": "Optional board used for collision scenarios."
+#   "引数": {
+#     "board": "衝突を扱う場合に使用する省略可能なボード。"
 #   },
-#   "Returns": ["PaddleBallProcessing"]
+#   "戻り値": ["PaddleBallProcessing"]
 # }
 def _processing(board: Board | None = None) -> PaddleBallProcessing:
     return PaddleBallProcessing(
@@ -38,16 +38,16 @@ def _processing(board: Board | None = None) -> PaddleBallProcessing:
 
 
 # {
-#   "Responsibility": {
-#     "test_paddle_moves_and_is_clamped_to_playfield": "Verify that the paddle moves and is clamped to the playfield."
+#   "責務": {
+#     "test_paddle_moves_and_is_clamped_to_playfield": "パドルが移動し、プレイフィールド内に制限されることを確認する。"
 #   },
-#   "Action": [
-#     "Create paddle-and-ball processing without a board.",
-#     "Move the paddle to the right for a long update.",
-#     "Assert the paddle stops at the playfield boundary."
+#   "処理": [
+#     "ボードなしでパドルとボールの処理器を作成する。",
+#     "長い更新時間を指定してパドルを右へ移動させる。",
+#     "パドルがプレイフィールドの境界で止まることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_paddle_moves_and_is_clamped_to_playfield() -> None:
     processing = _processing()
@@ -59,16 +59,16 @@ def test_paddle_moves_and_is_clamped_to_playfield() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_ball_moves_while_playing_update_runs": "Verify that the ball moves during an update."
+#   "責務": {
+#     "test_ball_moves_while_playing_update_runs": "更新処理中にボールが移動することを確認する。"
 #   },
-#   "Action": [
-#     "Capture the initial ball snapshot.",
-#     "Run an update with no paddle movement.",
-#     "Assert the ball position changed."
+#   "処理": [
+#     "初期状態のボールスナップショットを取得する。",
+#     "パドルを動かさずに更新処理を実行する。",
+#     "ボールの位置が変化したことを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_ball_moves_while_playing_update_runs() -> None:
     processing = _processing()
@@ -81,16 +81,16 @@ def test_ball_moves_while_playing_update_runs() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_reset_restores_ball_and_paddle": "Verify that reset restores the ball and paddle."
+#   "責務": {
+#     "test_reset_restores_ball_and_paddle": "リセットでボールとパドルが初期状態に戻ることを確認する。"
 #   },
-#   "Action": [
-#     "Capture the initial snapshot.",
-#     "Update the processor to move the paddle and ball.",
-#     "Reset the processor and assert the snapshot matches the initial state."
+#   "処理": [
+#     "初期状態のスナップショットを取得する。",
+#     "処理器を更新してパドルとボールを動かす。",
+#     "処理器をリセットし、スナップショットが初期状態と一致することを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_reset_restores_ball_and_paddle() -> None:
     processing = _processing()
@@ -103,16 +103,16 @@ def test_reset_restores_ball_and_paddle() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_update_routes_ball_collision_damage_to_board": "Verify that an update routes ball-collision damage to the board."
+#   "責務": {
+#     "test_update_routes_ball_collision_damage_to_board": "更新処理でボールの衝突ダメージがボードへ渡されることを確認する。"
 #   },
-#   "Action": [
-#     "Create a one-cell board with a two-hit target layer.",
-#     "Run an update that collides the ball with the target.",
-#     "Assert the target loses one hit and the collision identifies its cell and layer."
+#   "処理": [
+#     "耐久値2のターゲットレイヤーを持つ1セルのボードを作成する。",
+#     "ボールがターゲットに衝突するよう更新処理を実行する。",
+#     "ターゲットの耐久値が1減り、衝突結果にセルとレイヤーが記録されることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_update_routes_ball_collision_damage_to_board() -> None:
     board = Board.create_grid(
