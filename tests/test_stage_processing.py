@@ -47,12 +47,43 @@ COMMON = """{
 }"""
 
 
+# {
+#   "Responsibility": {
+#     "_write": "Create a UTF-8 file fixture and its parent directories."
+#   },
+#   "Action": [
+#     "create the destination parent directory.",
+#     "write fixture text.",
+#     "return the destination path."
+#   ],
+#   "Param": {
+#     "path": "Destination path for the fixture file.",
+#     "text": "UTF-8 content written to the fixture file."
+#   },
+#   "Returns": [
+#     "Path"
+#   ]
+# }
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
 
 
+# {
+#   "Responsibility": {
+#     "test_load_stage_resolves_common_overrides_and_layers": "Verify stage loading merges settings and resolves ordered image-layer definitions."
+#   },
+#   "Action": [
+#     "Write common settings and a stage that overrides ball speed, stage columns, and image split rows while defining main and background layers.",
+#     "Load the stage definition.",
+#     "Assert overridden and inherited settings, ordered layers, resolved image path, and non-collidable background behavior."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_load_stage_resolves_common_overrides_and_layers(tmp_path: Path) -> None:
     common = _write(tmp_path / "config" / "common.json", COMMON)
     stage = _write(
@@ -104,6 +135,20 @@ def test_load_stage_resolves_common_overrides_and_layers(tmp_path: Path) -> None
     assert resolved.layers[1].destructible is False
 
 
+# {
+#   "Responsibility": {
+#     "test_layer_defaults_are_applied": "Verify omitted image path, hit points, collision, destructibility, and visibility fields receive their defaults."
+#   },
+#   "Action": [
+#     "Write a stage layer containing only its id.",
+#     "Load the stage definition.",
+#     "Assert the image path is absent and hp, collision, destructibility, and visibility use defaults."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_layer_defaults_are_applied(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -126,6 +171,20 @@ def test_layer_defaults_are_applied(tmp_path: Path) -> None:
     assert layer.visible is True
 
 
+# {
+#   "Responsibility": {
+#     "test_data_messenger_routes_stage_load": "Verify DataMessenger routes a stage-load request and returns the resolved stage."
+#   },
+#   "Action": [
+#     "Write common settings and a minimal stage with id routed.",
+#     "Load the stage through DataMessenger and DataCommander.",
+#     "Assert the resolved stage id is routed."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_data_messenger_routes_stage_load(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -138,6 +197,19 @@ def test_data_messenger_routes_stage_load(tmp_path: Path) -> None:
     assert resolved.id == "routed"
 
 
+# {
+#   "Responsibility": {
+#     "test_duplicate_layer_ids_are_rejected": "Verify stage loading rejects duplicate layer identifiers."
+#   },
+#   "Action": [
+#     "Write a stage containing two layers with the same id.",
+#     "Assert loading raises StageLoadError with a duplicate-id message."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_duplicate_layer_ids_are_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -154,6 +226,19 @@ def test_duplicate_layer_ids_are_rejected(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   "Responsibility": {
+#     "test_image_path_cannot_escape_stage_directory": "Verify stage loading rejects an image path that resolves outside its directory."
+#   },
+#   "Action": [
+#     "Write a stage layer whose image path is ../outside.png.",
+#     "Assert loading raises StageLoadError because the path escapes the stage directory."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_image_path_cannot_escape_stage_directory(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -170,6 +255,19 @@ def test_image_path_cannot_escape_stage_directory(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   "Responsibility": {
+#     "test_invalid_layer_hp_is_rejected": "Verify stage loading rejects a layer whose hit points are not positive."
+#   },
+#   "Action": [
+#     "Write a stage layer with hp set to zero.",
+#     "Assert loading raises StageLoadError requiring a positive integer."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_invalid_layer_hp_is_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -186,6 +284,19 @@ def test_invalid_layer_hp_is_rejected(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   "Responsibility": {
+#     "test_invalid_layer_flag_is_rejected": "Verify stage loading rejects a non-boolean collidable flag."
+#   },
+#   "Action": [
+#     "Write a stage layer whose collidable value is the string yes.",
+#     "Assert loading raises StageLoadError requiring a boolean."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_invalid_layer_flag_is_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(
@@ -202,6 +313,19 @@ def test_invalid_layer_flag_is_rejected(tmp_path: Path) -> None:
         load_stage_definition(common, stage)
 
 
+# {
+#   "Responsibility": {
+#     "test_unsupported_stage_version_is_rejected": "Verify stage loading rejects an unsupported format_version."
+#   },
+#   "Action": [
+#     "Write a stage with format_version 2.",
+#     "Assert loading raises StageLoadError identifying format_version as unsupported."
+#   ],
+#   "Param": {
+#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   },
+#   "Returns": []
+# }
 def test_unsupported_stage_version_is_rejected(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
     stage = _write(

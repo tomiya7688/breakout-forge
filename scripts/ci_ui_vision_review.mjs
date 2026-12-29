@@ -13,6 +13,12 @@ if (!model || !reviewer || !rubric) {
 }
 
 const files = fs.readdirSync(imagesDir)
+  // {
+  //   Responsibility: [pngScreenshotFilter: Keep PNG screenshots for the UI review pack.]
+  //   Action: [1: Check the extension of each screenshot filename.]
+  //   Param: [name: Screenshot filename from the review directory.]
+  //   Return: [Whether the filename ends with .png.]
+  // }
   .filter((name) => name.endsWith(".png"))
   .sort();
 
@@ -46,6 +52,12 @@ Rules:
 - If there are no blockers/must-fix issues, status must be "approved".
 `.trim();
 
+// {
+//   Responsibility: [attachments: Convert screenshot names into file descriptors for the review session.]
+//   Action: [1: Resolve each screenshot path. 2: Preserve its filename as the display name.]
+//   Param: [files: Sorted PNG screenshot filenames. name: Current screenshot filename.]
+//   Return: [Copilot SDK file attachment descriptors.]
+// }
 const attachments = files.map((name) => ({
   type: "file",
   path: path.join(imagesDir, name),

@@ -8,10 +8,20 @@ import json
 from pathlib import Path
 
 
+# {
+#   Responsibility: [VisualRegressionError: Report a mismatch against the approved screenshot baseline.]
+#   Fields: [[]]
+# }
 class VisualRegressionError(RuntimeError):
     pass
 
 
+# {
+#   Responsibility: [check_visual_baseline: Compare screenshot names and hashes with the approved release baseline.]
+#   Action: [1: Compare screenshot names and hashes with the approved release baseline.]
+#   Param: [images_dir: Directory containing screenshots to compare. baseline_path: Path to the approved visual baseline manifest. expected_version: Release version required by the manifest.]
+#   Return: [None]
+# }
 def check_visual_baseline(images_dir: Path, baseline_path: Path, expected_version: str) -> None:
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     if baseline.get("format_version") != 1:
@@ -44,6 +54,12 @@ def check_visual_baseline(images_dir: Path, baseline_path: Path, expected_versio
         )
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and invoke the requested build or release check.]
+#   Action: [1: Parse command-line arguments and invoke the requested build or release check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--images", type=Path, required=True)

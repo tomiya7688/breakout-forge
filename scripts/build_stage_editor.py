@@ -7,6 +7,12 @@ import subprocess
 import sys
 
 
+# {
+#   Responsibility: [build_stage_editor: Build the stage editor as a separate Windows executable.]
+#   Action: [1: Build the stage editor as a separate Windows executable.]
+#   Param: [project_root: Repository root containing the standalone stage-editor source and build configuration.]
+#   Return: [Path]
+# }
 def build_stage_editor(project_root: Path) -> Path:
     root = project_root.resolve()
     if sys.platform != "win32":
@@ -46,6 +52,12 @@ def build_stage_editor(project_root: Path) -> Path:
     return tool_dir / "dist" / "BreakoutForgeStageEditor.exe"
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and invoke the requested build or release check.]
+#   Action: [1: Parse command-line arguments and invoke the requested build or release check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     import argparse
 

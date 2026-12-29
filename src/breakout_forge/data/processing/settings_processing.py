@@ -22,10 +22,20 @@ from breakout_forge.contracts.settings import (
 )
 
 
+# {
+#   Responsibility: [SettingsError: Raised when external settings cannot be resolved safely]
+#   Fields: []
+# }
 class SettingsError(ValueError):
     """Raised when external settings cannot be resolved safely."""
 
 
+# {
+#   Responsibility: [_read_json: Read a settings JSON object from UTF-8 disk content]
+#   Action: [1: read and parse the file; 2: require an object root; 3: raise SettingsError for I/O, JSON, or root-type failures]
+#   Param: [path: Settings JSON file to read.]
+#   Return: [dict[str, Any]]
+# }
 def _read_json(path: Path) -> dict[str, Any]:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -36,6 +46,12 @@ def _read_json(path: Path) -> dict[str, Any]:
     return raw
 
 
+# {
+#   Responsibility: [_recursive_merge: Apply nested override values to a copy of the base settings]
+#   Action: [1: deep-copy the base mapping; 2: recursively merge keys whose values are both objects; 3: deep-copy replacement values]
+#   Param: [base: Base settings mapping. override: Settings values that take precedence.]
+#   Return: [dict[str, Any]]
+# }
 def _recursive_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     merged = deepcopy(base)
     for key, value in override.items():
@@ -46,18 +62,36 @@ def _recursive_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str
     return merged
 
 
+# {
+#   Responsibility: [_positive_number: Validate and convert a strictly positive numeric setting]
+#   Action: [1: reject booleans, non-numbers, and values not greater than zero; 2: return the value as a float]
+#   Param: [value: Candidate numeric value. name: Setting path used in validation errors.]
+#   Return: [float]
+# }
 def _positive_number(value: Any, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
         raise SettingsError(f"{name} must be a positive number")
     return float(value)
 
 
+# {
+#   Responsibility: [_number: Validate and convert a numeric setting]
+#   Action: [1: reject booleans and non-numbers; 2: return the value as a float]
+#   Param: [value: Candidate numeric value. name: Setting path used in validation errors.]
+#   Return: [float]
+# }
 def _number(value: Any, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise SettingsError(f"{name} must be a number")
     return float(value)
 
 
+# {
+#   Responsibility: [_non_negative_number: Validate a numeric setting that may be zero but not negative]
+#   Action: [1: convert and validate the value with _number; 2: reject values below zero; 3: return the validated float]
+#   Param: [value: Candidate numeric value. name: Setting path used in validation errors.]
+#   Return: [float]
+# }
 def _non_negative_number(value: Any, name: str) -> float:
     result = _number(value, name)
     if result < 0:
@@ -65,36 +99,72 @@ def _non_negative_number(value: Any, name: str) -> float:
     return result
 
 
+# {
+#   Responsibility: [_positive_int: Validate an integer setting greater than zero]
+#   Action: [1: reject booleans, non-integers, and values below one; 2: return the validated integer]
+#   Param: [value: Candidate integer value. name: Setting path used in validation errors.]
+#   Return: [int]
+# }
 def _positive_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
         raise SettingsError(f"{name} must be a positive integer")
     return value
 
 
+# {
+#   Responsibility: [_non_negative_int: Validate an integer setting that may be zero but not negative]
+#   Action: [1: reject booleans, non-integers, and negative values; 2: return the validated integer]
+#   Param: [value: Candidate integer value. name: Setting path used in validation errors.]
+#   Return: [int]
+# }
 def _non_negative_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise SettingsError(f"{name} must be a non-negative integer")
     return value
 
 
+# {
+#   Responsibility: [_boolean: Require a boolean value for a settings field]
+#   Action: [1: reject values that are not booleans; 2: return the supplied boolean]
+#   Param: [value: Candidate field value. name: Setting path used in validation errors.]
+#   Return: [bool]
+# }
 def _boolean(value: Any, name: str) -> bool:
     if not isinstance(value, bool):
         raise SettingsError(f"{name} must be boolean")
     return value
 
 
+# {
+#   Responsibility: [_non_empty_string: Require a non-blank string for a settings field]
+#   Action: [1: reject non-strings and strings containing only whitespace; 2: return the original string]
+#   Param: [value: Candidate field value. name: Setting path used in validation errors.]
+#   Return: [str]
+# }
 def _non_empty_string(value: Any, name: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise SettingsError(f"{name} must be a non-empty string")
     return value
 
 
+# {
+#   Responsibility: [_byte_int: Validate an integer channel or opacity value from 0 through 255]
+#   Action: [1: reject booleans, non-integers, and values outside the byte range; 2: return the validated integer]
+#   Param: [value: Candidate integer value. name: Setting path used in validation errors.]
+#   Return: [int]
+# }
 def _byte_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 255:
         raise SettingsError(f"{name} must be an integer from 0 to 255")
     return value
 
 
+# {
+#   Responsibility: [_rgb: Validate a three-channel RGB array with byte-valued channels]
+#   Action: [1: require a list of exactly three integers; 2: reject booleans or channels outside 0..255; 3: return the channels as an RGB tuple]
+#   Param: [value: Candidate RGB array. name: Setting path used in validation errors.]
+#   Return: [tuple[int, int, int]]
+# }
 def _rgb(value: Any, name: str) -> tuple[int, int, int]:
     if (
         not isinstance(value, list)
@@ -105,6 +175,12 @@ def _rgb(value: Any, name: str) -> tuple[int, int, int]:
     return value[0], value[1], value[2]
 
 
+# {
+#   Responsibility: [_require_mapping: Get a required nested settings object]
+#   Action: [1: read the named child from the parent; 2: require that child to be a dictionary; 3: return the child mapping]
+#   Param: [parent: Settings object containing the child. key: Required child key.]
+#   Return: [dict[str, Any]]
+# }
 def _require_mapping(parent: dict[str, Any], key: str) -> dict[str, Any]:
     value = parent.get(key)
     if not isinstance(value, dict):
@@ -112,11 +188,23 @@ def _require_mapping(parent: dict[str, Any], key: str) -> dict[str, Any]:
     return value
 
 
+# {
+#   Responsibility: [_validate_format_version: Require settings JSON to use the supported format version]
+#   Action: [1: read format_version; 2: raise SettingsError unless its value is 1]
+#   Param: [raw: Parsed settings object. source_name: Description of the settings source for errors.]
+#   Return: [None]
+# }
 def _validate_format_version(raw: dict[str, Any], source_name: str) -> None:
     if raw.get("format_version") != 1:
         raise SettingsError(f"unsupported format_version in {source_name}")
 
 
+# {
+#   Responsibility: [_convert_resolved_settings: Validate merged settings and construct typed runtime settings values]
+#   Action: [1: require nested settings objects; 2: validate display, gameplay, appearance, stage, image, playfield, and feedback values; 3: build ResolvedStageSettings]
+#   Param: [merged: Settings mapping after applying source-specific overrides.]
+#   Return: [ResolvedStageSettings]
+# }
 def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
     display = _require_mapping(merged, "display")
     gameplay = _require_mapping(merged, "gameplay")
@@ -300,12 +388,24 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
     )
 
 
+# {
+#   Responsibility: [resolve_common_settings: Load and convert the shared application settings]
+#   Action: [1: read the common settings file; 2: validate its format version; 3: convert its values to typed runtime settings]
+#   Param: [common_path: Path to shared settings JSON.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_common_settings(common_path: Path) -> ResolvedStageSettings:
     common = _read_json(common_path)
     _validate_format_version(common, "common settings")
     return _convert_resolved_settings(common)
 
 
+# {
+#   Responsibility: [resolve_stage_settings: Load shared settings and override them with one stage settings object]
+#   Action: [1: read common and stage JSON; 2: validate both format versions and the stage settings object; 3: merge stage values over common values; 4: convert the merged result]
+#   Param: [common_path: Path to shared settings JSON. stage_path: Path to the stage JSON containing settings overrides.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_stage_settings(common_path: Path, stage_path: Path) -> ResolvedStageSettings:
     common = _read_json(common_path)
     stage = _read_json(stage_path)
@@ -318,6 +418,12 @@ def resolve_stage_settings(common_path: Path, stage_path: Path) -> ResolvedStage
 
 
 
+# {
+#   Responsibility: [resolve_user_settings: Load shared settings with optional user settings overrides]
+#   Action: [1: read and validate common settings; 2: return common values when the user file is missing; 3: otherwise validate and merge user values; 4: convert the result]
+#   Param: [common_path: Path to shared settings JSON. user_path: Optional path to user settings JSON.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_user_settings(
     common_path: Path,
     user_path: Path | None,
@@ -335,6 +441,12 @@ def resolve_user_settings(
     return _convert_resolved_settings(_recursive_merge(common, user_settings))
 
 
+# {
+#   Responsibility: [resolve_runtime_settings: Resolve settings in common, user, then stage override order]
+#   Action: [1: read and validate common settings; 2: merge an existing user settings file when supplied; 3: merge stage settings when supplied; 4: convert the final mapping]
+#   Param: [common_path: Path to shared settings JSON. user_path: Optional path to user settings JSON. stage_path: Optional path to stage JSON.]
+#   Return: [ResolvedStageSettings]
+# }
 def resolve_runtime_settings(
     common_path: Path,
     *,

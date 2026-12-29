@@ -12,6 +12,12 @@ from breakout_forge.data.processing.settings_processing import resolve_common_se
 from breakout_forge.data.processing.stage_processing import load_stage_definition
 
 
+# {
+#   Responsibility: [validate_repository_data: Validate shared settings, stages, images, and repository MOD registration.]
+#   Action: [1: Validate shared settings, stages, images, and repository MOD registration.]
+#   Param: [project_root: Repository root whose settings, stages, assets, and MODs are validated.]
+#   Return: [None]
+# }
 def validate_repository_data(project_root: Path) -> None:
     root = project_root.resolve()
     common = root / "config" / "common.json"
@@ -51,6 +57,12 @@ def validate_repository_data(project_root: Path) -> None:
         raise RuntimeError("one or more repository MODs failed to import or register")
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and run this validation check.]
+#   Action: [1: Parse command-line arguments and run this validation check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-root", type=Path, default=Path.cwd())

@@ -7,6 +7,10 @@ import pygame
 from breakout_forge.contracts.game_state import GameState
 
 
+# {
+#   Responsibility: [UiFrameInput: Represent quit, gameplay, stage-selection, and movement input for one frame.]
+#   Fields: [quit_requested: Whether the window should close. start_requested: Whether gameplay should start. restart_requested: Whether the stage should restart. stage_select_requested: Whether to return to the stage selector. move_axis: Normalized paddle movement input.]
+# }
 @dataclass(frozen=True, slots=True)
 class UiFrameInput:
     quit_requested: bool = False
@@ -16,9 +20,19 @@ class UiFrameInput:
     move_axis: float = 0.0
 
 
+# {
+#   Responsibility: [EventProcessing: Translate pygame events and keyboard state into framework-neutral input.]
+#   Fields: [[]]
+# }
 class EventProcessing:
     """Translate pygame events into framework-neutral frame requests."""
 
+    # {
+    #   Responsibility: [poll: Read pygame events and return one frame of UI input.]
+    #   Action: [1: Read pygame events and return one frame of UI input.]
+    #   Param: [self: EventProcessing translator converting pygame input to frame input. state: Current game state used to decide whether the stage-select key is active.]
+    #   Return: [UiFrameInput]
+    # }
     def poll(self, state: GameState = GameState.READY) -> UiFrameInput:
         quit_requested = False
         start_requested = False

@@ -11,9 +11,19 @@ from breakout_forge.contracts.image_asset import PreparedImageAsset
 from breakout_forge.contracts.settings import AppearanceSettings, ImpactFeedbackSettings
 
 
+# {
+#   Responsibility: [RenderProcessing: Draw the playfield, blocks, HUD, feedback effects, and result panels.]
+#   Fields: [_appearance: Resolved colors, fonts, and panel layout. _stage_name: Stage label shown in the HUD. _impact_feedback_settings: Impact effect configuration. _active_impacts: Timed hit and destruction effects. _assets: Prepared stage images keyed by asset id. _surfaces: Decoded pygame surfaces by asset id. _tile_cache: Scaled image tiles keyed by asset and source/destination geometry.]
+# }
 class RenderProcessing:
     """Render process snapshots without owning game-state transitions."""
 
+    # {
+    #   Responsibility: [__init__: Store the components and settings required by this processing unit.]
+    #   Action: [1: Store the components and settings required by this processing unit.]
+    #   Param: [self: Renderer storing resources and transient feedback state. appearance: Visual and HUD settings used for drawing. prepared_assets: Image assets referenced by rendered blocks. stage_name: Stage title displayed in the HUD. impact_feedback_settings: Optional collision-effect duration and intensity settings.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         appearance: AppearanceSettings,
@@ -34,6 +44,12 @@ class RenderProcessing:
             pygame.Surface,
         ] = {}
 
+    # {
+    #   Responsibility: [_surface_for: Find the prepared image surface by asset id.]
+    #   Action: [1: Find the prepared image surface by asset id.]
+    #   Param: [self: Renderer owning the decoded-surface cache. asset_id: ID of the prepared image asset to decode or retrieve.]
+    #   Return: [pygame.Surface]
+    # }
     def _surface_for(self, asset_id: str) -> pygame.Surface:
         cached = self._surfaces.get(asset_id)
         if cached is not None:
@@ -47,6 +63,12 @@ class RenderProcessing:
         self._surfaces[asset_id] = surface
         return surface
 
+    # {
+    #   Responsibility: [_image_tile: Extract and scale one source-image tile for a rendered block.]
+    #   Action: [1: Extract and scale one source-image tile for a rendered block.]
+    #   Param: [self: Renderer that owns the decoded surfaces and tile cache. asset_id: ID of the prepared image asset. source_rect: Source-image rectangle for the tile. width: Destination tile width in pixels. height: Destination tile height in pixels.]
+    #   Return: [pygame.Surface]
+    # }
     def _image_tile(
         self,
         asset_id: str,
@@ -74,6 +96,12 @@ class RenderProcessing:
         self._tile_cache[key] = tile
         return tile
 
+    # {
+    #   Responsibility: [_scaled_rect: Scale a logical rectangle to the display surface.]
+    #   Action: [1: Scale a logical rectangle to the display surface.]
+    #   Param: [x: Logical rectangle left coordinate. y: Logical rectangle top coordinate. width: Logical rectangle width. height: Logical rectangle height. scale_x: Horizontal display scale. scale_y: Vertical display scale. offset_x: Horizontal letterbox offset in pixels. offset_y: Vertical letterbox offset in pixels.]
+    #   Return: [pygame.Rect]
+    # }
     @staticmethod
     def _scaled_rect(
         x: float,
@@ -96,10 +124,22 @@ class RenderProcessing:
             max(1, bottom - top),
         )
 
+    # {
+    #   Responsibility: [_font: Create the font used to render stage-selection text.]
+    #   Action: [1: Create the font used to render stage-selection text.]
+    #   Param: [size: Font size in pixels.]
+    #   Return: [pygame.font.Font]
+    # }
     @staticmethod
     def _font(size: int) -> pygame.font.Font:
         return pygame.font.SysFont("meiryo", size)
 
+    # {
+    #   Responsibility: [_fit_text: Shorten rendered text until it fits its maximum pixel width.]
+    #   Action: [1: Shorten rendered text until it fits its maximum pixel width.]
+    #   Param: [font: Font used to measure the text. value: Text to fit. max_width: Maximum rendered width in pixels.]
+    #   Return: [str]
+    # }
     @staticmethod
     def _fit_text(font: pygame.font.Font, value: str, max_width: int) -> str:
         if max_width <= 0:
@@ -111,6 +151,12 @@ class RenderProcessing:
             clipped = clipped[:-1]
         return f"{clipped}…" if clipped else "…"
 
+    # {
+    #   Responsibility: [_hud_layout: Calculate the HUD panel and text positions for the current display.]
+    #   Action: [1: Calculate the HUD panel and text positions for the current display.]
+    #   Param: [self: Renderer applying state-specific overlays. screen: Pygame surface receiving the overlay. state: Current game state selecting the overlay text.]
+    #   Return: [tuple[pygame.Rect, int, int, int, bool]]
+    # }
     def _hud_layout(
         self,
         screen: pygame.Surface,
@@ -133,6 +179,12 @@ class RenderProcessing:
         y = 0 if self._appearance.hud_placement == "top" else height - band_height
         return pygame.Rect(0, y, screen.get_width(), band_height), margin, padding, help_font_size, show_help
 
+    # {
+    #   Responsibility: [_render_hud: Draw score, state, and help text on the display.]
+    #   Action: [1: Draw score, state, and help text on the display.]
+    #   Param: [self: Renderer drawing the result panel. screen: Pygame surface receiving the panel. result: Frame result supplying score and game state. panel: Panel rectangle in logical coordinates. margin: Space between panel content and its bounds. padding: Spacing between text elements. help_font_size: Help-text font size in pixels. show_help: Whether to render the control hint.]
+    #   Return: [None]
+    # }
     def _render_hud(
         self,
         screen: pygame.Surface,
@@ -201,6 +253,12 @@ class RenderProcessing:
                 screen.blit(help_font.render(fitted, True, (185, 198, 216)), (help_left, help_y))
                 help_y += help_font.get_linesize()
 
+    # {
+    #   Responsibility: [_advance_impacts: Advance transient impact and destruction feedback timers.]
+    #   Action: [1: Advance transient impact and destruction feedback timers.]
+    #   Param: [self: Renderer updating feedback animation state. feedback: Impact events from the current frame. delta_seconds: Elapsed frame time in seconds.]
+    #   Return: [None]
+    # }
     def _advance_impacts(
         self,
         feedback: tuple[ImpactFeedback, ...],
@@ -225,6 +283,12 @@ class RenderProcessing:
                 continue
             self._active_impacts[(impact.column, impact.row)] = (impact, duration, duration)
 
+    # {
+    #   Responsibility: [_render_impacts: Draw active collision and destruction feedback.]
+    #   Action: [1: Draw active collision and destruction feedback.]
+    #   Param: [self: Renderer drawing the playfield background. screen: Pygame surface receiving the background. scale: Scale from logical playfield coordinates to pixels. offset_x: Horizontal offset in pixels. offset_y: Vertical offset in pixels.]
+    #   Return: [None]
+    # }
     def _render_impacts(
         self,
         screen: pygame.Surface,
@@ -277,6 +341,12 @@ class RenderProcessing:
                     text.set_alpha(alpha)
                     screen.blit(text, text.get_rect(center=rect.center))
 
+    # {
+    #   Responsibility: [render: Draw the current gameplay frame and update transient feedback.]
+    #   Action: [1: Draw the current gameplay frame and update transient feedback.]
+    #   Param: [self: Renderer drawing one frame. screen: Pygame surface receiving the frame. result: Frame state and gameplay snapshot to render. delta_seconds: Elapsed frame time used for impact feedback.]
+    #   Return: [None]
+    # }
     def render(
         self,
         screen: pygame.Surface,

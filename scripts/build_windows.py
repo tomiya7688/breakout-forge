@@ -13,10 +13,22 @@ from scripts.prepare_dist import prepare_distribution
 from scripts.release_acceptance import verify_release_distribution
 
 
+# {
+#   Responsibility: [_run: Run a packaged executable command and include diagnostics on failure.]
+#   Action: [1: Run a packaged executable command and include diagnostics on failure.]
+#   Param: [*args: Executable command and arguments passed to subprocess.run.]
+#   Return: [None]
+# }
 def _run(*args: str) -> None:
     subprocess.run(args, check=True)
 
 
+# {
+#   Responsibility: [build_windows: Build the game as a Windows onedir package and validate the resulting executable.]
+#   Action: [1: Build the game as a Windows onedir package and validate the resulting executable.]
+#   Param: [project_root: Repository root used for the Windows game build and distribution checks.]
+#   Return: [Path]
+# }
 def build_windows(project_root: Path) -> Path:
     root = project_root.resolve()
     if sys.platform != "win32":
@@ -69,6 +81,12 @@ def build_windows(project_root: Path) -> Path:
     return target
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and invoke the requested build or release check.]
+#   Action: [1: Parse command-line arguments and invoke the requested build or release check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-root", type=Path, default=Path.cwd())

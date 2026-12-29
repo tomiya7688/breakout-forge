@@ -11,6 +11,12 @@ EXTERNAL_DIRS = ("config", "assets", "stages", "mods", "third_party_licenses")
 TOP_LEVEL_FILES = ("README.md", "LICENSE", "THIRD_PARTY_NOTICES.md")
 
 
+# {
+#   Responsibility: [prepare_distribution: Copy required editable data, notices, user guide, and userdata beside the executable.]
+#   Action: [1: Copy required editable data, notices, user guide, and userdata beside the executable.]
+#   Param: [project_root: Repository root containing files to package. dist_root: Destination directory for the external distribution layout.]
+#   Return: [None]
+# }
 def prepare_distribution(project_root: Path, dist_root: Path) -> None:
     project_root = project_root.resolve()
     dist_root = dist_root.resolve()
@@ -41,6 +47,12 @@ def prepare_distribution(project_root: Path, dist_root: Path) -> None:
     (dist_root / "userdata").mkdir(parents=True, exist_ok=True)
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and invoke the requested build or release check.]
+#   Action: [1: Parse command-line arguments and invoke the requested build or release check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-root", type=Path, default=Path.cwd())

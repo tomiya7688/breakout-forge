@@ -12,9 +12,19 @@ from breakout_forge.process.processing.stage_runtime import StageRuntime
 from breakout_forge.process.processing.state_processing import StateProcessing
 
 
+# {
+#   Responsibility: [FrameProcessing: Coordinate process-layer work for one frame]
+#   Fields: [_state_processing: Game-state transition handler. _paddle_ball_processing: Paddle and ball movement handler. _stage_processing: Active stage runtime. _mod_api: Optional event publisher for MOD subscribers.]
+# }
 class FrameProcessing:
     """Coordinate process-layer work for one frame."""
 
+    # {
+    #   Responsibility: [__init__: Store frame handlers and create a default game-state processor when needed]
+    #   Action: [1: retain the supplied state processor or create one; 2: store optional gameplay, stage, and MOD handlers]
+    #   Param: [self: Frame coordinator being initialized. state_processing: Optional game-state transition handler. paddle_ball_processing: Optional paddle and ball update handler. stage_processing: Optional active stage runtime. mod_api: Optional MOD event publisher.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         state_processing: StateProcessing | None = None,
@@ -27,20 +37,44 @@ class FrameProcessing:
         self._stage_processing = stage_processing
         self._mod_api = mod_api
 
+    # {
+    #   Responsibility: [state_processing: Expose the state-transition handler owned by the frame coordinator.]
+    #   Action: [1: return the owned StateProcessing instance.]
+    #   Param: [self: FrameProcessing coordinator for the current frame.]
+    #   Return: [StateProcessing]
+    # }
     @property
     def state_processing(self) -> StateProcessing:
         return self._state_processing
 
+    # {
+    #   Responsibility: [emit_stage_loaded: Publish a STAGE_LOADED event with stage identity and display name.]
+    #   Action: [1: create the stage ID and name payload; 2: pass it to the shared MOD event publisher.]
+    #   Param: [self: FrameProcessing coordinator for the current frame. stage_id: Identifier of the stage that has finished loading. stage_name: Display name of the loaded stage.]
+    #   Return: [None]
+    # }
     def emit_stage_loaded(self, stage_id: str, stage_name: str) -> None:
         self._emit(
             ModEventName.STAGE_LOADED,
             {"stage_id": stage_id, "stage_name": stage_name},
         )
 
+    # {
+    #   Responsibility: [_emit: Publish a MOD event when event handling is configured]
+    #   Action: [1: skip publication when no MOD API is present; 2: create and publish the named event with its data]
+    #   Param: [self: Frame coordinator publishing the event. name: Event name to publish. data: Event payload fields.]
+    #   Return: [None]
+    # }
     def _emit(self, name: ModEventName, data: dict[str, object]) -> None:
         if self._mod_api is not None:
             self._mod_api.emit(ModEvent(name=name, data=data))
 
+    # {
+    #   Responsibility: [_emit_collision_events: Publish block-hit, layer-destroyed, and cell-destroyed events from the latest collisions.]
+    #   Action: [1: emit BLOCK_HIT for each block collision; 2: emit LAYER_DESTROYED for a destroyed layer; 3: emit CELL_DESTROYED when the destroyed layer leaves its cell empty.]
+    #   Param: [self: FrameProcessing coordinator for the current frame.]
+    #   Return: [None]
+    # }
     def _emit_collision_events(self) -> None:
         if self._paddle_ball_processing is None:
             return
@@ -78,6 +112,12 @@ class FrameProcessing:
                     },
                 )
 
+    # {
+    #   Responsibility: [execute: Apply inputs and gameplay updates for one frame and return the frame result]
+    #   Action: [1: reject negative frame duration; 2: apply start or restart requests and emit transitions; 3: update gameplay while playing and publish collision events; 4: update stage completion or game-over state; 5: return state, gameplay, and impact feedback]
+    #   Param: [self: Frame coordinator executing the update. request: Start/restart flags, elapsed frame time in seconds, and normalized paddle movement direction.]
+    #   Return: [FrameResult]
+    # }
     def execute(self, request: FrameRequest) -> FrameResult:
         if request.delta_seconds < 0:
             raise ValueError("delta_seconds must be non-negative")

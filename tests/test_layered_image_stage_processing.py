@@ -20,6 +20,17 @@ from breakout_forge.process.processing.image_stage_processing import ImageStageP
 from breakout_forge.process.processing.layer_damage_processing import LayerDamageProcessing
 
 
+# {
+#   "Responsibility": {
+#     "_settings": "Build valid runtime settings for layered-image tests"
+#   },
+#   "Action": [
+#     "construct settings for a two-column image grid and test playfield.",
+#     "return the settings value."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def _settings() -> ResolvedStageSettings:
     return ResolvedStageSettings(
         display=DisplaySettings(width=800, height=600, fps=60, title="Test"),
@@ -61,6 +72,22 @@ def _settings() -> ResolvedStageSettings:
     )
 
 
+# {
+#   "Responsibility": {
+#     "_layer": "Build a collidable, destructible image layer with configurable identity and HP"
+#   },
+#   "Action": [
+#     "derive the image path from the layer ID.",
+#     "create the layer with the requested hit points and visible defaults."
+#   ],
+#   "Param": {
+#     "layer_id": "Unique layer id and corresponding image filename stem.",
+#     "hp": "Initial hit points for the layer."
+#   },
+#   "Returns": [
+#     "StageLayerDefinition"
+#   ]
+# }
 def _layer(layer_id: str, hp: int = 1) -> StageLayerDefinition:
     return StageLayerDefinition(
         id=layer_id,
@@ -72,6 +99,18 @@ def _layer(layer_id: str, hp: int = 1) -> StageLayerDefinition:
     )
 
 
+# {
+#   "Responsibility": {
+#     "test_layers_are_stacked_bottom_to_top_and_top_is_visible": "Verify that layers are stacked bottom to top and top is visible."
+#   },
+#   "Action": [
+#     "Create bottom and top layers with matching assets at 8x4 and 16x8.",
+#     "Build image-stage processing with the layers ordered bottom then top.",
+#     "Assert the cell stack preserves that order and the top layer appears in visibility and render snapshots."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_layers_are_stacked_bottom_to_top_and_top_is_visible() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -112,6 +151,18 @@ def test_layers_are_stacked_bottom_to_top_and_top_is_visible() -> None:
     assert runtime.block_snapshots()[0].asset_id == "top"
 
 
+# {
+#   "Responsibility": {
+#     "test_hp_top_layer_reveals_lower_layer_only_after_destroyed": "Verify that hp top layer reveals lower layer only after destroyed."
+#   },
+#   "Action": [
+#     "Create a bottom layer and a top layer with two hit points using matching-aspect-ratio assets.",
+#     "Apply damage once and assert the top layer remains visible.",
+#     "Apply damage again and assert the bottom layer is revealed in the cell and render snapshot."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_hp_top_layer_reveals_lower_layer_only_after_destroyed() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -160,6 +211,18 @@ def test_hp_top_layer_reveals_lower_layer_only_after_destroyed() -> None:
     assert snapshot.asset_id == "bottom"
 
 
+# {
+#   "Responsibility": {
+#     "test_empty_top_tile_exposes_lower_from_start": "Verify that empty top tile exposes lower from start."
+#   },
+#   "Action": [
+#     "Create a bottom asset active in both columns and a top asset active only in the second column.",
+#     "Build layered image-stage processing.",
+#     "Assert the first column shows bottom and the second shows top."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_empty_top_tile_exposes_lower_from_start() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -198,6 +261,18 @@ def test_empty_top_tile_exposes_lower_from_start() -> None:
     assert runtime.board.cell_at(1, 0).top_visible_layer().asset_id == "top"
 
 
+# {
+#   "Responsibility": {
+#     "test_different_resolution_same_aspect_ratio_is_allowed": "Verify that different resolution same aspect ratio is allowed."
+#   },
+#   "Action": [
+#     "Create bottom and top assets at 8x4 and 20x10, which share a 2:1 aspect ratio.",
+#     "Build layered image-stage processing.",
+#     "Assert their source rectangle widths are 4 and 10, respectively."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_different_resolution_same_aspect_ratio_is_allowed() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -239,6 +314,18 @@ def test_different_resolution_same_aspect_ratio_is_allowed() -> None:
     assert top_source.width == 10
 
 
+# {
+#   "Responsibility": {
+#     "test_different_aspect_ratio_is_rejected": "Verify that different aspect ratio is rejected."
+#   },
+#   "Action": [
+#     "Create assets at 8x4 and 8x8 with different aspect ratios.",
+#     "Attempt to build layered image-stage processing.",
+#     "Assert construction raises ValueError matching aspect ratio."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_different_aspect_ratio_is_rejected() -> None:
     settings = _settings()
     bottom = _layer("bottom")
@@ -276,6 +363,18 @@ def test_different_aspect_ratio_is_rejected() -> None:
         )
 
 
+# {
+#   "Responsibility": {
+#     "test_reset_restores_all_layers_and_hp": "Verify that reset restores all layers and hp."
+#   },
+#   "Action": [
+#     "Create bottom and top layers, with two hit points on top, and build the runtime.",
+#     "Damage top twice and assert bottom becomes visible.",
+#     "Reset the runtime and assert both layers, top visibility, and top hit points are restored."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_reset_restores_all_layers_and_hp() -> None:
     settings = _settings()
     bottom = _layer("bottom")

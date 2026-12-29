@@ -14,6 +14,10 @@ from breakout_forge.process.processing.collision import (
 )
 
 
+# {
+#   Responsibility: [_Paddle: Store the paddle rectangle in playfield coordinates.]
+#   Fields: [x: Left position in playfield coordinates. y: Top position in playfield coordinates. width: Paddle width. height: Paddle height.]
+# }
 @dataclass(slots=True)
 class _Paddle:
     x: float
@@ -22,6 +26,10 @@ class _Paddle:
     height: float
 
 
+# {
+#   Responsibility: [_Ball: Store a moving ball rectangle and its velocity in playfield coordinates.]
+#   Fields: [x: Current left position in playfield coordinates. y: Current top position in playfield coordinates. vx: Horizontal velocity. vy: Vertical velocity. size: Ball diameter.]
+# }
 @dataclass(slots=True)
 class _Ball:
     x: float
@@ -31,9 +39,19 @@ class _Ball:
     size: float
 
 
+# {
+#   Responsibility: [PaddleBallProcessing: Own mutable paddle/ball state without depending on pygame]
+#   Fields: [_settings: Ball and paddle motion parameters. _playfield: Playfield bounds. _board: Optional collision board. _board_collision_processing: Board collision resolver. _last_board_collisions: Board collision results from the last update. _last_paddle_hits: Paddle hit count from the last update. _paddle: Current paddle position and bounds. _balls: Active ball states.]
+# }
 class PaddleBallProcessing:
     """Own mutable paddle/ball state without depending on pygame."""
 
+    # {
+    #   Responsibility: [__init__: Store motion settings, board collision handling, and initial gameplay state]
+    #   Action: [1: retain settings and optional board; 2: use the supplied collision resolver or create the default; 3: initialize collision counters; 4: reset paddle and ball positions]
+    #   Param: [self: Processor being initialized. gameplay: Ball and paddle movement settings. playfield: Bounds used for movement and placement. board: Optional block board for collisions. board_collision_processing: Optional block-collision resolver.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         gameplay: GameplaySettings,
@@ -53,20 +71,44 @@ class PaddleBallProcessing:
         self._balls: list[_Ball]
         self.reset()
 
+    # {
+    #   Responsibility: [last_board_collisions: Return block-collision results from the most recent update.]
+    #   Action: [1: expose the stored collision tuple without changing it.]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state.]
+    #   Return: [tuple[BoardCollisionResult, ...]]
+    # }
     @property
     def last_board_collisions(self) -> tuple[BoardCollisionResult, ...]:
         return self._last_board_collisions
 
+    # {
+    #   Responsibility: [last_paddle_hits: Return the paddle-hit count from the most recent update.]
+    #   Action: [1: expose the stored hit count without changing it.]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state.]
+    #   Return: [int]
+    # }
     @property
     def last_paddle_hits(self) -> int:
         return self._last_paddle_hits
 
+    # {
+    #   Responsibility: [set_board: Replace the active board without coupling board creation to this processor]
+    #   Action: [1: Replace the active board without coupling board creation to this processor]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state. board: Replacement collision board, or None to disable block collisions.]
+    #   Return: [None]
+    # }
     def set_board(self, board: Board | None) -> None:
         """Replace the active board without coupling board creation to this processor."""
 
         self._board = board
         self._last_board_collisions = ()
 
+    # {
+    #   Responsibility: [reset: Restore the paddle and single ball to their starting positions]
+    #   Action: [1: center the paddle above the playfield bottom margin; 2: normalize the initial ball direction to configured speed; 3: place the ball above the paddle; 4: clear per-frame collision counts]
+    #   Param: [self: Processor whose gameplay state is reset.]
+    #   Return: [None]
+    # }
     def reset(self) -> None:
         paddle_width = float(self._settings.paddle_size.width)
         paddle_height = float(self._settings.paddle_size.height)
@@ -95,6 +137,12 @@ class PaddleBallProcessing:
         self._last_board_collisions = ()
         self._last_paddle_hits = 0
 
+    # {
+    #   Responsibility: [update: Advance gameplay and return True when all balls have fallen out]
+    #   Action: [1: Advance gameplay and return True when all balls have fallen out]
+    #   Param: [self: PaddleBallProcessing instance holding current movement and collision state. delta_seconds: Elapsed frame time in seconds. move_axis: Normalized horizontal paddle movement, clamped to -1 through 1.]
+    #   Return: [bool]
+    # }
     def update(self, delta_seconds: float, move_axis: float) -> bool:
         """Advance gameplay and return True when all balls have fallen out."""
         axis = max(-1.0, min(1.0, move_axis))
@@ -147,6 +195,12 @@ class PaddleBallProcessing:
         self._last_paddle_hits = paddle_hits
         return not self._balls
 
+    # {
+    #   Responsibility: [_intersects_paddle: Test whether the ball rectangle overlaps the paddle rectangle]
+    #   Action: [1: compare the ball and paddle edges on both axes; 2: return true only when the rectangles overlap]
+    #   Param: [self: Processor providing the paddle bounds. ball: Ball position and size to test.]
+    #   Return: [bool]
+    # }
     def _intersects_paddle(self, ball: _Ball) -> bool:
         return (
             ball.x < self._paddle.x + self._paddle.width
@@ -155,6 +209,12 @@ class PaddleBallProcessing:
             and ball.y + ball.size > self._paddle.y
         )
 
+    # {
+    #   Responsibility: [snapshot: Return immutable gameplay geometry for UI rendering]
+    #   Action: [1: copy paddle bounds, active ball positions, and playfield dimensions into a GameplaySnapshot]
+    #   Param: [self: Processor whose current gameplay state is captured.]
+    #   Return: [GameplaySnapshot]
+    # }
     def snapshot(self) -> GameplaySnapshot:
         return GameplaySnapshot(
             paddle=RectSnapshot(

@@ -23,6 +23,12 @@ from breakout_forge.ui.messenger import UiMessenger
 from breakout_forge.ui.processing.runtime_processing import RuntimeProcessing
 
 
+# {
+#   Responsibility: [create_application: Compose Data, Process, and UI components for the selected stage.]
+#   Action: [1: Compose Data, Process, and UI components for the selected stage.]
+#   Param: [common_path: Optional shared settings JSON path overriding the resolved application path. stage_path: Optional stage JSON path to launch directly. mods_dir: Optional MOD directory overriding the resolved application path. base_dir: Optional application root for resolving external paths. user_settings_path: Optional user settings JSON path overriding the resolved application path.]
+#   Return: [UiCommander]
+# }
 def create_application(
     common_path: Path | None = None,
     stage_path: Path | None = None,

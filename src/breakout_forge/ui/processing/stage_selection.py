@@ -7,10 +7,22 @@ import pygame
 from breakout_forge.contracts.stage_summary import StageSummary
 
 
+# {
+#   Responsibility: [_font: Create the font used to render stage-selection text.]
+#   Action: [1: Create the font used to render stage-selection text.]
+#   Param: [size: Font size in pixels.]
+#   Return: [pygame.font.Font]
+# }
 def _font(size: int) -> pygame.font.Font:
     return pygame.font.SysFont("meiryo", size)
 
 
+# {
+#   Responsibility: [_fit_text: Shorten rendered text until it fits its maximum pixel width.]
+#   Action: [1: Shorten rendered text until it fits its maximum pixel width.]
+#   Param: [font: Pygame font used to measure rendered text. value: Text to display. width: Maximum rendered width in pixels.]
+#   Return: [str]
+# }
 def _fit_text(font: pygame.font.Font, value: str, width: int) -> str:
     if font.size(value)[0] <= width:
         return value
@@ -20,6 +32,12 @@ def _fit_text(font: pygame.font.Font, value: str, width: int) -> str:
     return f"{clipped}…" if clipped else "…"
 
 
+# {
+#   Responsibility: [select_stage: Show the title and stage-selection screen and return the chosen stage id.]
+#   Action: [1: Show the title and stage-selection screen and return the chosen stage id.]
+#   Param: [stages: Valid stage summaries displayed as selectable rows.]
+#   Return: [str | None]
+# }
 def select_stage(stages: tuple[StageSummary, ...]) -> str | None:
     """Return the selected stage id, or None when the user quits the title screen."""
 

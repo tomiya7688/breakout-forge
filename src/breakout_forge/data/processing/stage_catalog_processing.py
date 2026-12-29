@@ -10,6 +10,12 @@ from breakout_forge.data.processing.settings_processing import SettingsError
 from breakout_forge.data.processing.stage_processing import StageLoadError, load_stage_definition
 
 
+# {
+#   Responsibility: [load_stage_summaries: Build an ordered catalog of valid, playable stages]
+#   Action: [1: Load each stage definition and validate its image assets; 2: skip invalid stages and IDs that do not match their folder; 3: derive stage kind and grid dimensions; 4: sort summaries by stage number, name, and ID]
+#   Param: [stages_dir: Directory containing stage folders. common_path: Path to shared settings JSON. user_path: Optional path to user settings JSON.]
+#   Return: [tuple[StageSummary, ...]]
+# }
 def load_stage_summaries(
     stages_dir: Path,
     common_path: Path,

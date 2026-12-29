@@ -47,10 +47,20 @@ REQUIRED_PYGAME_DEPENDENCY_NOTICES = {
 }
 
 
+# {
+#   Responsibility: [LicenseAuditError: Report a repository asset or third-party license audit failure.]
+#   Fields: []
+# }
 class LicenseAuditError(RuntimeError):
     pass
 
 
+# {
+#   Responsibility: [_repository_media: List distributable media files under repository asset folders.]
+#   Action: [1: List distributable media files under repository asset folders.]
+#   Param: [project_root: Repository root whose assets, license notices, and installed-package requirements are audited.]
+#   Return: [set[str]]
+# }
 def _repository_media(project_root: Path) -> set[str]:
     found: set[str] = set()
     for base_name in ("assets", "stages"):
@@ -63,6 +73,12 @@ def _repository_media(project_root: Path) -> set[str]:
     return found
 
 
+# {
+#   Responsibility: [audit_repository_licenses: Check required notices, asset provenance, pygame notices, and installed distributions.]
+#   Action: [1: Check required notices, asset provenance, pygame notices, and installed distributions.]
+#   Param: [project_root: Repository root whose assets, license notices, and installed-package requirements are audited.]
+#   Return: [None]
+# }
 def audit_repository_licenses(project_root: Path) -> None:
     root = project_root.resolve()
 
@@ -138,6 +154,12 @@ def audit_repository_licenses(project_root: Path) -> None:
             ) from exc
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and run this validation check.]
+#   Action: [1: Parse command-line arguments and run this validation check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-root", type=Path, default=Path.cwd())

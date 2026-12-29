@@ -7,6 +7,10 @@ import json
 from pathlib import Path
 
 
+# {
+#   Responsibility: [ReleaseBlockerError: Report invalid or unresolved release issues.]
+#   Fields: []
+# }
 class ReleaseBlockerError(RuntimeError):
     pass
 
@@ -16,6 +20,12 @@ ALLOWED_SEVERITIES = BLOCKING_SEVERITIES | {"known_issue"}
 ALLOWED_STATUSES = {"open", "fixed", "accepted"}
 
 
+# {
+#   Responsibility: [check_release_blockers: Reject release candidates with open release blockers or must-fix issues.]
+#   Action: [1: Reject release candidates with open release blockers or must-fix issues.]
+#   Param: [path: Path to the release issue ledger JSON. expected_version: Product version that the ledger must describe.]
+#   Return: [None]
+# }
 def check_release_blockers(path: Path, expected_version: str) -> None:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -63,6 +73,12 @@ def check_release_blockers(path: Path, expected_version: str) -> None:
         )
 
 
+# {
+#   Responsibility: [main: Parse command-line arguments and run this validation check.]
+#   Action: [1: Parse command-line arguments and run this validation check.]
+#   Param: [[]]
+#   Return: [int]
+# }
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ledger", type=Path, required=True)

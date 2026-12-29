@@ -9,6 +9,17 @@ from breakout_forge.process.model.board import (
 )
 
 
+# {
+#   "Responsibility": {
+#     "test_board_create_grid_builds_all_cells": "Verify that board create grid builds all cells."
+#   },
+#   "Action": [
+#     "Create a three-column by two-row grid with a non-zero origin.",
+#     "Assert it contains six cells and verify the top-left and bottom-right cell bounds."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_board_create_grid_builds_all_cells() -> None:
     board = Board.create_grid(
         columns=3,
@@ -24,6 +35,18 @@ def test_board_create_grid_builds_all_cells() -> None:
     assert board.cell_at(2, 1).rect == RectValue(70.0, 60.0, 30.0, 40.0)
 
 
+# {
+#   "Responsibility": {
+#     "test_cell_returns_top_alive_layer": "Verify that cell returns top alive layer."
+#   },
+#   "Action": [
+#     "Stack a live bottom layer, a destroyed middle layer, and a live top layer.",
+#     "Assert the top layer is returned.",
+#     "Destroy it and assert the bottom live layer is returned."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_cell_returns_top_alive_layer() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
     bottom = BlockLayer(id="bottom")
@@ -40,6 +63,17 @@ def test_cell_returns_top_alive_layer() -> None:
     assert cell.top_layer() is bottom
 
 
+# {
+#   "Responsibility": {
+#     "test_collidable_and_visible_layers_are_resolved_independently": "Verify that collidable and visible layers are resolved independently."
+#   },
+#   "Action": [
+#     "Stack an invisible collidable layer and a visible non-collidable layer.",
+#     "Assert visibility selects the visual layer while collision selects the collidable layer."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_collidable_and_visible_layers_are_resolved_independently() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
     collision_layer = BlockLayer(id="collision", visible=False)
@@ -52,6 +86,17 @@ def test_collidable_and_visible_layers_are_resolved_independently() -> None:
     assert cell.top_collidable_layer() is collision_layer
 
 
+# {
+#   "Responsibility": {
+#     "test_empty_cell_ignores_destroyed_layers": "Verify that empty cell ignores destroyed layers."
+#   },
+#   "Action": [
+#     "Create a cell containing only a destroyed layer.",
+#     "Assert the cell is empty."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_empty_cell_ignores_destroyed_layers() -> None:
     cell = BlockCell(
         0,
@@ -63,6 +108,17 @@ def test_empty_cell_ignores_destroyed_layers() -> None:
     assert cell.empty is True
 
 
+# {
+#   "Responsibility": {
+#     "test_layer_supports_asset_reference_and_source_rect_without_pygame": "Verify that layer supports asset reference and source rect without pygame."
+#   },
+#   "Action": [
+#     "Create a layer with an asset id, source rectangle, tags, and custom metadata.",
+#     "Assert the asset reference, rectangle, and tag are preserved without importing pygame."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_layer_supports_asset_reference_and_source_rect_without_pygame() -> None:
     layer = BlockLayer(
         id="image-piece",
@@ -77,6 +133,18 @@ def test_layer_supports_asset_reference_and_source_rect_without_pygame() -> None
     assert "target" in layer.tags
 
 
+# {
+#   "Responsibility": {
+#     "test_board_rejects_incomplete_or_duplicate_grid": "Verify that board rejects incomplete or duplicate grid."
+#   },
+#   "Action": [
+#     "Construct a two-cell board with a missing cell.",
+#     "Construct a board with the same cell listed twice.",
+#     "Assert both invalid grids raise ValueError."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_board_rejects_incomplete_or_duplicate_grid() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
 
@@ -87,6 +155,18 @@ def test_board_rejects_incomplete_or_duplicate_grid() -> None:
         Board(2, 1, [cell, cell])
 
 
+# {
+#   "Responsibility": {
+#     "test_board_non_empty_cells_tracks_layer_stack": "Verify that board non empty cells tracks layer stack."
+#   },
+#   "Action": [
+#     "Create a board and add a live target layer to one cell.",
+#     "Assert the board is non-empty and reports that cell.",
+#     "Destroy the layer and assert the board is empty."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_board_non_empty_cells_tracks_layer_stack() -> None:
     board = Board.create_grid(
         columns=2,
@@ -105,6 +185,17 @@ def test_board_non_empty_cells_tracks_layer_stack() -> None:
     assert board.empty is True
 
 
+# {
+#   "Responsibility": {
+#     "test_invalid_hp_is_rejected": "Verify that invalid hp is rejected."
+#   },
+#   "Action": [
+#     "Create a layer whose current hit points exceed its maximum.",
+#     "Assert construction raises ValueError."
+#   ],
+#   "Param": {},
+#   "Returns": []
+# }
 def test_invalid_hp_is_rejected() -> None:
     with pytest.raises(ValueError):
         BlockLayer(id="bad", hp=2, max_hp=1)

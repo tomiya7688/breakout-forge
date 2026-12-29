@@ -6,6 +6,10 @@ from breakout_forge.contracts.layer_damage import LayerDamageResult
 from breakout_forge.process.model.board import BlockCell
 
 
+# {
+#   Responsibility: [LayerDamageProcessing: Apply damage to the top collidable layer of a cell]
+#   Fields: [[]]
+# }
 class LayerDamageProcessing:
     """Apply damage to the top collidable layer of a cell.
 
@@ -14,6 +18,12 @@ class LayerDamageProcessing:
     operation never spills excess damage into the next layer.
     """
 
+    # {
+    #   Responsibility: [apply: Apply a positive damage amount to the top collidable layer in a cell]
+    #   Action: [1: validate the requested damage; 2: return an ignored result when no target exists or it is indestructible; 3: subtract up to the target HP; 4: report the damage and newly exposed layer]
+    #   Param: [self: Damage handler applying the hit. cell: Cell whose top collidable layer may receive damage. damage: Positive integer hit points to subtract.]
+    #   Return: [LayerDamageResult]
+    # }
     def apply(self, cell: BlockCell, damage: int = 1) -> LayerDamageResult:
         if isinstance(damage, bool) or not isinstance(damage, int) or damage <= 0:
             raise ValueError("damage must be a positive integer")

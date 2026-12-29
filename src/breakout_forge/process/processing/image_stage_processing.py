@@ -20,6 +20,10 @@ from breakout_forge.process.model.board import (
 from breakout_forge.process.processing.collision import BoardCollisionResult
 
 
+# {
+#   Responsibility: [ImageStageProcessing: Build a destructible Board from one or more prepared source images]
+#   Fields: [_stage: Resolved stage metadata and settings. _layers: Image-backed stage layers in stack order. _assets: Prepared images keyed by layer id. _playfield: Playfield dimensions and fit policy. _target_area: Standard-stage margins used for image placement. _destination: Shared destination rectangle for stage cells. _score: Points earned from destroyed layers. _board: Current cell grid and layer stacks.]
+# }
 class ImageStageProcessing:
     """Build a destructible Board from one or more prepared source images.
 
@@ -28,6 +32,12 @@ class ImageStageProcessing:
     (column, row) share one destination Cell.
     """
 
+    # {
+    #   Responsibility: [__init__: Validate image-layer assets and build the initial layered image board]
+    #   Action: [1: require at least one layer and a unique prepared asset for each layer; 2: require matching image aspect ratios; 3: compute the destination rectangle; 4: build the initial board]
+    #   Param: [self: Image-stage processor being initialized. stage: Resolved stage settings and metadata. layers: Image-backed layers in bottom-to-top order. assets: Prepared pixel assets keyed by layer ID. playfield: Playfield dimensions and fit settings. target_area: Margins and block-area height for stage placement.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         stage: ResolvedStageDefinition,
@@ -63,14 +73,32 @@ class ImageStageProcessing:
         self._board: Board
         self.reset()
 
+    # {
+    #   Responsibility: [board: Return the current image-stage board]
+    #   Action: [1: expose the generated grid and stacked layers]
+    #   Param: [self: Image-stage processor queried for its board.]
+    #   Return: [Board]
+    # }
     @property
     def board(self) -> Board:
         return self._board
 
+    # {
+    #   Responsibility: [score: Return points earned from destroyed image layers]
+    #   Action: [1: expose the accumulated stage score]
+    #   Param: [self: Image-stage processor queried for its score.]
+    #   Return: [int]
+    # }
     @property
     def score(self) -> int:
         return self._score
 
+    # {
+    #   Responsibility: [_available_rect: Compute the playfield rectangle available for image-stage placement]
+    #   Action: [1: subtract horizontal margins from playfield width; 2: use the configured block-area height; 3: reject non-positive dimensions; 4: return the placement bounds]
+    #   Param: [self: Processor providing playfield and target-area settings.]
+    #   Return: [RectValue]
+    # }
     def _available_rect(self) -> RectValue:
         width = float(
             self._playfield.width
@@ -87,6 +115,12 @@ class ImageStageProcessing:
             height=height,
         )
 
+    # {
+    #   Responsibility: [_destination_rect_for: Fit one source image into the available stage rectangle]
+    #   Action: [1: stretch directly when requested; 2: compute contain or cover scale; 3: center the scaled image in the available area]
+    #   Param: [self: Processor providing stage fit policy and target bounds. asset: Prepared source image whose dimensions determine the destination rectangle.]
+    #   Return: [RectValue]
+    # }
     def _destination_rect_for(self, asset: PreparedImageAsset) -> RectValue:
         available = self._available_rect()
         fit = self._stage.settings.playfield.fit
@@ -118,6 +152,12 @@ class ImageStageProcessing:
             height=height,
         )
 
+    # {
+    #   Responsibility: [_shared_cell_rect: Map a grid coordinate to the destination rectangle shared by every image layer]
+    #   Action: [1: divide the destination rectangle into configured split columns and rows; 2: return the bounds for the requested cell]
+    #   Param: [self: Processor providing the split and destination bounds. column: Zero-based destination grid column. row: Zero-based destination grid row.]
+    #   Return: [RectValue]
+    # }
     def _shared_cell_rect(self, column: int, row: int) -> RectValue:
         split = self._stage.settings.break_image.split
         destination = self._destination
@@ -127,6 +167,12 @@ class ImageStageProcessing:
         y1 = destination.y + destination.height * (row + 1) / split.rows
         return RectValue(x=x0, y=y0, width=x1 - x0, height=y1 - y0)
 
+    # {
+    #   Responsibility: [_source_rect: Map a grid coordinate to its pixel rectangle within one source image]
+    #   Action: [1: divide source pixel dimensions by the configured split; 2: return integer pixel bounds for the requested tile]
+    #   Param: [self: Processor providing the configured image split. asset: Prepared source image to crop. column: Zero-based tile column. row: Zero-based tile row.]
+    #   Return: [SourceRectValue]
+    # }
     def _source_rect(
         self,
         asset: PreparedImageAsset,
@@ -145,6 +191,12 @@ class ImageStageProcessing:
             height=y1 - y0,
         )
 
+    # {
+    #   Responsibility: [reset: Rebuild the image-stage board from active source tiles and clear score]
+    #   Action: [1: visit every split coordinate; 2: create one shared destination cell; 3: push active image layers in bottom-to-top order with source rectangles; 4: replace the board and reset score]
+    #   Param: [self: Image-stage processor whose board is rebuilt.]
+    #   Return: [Board]
+    # }
     def reset(self) -> Board:
         split = self._stage.settings.break_image.split
         cells: list[BlockCell] = []
@@ -183,6 +235,12 @@ class ImageStageProcessing:
         self._score = 0
         return self._board
 
+    # {
+    #   Responsibility: [register_collisions: Award standard-stage points for each destroyed image layer]
+    #   Action: [1: inspect collision damage results; 2: add configured score_per_layer for every destroyed layer]
+    #   Param: [self: Image-stage processor receiving collision outcomes. collisions: Block collision results from the latest frame.]
+    #   Return: [None]
+    # }
     def register_collisions(
         self,
         collisions: tuple[BoardCollisionResult, ...],
@@ -192,10 +250,22 @@ class ImageStageProcessing:
             if damage is not None and damage.layer_destroyed:
                 self._score += self._stage.settings.standard_stage.score_per_layer
 
+    # {
+    #   Responsibility: [cleared: Report whether every image-stage cell has no living layer]
+    #   Action: [1: return the board empty state]
+    #   Param: [self: Image-stage processor queried for completion.]
+    #   Return: [bool]
+    # }
     @property
     def cleared(self) -> bool:
         return self._board.empty
 
+    # {
+    #   Responsibility: [block_snapshots: Return visible image layers as immutable render snapshots]
+    #   Action: [1: visit non-empty cells; 2: skip cells without a visible living layer; 3: include destination bounds, asset ID, and optional source rectangle]
+    #   Param: [self: Image-stage processor whose board is rendered.]
+    #   Return: [tuple[BlockSnapshot, ...]]
+    # }
     def block_snapshots(self) -> tuple[BlockSnapshot, ...]:
         snapshots: list[BlockSnapshot] = []
         for cell in self._board.non_empty_cells():

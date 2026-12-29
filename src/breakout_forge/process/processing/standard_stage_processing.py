@@ -12,9 +12,19 @@ from breakout_forge.process.model.board import BlockCell, BlockLayer, Board, Rec
 from breakout_forge.process.processing.collision import BoardCollisionResult
 
 
+# {
+#   Responsibility: [StandardStageProcessing: Own the standard Board instance and its simple score rule]
+#   Fields: [_stage_size: Grid dimensions. _settings: Standard block layout and scoring rules. _playfield: Playfield bounds. _board: Current generated block grid. _score: Points from destroyed layers.]
+# }
 class StandardStageProcessing:
     """Own the standard Board instance and its simple score rule."""
 
+    # {
+    #   Responsibility: [__init__: Store standard-stage layout settings and create the initial block board]
+    #   Action: [1: retain grid, block-layout, and playfield settings; 2: initialize score; 3: build the initial board through reset]
+    #   Param: [self: Stage processor being initialized. stage_size: Grid dimensions for the block layout. stage_settings: Margins, gaps, block HP, and scoring settings. playfield: Dimensions containing the block layout.]
+    #   Return: [None]
+    # }
     def __init__(
         self,
         stage_size: GridSettings,
@@ -28,14 +38,32 @@ class StandardStageProcessing:
         self._score = 0
         self.reset()
 
+    # {
+    #   Responsibility: [board: Return the current standard-stage board]
+    #   Action: [1: expose the generated block grid]
+    #   Param: [self: Stage processor queried for its board.]
+    #   Return: [Board]
+    # }
     @property
     def board(self) -> Board:
         return self._board
 
+    # {
+    #   Responsibility: [score: Return the score earned in the current stage]
+    #   Action: [1: expose the accumulated score]
+    #   Param: [self: Stage processor queried for its score.]
+    #   Return: [int]
+    # }
     @property
     def score(self) -> int:
         return self._score
 
+    # {
+    #   Responsibility: [reset: Regenerate the standard block grid and clear its score]
+    #   Action: [1: compute usable cell dimensions after margins and gaps; 2: reject layouts with no cell area; 3: create one block layer per grid coordinate; 4: replace the board and reset score]
+    #   Param: [self: Stage processor whose board is rebuilt.]
+    #   Return: [Board]
+    # }
     def reset(self) -> Board:
         usable_width = (
             self._playfield.width
@@ -82,6 +110,12 @@ class StandardStageProcessing:
         self._score = 0
         return self._board
 
+    # {
+    #   Responsibility: [register_collisions: Award points for each destroyed block layer in the collision results]
+    #   Action: [1: inspect each collision damage result; 2: add score_per_layer when a layer was destroyed]
+    #   Param: [self: Stage processor receiving collision outcomes. collisions: Block collision results from the latest frame.]
+    #   Return: [None]
+    # }
     def register_collisions(
         self, collisions: tuple[BoardCollisionResult, ...]
     ) -> None:
@@ -90,10 +124,22 @@ class StandardStageProcessing:
             if damage is not None and damage.layer_destroyed:
                 self._score += self._settings.score_per_layer
 
+    # {
+    #   Responsibility: [cleared: Report whether all standard-stage blocks have been removed]
+    #   Action: [1: return the board empty state]
+    #   Param: [self: Stage processor queried for completion.]
+    #   Return: [bool]
+    # }
     @property
     def cleared(self) -> bool:
         return self._board.empty
 
+    # {
+    #   Responsibility: [block_snapshots: Return visible occupied cells as immutable render snapshots]
+    #   Action: [1: visit non-empty cells; 2: skip cells without a visible living layer; 3: copy cell coordinates and bounds into snapshots]
+    #   Param: [self: Stage processor whose board is rendered.]
+    #   Return: [tuple[BlockSnapshot, ...]]
+    # }
     def block_snapshots(self) -> tuple[BlockSnapshot, ...]:
         snapshots: list[BlockSnapshot] = []
         for cell in self._board.non_empty_cells():
