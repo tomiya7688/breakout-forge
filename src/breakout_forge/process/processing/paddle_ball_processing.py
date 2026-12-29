@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import cos, hypot, radians, sin
+from math import ceil, cos, hypot, radians, sin
 
 from breakout_forge.contracts.gameplay import BallSnapshot, GameplaySnapshot, RectSnapshot
 from breakout_forge.contracts.settings import GameplaySettings, PlayfieldSettings
@@ -140,54 +140,82 @@ class PaddleBallProcessing:
     def update(self, delta_seconds: float, move_axis: float) -> bool:
         """Advance gameplay and return True when all balls have fallen out."""
         axis = max(-1.0, min(1.0, move_axis))
-        self._paddle.x += axis * self._settings.paddle_speed * delta_seconds
-        self._paddle.x = max(
-            0.0,
-            min(self._paddle.x, self._playfield.width - self._paddle.width),
-        )
+        steps = self._substep_count(delta_seconds)
+        step_dt = delta_seconds / steps
 
-        survivors: list[_Ball] = []
         collisions: list[BoardCollisionResult] = []
         paddle_hits = 0
-        for ball in self._balls:
-            previous_x = ball.x
-            previous_y = ball.y
-            ball.x += ball.vx * delta_seconds
-            ball.y += ball.vy * delta_seconds
+        for _ in range(steps):
+            self._paddle.x += axis * self._settings.paddle_speed * step_dt
+            self._paddle.x = max(
+                0.0,
+                min(self._paddle.x, self._playfield.width - self._paddle.width),
+            )
 
-            if ball.x < 0.0:
-                ball.x = 0.0
-                ball.vx = abs(ball.vx)
-            elif ball.x + ball.size > self._playfield.width:
-                ball.x = self._playfield.width - ball.size
-                ball.vx = -abs(ball.vx)
+            survivors: list[_Ball] = []
+            for ball in self._balls:
+                previous_x = ball.x
+                previous_y = ball.y
+                ball.x += ball.vx * step_dt
+                ball.y += ball.vy * step_dt
 
-            if ball.y < 0.0:
-                ball.y = 0.0
-                ball.vy = abs(ball.vy)
+                if ball.x < 0.0:
+                    ball.x = 0.0
+                    ball.vx = abs(ball.vx)
+                elif ball.x + ball.size > self._playfield.width:
+                    ball.x = self._playfield.width - ball.size
+                    ball.vx = -abs(ball.vx)
 
-            if self._board is not None:
-                collision = self._board_collision_processing.resolve(
-                    ball,
-                    self._board,
-                    previous_x=previous_x,
-                    previous_y=previous_y,
-                )
-                if collision.collided:
-                    collisions.append(collision)
+                if ball.y < 0.0:
+                    ball.y = 0.0
+                    ball.vy = abs(ball.vy)
 
-            if self._intersects_paddle(ball) and ball.vy > 0:
-                ball.y = self._paddle.y - ball.size
-                self._deflect_from_paddle(ball)
-                paddle_hits += 1
+                if self._board is not None:
+                    collision = self._board_collision_processing.resolve(
+                        ball,
+                        self._board,
+                        previous_x=previous_x,
+                        previous_y=previous_y,
+                    )
+                    if collision.collided:
+                        collisions.append(collision)
 
-            if ball.y <= self._playfield.height:
-                survivors.append(ball)
+                if self._intersects_paddle(ball) and ball.vy > 0:
+                    ball.y = self._paddle.y - ball.size
+                    self._deflect_from_paddle(ball)
+                    paddle_hits += 1
 
-        self._balls = survivors
+                if ball.y <= self._playfield.height:
+                    survivors.append(ball)
+
+            self._balls = survivors
+            if not self._balls:
+                break
+
         self._last_board_collisions = tuple(collisions)
         self._last_paddle_hits = paddle_hits
         return not self._balls
+
+    # {
+    #   "責務": {
+    #     "_substep_count": "高速移動や長いフレーム時間ですり抜けが起きないよう、1フレームの分割数を求める。"
+    #   },
+    #   "処理": [
+    #     "ボールが無いか時間が0以下なら1を返す。",
+    #     "ボールの最大移動距離を最小ボール半径（下限1.0）で割り、切り上げた値を返す。",
+    #     "負荷暴走を防ぐため最大64分割までに抑える。"
+    #   ],
+    #   "引数": {
+    #     "delta_seconds": "経過時間（秒）。"
+    #   },
+    #   "戻り値": ["int"]
+    # }
+    def _substep_count(self, delta_seconds: float) -> int:
+        if delta_seconds <= 0.0 or not self._balls:
+            return 1
+        max_distance = max(hypot(ball.vx, ball.vy) * delta_seconds for ball in self._balls)
+        max_step = max(min(ball.size for ball in self._balls) * 0.5, 1.0)
+        return min(64, max(1, ceil(max_distance / max_step)))
 
     # {
     #   "責務": {
