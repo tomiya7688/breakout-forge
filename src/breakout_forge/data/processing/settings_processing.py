@@ -117,6 +117,14 @@ def _positive_int(value: Any, name: str) -> int:
 #   Param: [value: Candidate integer value. name: Setting path used in validation errors.]
 #   Return: [int]
 # }
+def _bounce_angle(value: Any) -> float:
+    """パドル反射の最大角度（度、0以上85以下）を検証する。0は角度変化なしの単純反射。"""
+
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 85:
+        raise SettingsError("gameplay.paddle_max_bounce_angle must be between 0 and 85")
+    return float(value)
+
+
 def _non_negative_int(value: Any, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise SettingsError(f"{name} must be a non-negative integer")
@@ -280,6 +288,7 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
             ball_paddle_gap=_non_negative_int(
                 gameplay.get("ball_paddle_gap"), "gameplay.ball_paddle_gap"
             ),
+            paddle_max_bounce_angle=_bounce_angle(gameplay.get("paddle_max_bounce_angle", 60.0)),
         ),
         stage_size=GridSettings(
             columns=_positive_int(stage_size.get("columns"), "stage_size.columns"),

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import hypot
+from math import cos, hypot, radians, sin
 
 from breakout_forge.contracts.gameplay import BallSnapshot, GameplaySnapshot, RectSnapshot
 from breakout_forge.contracts.settings import GameplaySettings, PlayfieldSettings
@@ -178,7 +178,7 @@ class PaddleBallProcessing:
 
             if self._intersects_paddle(ball) and ball.vy > 0:
                 ball.y = self._paddle.y - ball.size
-                ball.vy = -abs(ball.vy)
+                self._deflect_from_paddle(ball)
                 paddle_hits += 1
 
             if ball.y <= self._playfield.height:
@@ -188,6 +188,33 @@ class PaddleBallProcessing:
         self._last_board_collisions = tuple(collisions)
         self._last_paddle_hits = paddle_hits
         return not self._balls
+
+    # {
+    #   "責務": {
+    #     "_deflect_from_paddle": "パドルのどこに当たったかで反射角を変え、速さを保ったままボールを上向きに返す。最大角度は設定で変えられ、0なら角度を変えない単純反射になる。"
+    #   },
+    #   "処理": [
+    #     "パドル中心からボール中心までのずれを-1から1へ正規化する。",
+    #     "最大角度が0なら縦成分だけを上向きにして終了する。",
+    #     "ずれに応じた角度で、元の速さを保って速度を設定する。"
+    #   ],
+    #   "引数": {
+    #     "ball": "パドルに当たったボール。"
+    #   },
+    #   "戻り値": ["None"]
+    # }
+    def _deflect_from_paddle(self, ball: _Ball) -> None:
+        max_angle = self._settings.paddle_max_bounce_angle
+        if max_angle <= 0.0:
+            ball.vy = -abs(ball.vy)
+            return
+        speed = hypot(ball.vx, ball.vy)
+        center = self._paddle.x + self._paddle.width / 2.0
+        offset = (ball.x + ball.size / 2.0 - center) / (self._paddle.width / 2.0)
+        offset = max(-1.0, min(1.0, offset))
+        angle = radians(max_angle) * offset
+        ball.vx = speed * sin(angle)
+        ball.vy = -speed * cos(angle)
 
     # {
     #   Responsibility: [_intersects_paddle: Test whether the ball rectangle overlaps the paddle rectangle]

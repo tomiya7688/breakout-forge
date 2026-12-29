@@ -92,6 +92,7 @@ class GameplaySettings:
     paddle_size: SizeSettings
     paddle_bottom_margin: int
     ball_paddle_gap: int = 4
+    paddle_max_bounce_angle: float = 60.0
 
 
 # {
