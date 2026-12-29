@@ -93,6 +93,8 @@ class GameplaySettings:
     paddle_bottom_margin: int
     ball_paddle_gap: int = 4
     paddle_max_bounce_angle: float = 60.0
+    ball_speed_increment: float = 0.0
+    ball_max_speed: float | None = None
 
 
 # {

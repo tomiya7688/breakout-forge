@@ -112,3 +112,78 @@ def test_fast_ball_does_not_tunnel_through_thin_block() -> None:
     assert len(processing.last_board_collisions) == 1
     assert board.cell_at(0, 0).empty is True
     assert processing._balls[0].vy > 0.0
+
+
+# {
+#   "責務": {
+#     "test_ball_accelerates_on_block_hit_up_to_max_speed": "ブロック衝突時に増分だけ加速し、上限速度を超えないことを確認する。"
+#   },
+#   "処理": [
+#     "増分25、上限140でブロックへ2回衝突させる。",
+#     "1回目は速さ125、2回目は上限の140で止まることを検証する。"
+#   ],
+#   "引数": {},
+#   "戻り値": []
+# }
+def test_ball_accelerates_on_block_hit_up_to_max_speed() -> None:
+    board = Board.create_grid(
+        columns=1,
+        rows=1,
+        origin_x=150.0,
+        origin_y=100.0,
+        cell_width=100.0,
+        cell_height=20.0,
+    )
+    board.cell_at(0, 0).push_layer(BlockLayer(id="hard", hp=3, max_hp=3))
+    processing = _processing(board=board)
+    processing._settings = replace(
+        processing._settings,
+        ball_speed_increment=25.0,
+        ball_max_speed=140.0,
+    )
+
+    ball = processing._balls[0]
+    ball.x = 195.0
+    ball.y = 125.0
+    ball.vx = 0.0
+    ball.vy = -100.0
+    processing.update(0.1, move_axis=0.0)
+    assert abs((ball.vx**2 + ball.vy**2) ** 0.5 - 125.0) < 1e-6
+
+    ball.x = 195.0
+    ball.y = 125.0
+    ball.vx = 0.0
+    ball.vy = -125.0
+    processing.update(0.1, move_axis=0.0)
+    assert abs((ball.vx**2 + ball.vy**2) ** 0.5 - 140.0) < 1e-6
+
+
+# {
+#   "責務": {
+#     "test_ball_speed_unchanged_when_increment_is_zero": "増分0の既定設定ではブロック衝突後も速さが変わらないことを確認する。"
+#   },
+#   "処理": [
+#     "既定設定でブロックへ衝突させ、速さ100のまま変わらないことを検証する。"
+#   ],
+#   "引数": {},
+#   "戻り値": []
+# }
+def test_ball_speed_unchanged_when_increment_is_zero() -> None:
+    board = Board.create_grid(
+        columns=1,
+        rows=1,
+        origin_x=150.0,
+        origin_y=100.0,
+        cell_width=100.0,
+        cell_height=20.0,
+    )
+    board.cell_at(0, 0).push_layer(BlockLayer(id="normal"))
+    processing = _processing(board=board)
+    ball = processing._balls[0]
+    ball.x = 195.0
+    ball.y = 125.0
+    ball.vx = 0.0
+    ball.vy = -100.0
+
+    processing.update(0.1, move_axis=0.0)
+    assert abs((ball.vx**2 + ball.vy**2) ** 0.5 - 100.0) < 1e-6

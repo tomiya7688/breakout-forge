@@ -177,7 +177,10 @@ def _rgb(value: Any, name: str) -> tuple[int, int, int]:
     if (
         not isinstance(value, list)
         or len(value) != 3
-        or any(isinstance(item, bool) or not isinstance(item, int) or item < 0 or item > 255 for item in value)
+        or any(
+            isinstance(item, bool) or not isinstance(item, int) or item < 0 or item > 255
+            for item in value
+        )
     ):
         raise SettingsError(f"{name} must be an RGB array with values 0..255")
     return value[0], value[1], value[2]
@@ -243,9 +246,7 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
 
     load_mode = break_image.get("load_mode")
     if load_mode not in {"keep_background", "remove_background"}:
-        raise SettingsError(
-            "break_image.load_mode must be keep_background or remove_background"
-        )
+        raise SettingsError("break_image.load_mode must be keep_background or remove_background")
 
     direction_x = _number(ball_direction.get("x"), "gameplay.ball_initial_direction.x")
     direction_y = _number(ball_direction.get("y"), "gameplay.ball_initial_direction.y")
@@ -257,9 +258,7 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
         raise SettingsError("appearance.overlay_center_y_ratio must be between 0 and 1")
     if direction_x == 0 and direction_y == 0:
         raise SettingsError("gameplay.ball_initial_direction must not be zero")
-    feedback_intensity = _number(
-        impact_feedback.get("intensity", 0.72), "feedback.intensity"
-    )
+    feedback_intensity = _number(impact_feedback.get("intensity", 0.72), "feedback.intensity")
     if not 0.0 <= feedback_intensity <= 1.0:
         raise SettingsError("feedback.intensity must be between 0 and 1")
     hud_placement = hud.get("placement", "top")
@@ -289,15 +288,29 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
                 gameplay.get("ball_paddle_gap"), "gameplay.ball_paddle_gap"
             ),
             paddle_max_bounce_angle=_bounce_angle(gameplay.get("paddle_max_bounce_angle", 60.0)),
+            ball_speed_increment=_non_negative_number(
+                gameplay.get("ball_speed_increment", 0.0), "gameplay.ball_speed_increment"
+            ),
+            ball_max_speed=(
+                None
+                if gameplay.get("ball_max_speed") is None
+                else _positive_number(gameplay.get("ball_max_speed"), "gameplay.ball_max_speed")
+            ),
         ),
         stage_size=GridSettings(
             columns=_positive_int(stage_size.get("columns"), "stage_size.columns"),
             rows=_positive_int(stage_size.get("rows"), "stage_size.rows"),
         ),
         standard_stage=StandardStageSettings(
-            left_margin=_non_negative_int(standard_stage.get("left_margin"), "standard_stage.left_margin"),
-            right_margin=_non_negative_int(standard_stage.get("right_margin"), "standard_stage.right_margin"),
-            top_margin=_non_negative_int(standard_stage.get("top_margin"), "standard_stage.top_margin"),
+            left_margin=_non_negative_int(
+                standard_stage.get("left_margin"), "standard_stage.left_margin"
+            ),
+            right_margin=_non_negative_int(
+                standard_stage.get("right_margin"), "standard_stage.right_margin"
+            ),
+            top_margin=_non_negative_int(
+                standard_stage.get("top_margin"), "standard_stage.top_margin"
+            ),
             block_area_height=_positive_int(
                 standard_stage.get("block_area_height"), "standard_stage.block_area_height"
             ),
@@ -327,7 +340,8 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
             hud_show_state=_boolean(hud.get("show_state", True), "appearance.hud.show_state"),
             hud_show_help=_boolean(hud.get("show_help", True), "appearance.hud.show_help"),
             hud_start_help_text=_non_empty_string(
-                hud.get("start_help_text", "SPACE / ENTER : Start"), "appearance.hud.start_help_text"
+                hud.get("start_help_text", "SPACE / ENTER : Start"),
+                "appearance.hud.start_help_text",
             ),
             hud_move_help_text=_non_empty_string(
                 hud.get("move_help_text", "A / D or ← / → : Move"), "appearance.hud.move_help_text"
@@ -364,7 +378,9 @@ def _convert_resolved_settings(merged: dict[str, Any]) -> ResolvedStageSettings:
         ),
         break_image=BreakImageSettings(
             split=GridSettings(
-                columns=_positive_int(break_image_split.get("columns"), "break_image.split.columns"),
+                columns=_positive_int(
+                    break_image_split.get("columns"), "break_image.split.columns"
+                ),
                 rows=_positive_int(break_image_split.get("rows"), "break_image.split.rows"),
             ),
             load_mode=load_mode,
@@ -424,7 +440,6 @@ def resolve_stage_settings(common_path: Path, stage_path: Path) -> ResolvedStage
     if not isinstance(stage_settings, dict):
         raise SettingsError("stage.settings must be an object")
     return _convert_resolved_settings(_recursive_merge(common, stage_settings))
-
 
 
 # {

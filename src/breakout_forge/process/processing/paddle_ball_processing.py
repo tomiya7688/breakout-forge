@@ -179,6 +179,7 @@ class PaddleBallProcessing:
                     )
                     if collision.collided:
                         collisions.append(collision)
+                        self._accelerate_ball(ball)
 
                 if self._intersects_paddle(ball) and ball.vy > 0:
                     ball.y = self._paddle.y - ball.size
@@ -216,6 +217,37 @@ class PaddleBallProcessing:
         max_distance = max(hypot(ball.vx, ball.vy) * delta_seconds for ball in self._balls)
         max_step = max(min(ball.size for ball in self._balls) * 0.5, 1.0)
         return min(64, max(1, ceil(max_distance / max_step)))
+
+    # {
+    #   "責務": {
+    #     "_accelerate_ball": "ブロック衝突時に設定された増分だけボールの速さを上げ、上限が指定されていれば超えないようにする。"
+    #   },
+    #   "処理": [
+    #     "増分が0以下または現在の速さが0以下なら何もしない。",
+    #     "上限が設定済みで既に上限以上なら何もしない。",
+    #     "向きを保ったまま速さを増分だけ加算し、上限があれば抑える。"
+    #   ],
+    #   "引数": {
+    #     "ball": "ブロックに衝突したボール。"
+    #   },
+    #   "戻り値": ["None"]
+    # }
+    def _accelerate_ball(self, ball: _Ball) -> None:
+        increment = self._settings.ball_speed_increment
+        if increment <= 0.0:
+            return
+        speed = hypot(ball.vx, ball.vy)
+        if speed <= 0.0:
+            return
+        new_speed = speed + increment
+        max_speed = self._settings.ball_max_speed
+        if max_speed is not None:
+            if speed >= max_speed:
+                return
+            new_speed = min(new_speed, max_speed)
+        scale = new_speed / speed
+        ball.vx *= scale
+        ball.vy *= scale
 
     # {
     #   "責務": {
