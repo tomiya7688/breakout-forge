@@ -101,9 +101,7 @@ class ImageStageProcessing:
     # }
     def _available_rect(self) -> RectValue:
         width = float(
-            self._playfield.width
-            - self._target_area.left_margin
-            - self._target_area.right_margin
+            self._playfield.width - self._target_area.left_margin - self._target_area.right_margin
         )
         height = float(self._target_area.block_area_height)
         if width <= 0 or height <= 0:
@@ -251,14 +249,18 @@ class ImageStageProcessing:
                 self._score += self._stage.settings.standard_stage.score_per_layer
 
     # {
-    #   Responsibility: [cleared: Report whether every image-stage cell has no living layer]
-    #   Action: [1: return the board empty state]
-    #   Param: [self: Image-stage processor queried for completion.]
-    #   Return: [bool]
+    #   "責務": {
+    #     "cleared": "画像ステージで破壊可能な対象がすべて無くなったか返す。"
+    #   },
+    #   "処理": [
+    #     "破壊不能レイヤーや非衝突レイヤーを除き、破壊可能な衝突対象が残っていないか確認する。"
+    #   ],
+    #   "引数": {},
+    #   "戻り値": ["bool"]
     # }
     @property
     def cleared(self) -> bool:
-        return self._board.empty
+        return not self._board.has_destructible_target
 
     # {
     #   Responsibility: [block_snapshots: Return visible image layers as immutable render snapshots]

@@ -226,3 +226,24 @@ def test_frame_clear_and_restart_rebuild_standard_stage() -> None:
     assert restarted.gameplay is not None
     assert restarted.gameplay.score == 0
     assert len(restarted.gameplay.blocks) == 1
+
+
+# {
+#   "責務": {
+#     "test_standard_stage_clears_when_only_indestructible_blocks_remain": "破壊不能ブロックだけが残っている場合に標準ステージがクリア判定になることを確認する。"
+#   },
+#   "処理": [
+#     "1セルの標準ステージを作成し、その最前面の層を破壊不能にする。",
+#     "board.emptyはFalseだがstage.clearedはTrueになることを検証する。"
+#   ],
+#   "引数": {},
+#   "戻り値": []
+# }
+def test_standard_stage_clears_when_only_indestructible_blocks_remain() -> None:
+    stage = _stage(columns=1, rows=1)
+    top = stage.board.cell_at(0, 0).top_layer()
+    assert top is not None
+    top.destructible = False
+
+    assert stage.board.empty is False
+    assert stage.cleared is True

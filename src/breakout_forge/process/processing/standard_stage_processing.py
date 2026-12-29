@@ -66,28 +66,20 @@ class StandardStageProcessing:
     # }
     def reset(self) -> Board:
         usable_width = (
-            self._playfield.width
-            - self._settings.left_margin
-            - self._settings.right_margin
+            self._playfield.width - self._settings.left_margin - self._settings.right_margin
         )
         gaps_width = self._settings.gap_x * (self._stage_size.columns - 1)
         gaps_height = self._settings.gap_y * (self._stage_size.rows - 1)
         cell_width = (usable_width - gaps_width) / self._stage_size.columns
-        cell_height = (
-            self._settings.block_area_height - gaps_height
-        ) / self._stage_size.rows
+        cell_height = (self._settings.block_area_height - gaps_height) / self._stage_size.rows
         if cell_width <= 0 or cell_height <= 0:
             raise ValueError("standard stage layout leaves no room for block cells")
 
         cells = []
         for row in range(self._stage_size.rows):
             for column in range(self._stage_size.columns):
-                x = self._settings.left_margin + column * (
-                    cell_width + self._settings.gap_x
-                )
-                y = self._settings.top_margin + row * (
-                    cell_height + self._settings.gap_y
-                )
+                x = self._settings.left_margin + column * (cell_width + self._settings.gap_x)
+                y = self._settings.top_margin + row * (cell_height + self._settings.gap_y)
                 cell = BlockCell(
                     column=column,
                     row=row,
@@ -116,23 +108,25 @@ class StandardStageProcessing:
     #   Param: [self: Stage processor receiving collision outcomes. collisions: Block collision results from the latest frame.]
     #   Return: [None]
     # }
-    def register_collisions(
-        self, collisions: tuple[BoardCollisionResult, ...]
-    ) -> None:
+    def register_collisions(self, collisions: tuple[BoardCollisionResult, ...]) -> None:
         for collision in collisions:
             damage = collision.damage
             if damage is not None and damage.layer_destroyed:
                 self._score += self._settings.score_per_layer
 
     # {
-    #   Responsibility: [cleared: Report whether all standard-stage blocks have been removed]
-    #   Action: [1: return the board empty state]
-    #   Param: [self: Stage processor queried for completion.]
-    #   Return: [bool]
+    #   "責務": {
+    #     "cleared": "標準ステージで破壊可能な対象がすべて無くなったか返す。"
+    #   },
+    #   "処理": [
+    #     "破壊不能レイヤーや非衝突レイヤーを除き、破壊可能な衝突対象が残っていないか確認する。"
+    #   ],
+    #   "引数": {},
+    #   "戻り値": ["bool"]
     # }
     @property
     def cleared(self) -> bool:
-        return self._board.empty
+        return not self._board.has_destructible_target
 
     # {
     #   Responsibility: [block_snapshots: Return visible occupied cells as immutable render snapshots]

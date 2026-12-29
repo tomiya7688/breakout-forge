@@ -298,3 +298,23 @@ class Board:
     @property
     def empty(self) -> bool:
         return not self.non_empty_cells()
+
+    # {
+    #   "責務": {
+    #     "has_destructible_target": "ボールで破壊できる最前面の衝突可能レイヤーが残っているか返す。"
+    #   },
+    #   "処理": [
+    #     "全セルの最前面の衝突可能レイヤーを確認する。",
+    #     "破壊可能なレイヤーが1つでもあればTrueを返す。",
+    #     "破壊不能ブロックや非衝突の装飾レイヤーしか残っていなければFalseを返す。"
+    #   ],
+    #   "引数": {},
+    #   "戻り値": ["bool"]
+    # }
+    @property
+    def has_destructible_target(self) -> bool:
+        for cell in self._cells:
+            target = cell.top_collidable_layer()
+            if target is not None and target.destructible:
+                return True
+        return False

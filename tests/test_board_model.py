@@ -199,3 +199,37 @@ def test_board_non_empty_cells_tracks_layer_stack() -> None:
 def test_invalid_hp_is_rejected() -> None:
     with pytest.raises(ValueError):
         BlockLayer(id="bad", hp=2, max_hp=1)
+
+
+# {
+#   "責務": {
+#     "test_board_has_destructible_target_ignores_indestructible_and_non_collidable": "破壊不能層や非衝突層だけが残る場合、破壊可能対象なしと判定されることを確認する。"
+#   },
+#   "処理": [
+#     "破壊不能ブロックと非衝突の装飾レイヤーだけを置いたボードではFalseになることを検証する。",
+#     "破壊可能な通常ブロックを追加するとTrueになることを検証する。",
+#     "通常ブロックの上に破壊不能の蓋を重ねると最前面で到達できないためFalseになることを検証する。"
+#   ],
+#   "引数": {},
+#   "戻り値": []
+# }
+def test_board_has_destructible_target_ignores_indestructible_and_non_collidable() -> None:
+    board = Board.create_grid(
+        columns=2,
+        rows=1,
+        origin_x=0,
+        origin_y=0,
+        cell_width=10,
+        cell_height=10,
+    )
+    board.cell_at(0, 0).push_layer(BlockLayer(id="wall", destructible=False))
+    board.cell_at(1, 0).push_layer(BlockLayer(id="decor", collidable=False, destructible=True))
+
+    assert board.empty is False
+    assert board.has_destructible_target is False
+
+    board.cell_at(1, 0).push_layer(BlockLayer(id="target", collidable=True, destructible=True))
+    assert board.has_destructible_target is True
+
+    board.cell_at(1, 0).push_layer(BlockLayer(id="cap", collidable=True, destructible=False))
+    assert board.has_destructible_target is False
