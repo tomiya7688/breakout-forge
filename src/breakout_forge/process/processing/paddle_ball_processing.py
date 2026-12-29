@@ -62,9 +62,7 @@ class PaddleBallProcessing:
         self._settings = gameplay
         self._playfield = playfield
         self._board = board
-        self._board_collision_processing = (
-            board_collision_processing or BoardCollisionProcessing()
-        )
+        self._board_collision_processing = board_collision_processing or BoardCollisionProcessing()
         self._last_board_collisions: tuple[BoardCollisionResult, ...] = ()
         self._last_paddle_hits = 0
         self._paddle: _Paddle
@@ -113,11 +111,7 @@ class PaddleBallProcessing:
         paddle_width = float(self._settings.paddle_size.width)
         paddle_height = float(self._settings.paddle_size.height)
         paddle_x = (self._playfield.width - paddle_width) / 2.0
-        paddle_y = (
-            self._playfield.height
-            - self._settings.paddle_bottom_margin
-            - paddle_height
-        )
+        paddle_y = self._playfield.height - self._settings.paddle_bottom_margin - paddle_height
         self._paddle = _Paddle(paddle_x, paddle_y, paddle_width, paddle_height)
 
         direction = self._settings.ball_initial_direction
