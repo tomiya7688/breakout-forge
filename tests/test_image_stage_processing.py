@@ -19,15 +19,15 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   "Responsibility": {
-#     "_stage": "Build a small resolved image stage for image-stage processing tests."
+#   "責務": {
+#     "_stage": "画像ステージ処理のテスト用に、小さな解決済み画像ステージを組み立てる。"
 #   },
-#   "Action": [
-#     "Create valid runtime settings and one image layer.",
-#     "Return a resolved stage definition."
+#   "処理": [
+#     "有効な実行時設定と画像レイヤーを1つ作る。",
+#     "解決済みステージ定義を返す。"
 #   ],
-#   "Param": {},
-#   "Returns": ["ResolvedStageDefinition"]
+#   "引数": {},
+#   "戻り値": ["ResolvedStageDefinition"]
 # }
 def _stage() -> ResolvedStageDefinition:
     settings = ResolvedStageSettings(
@@ -86,16 +86,16 @@ def _stage() -> ResolvedStageDefinition:
 
 
 # {
-#   "Responsibility": {
-#     "test_image_split_is_independent_from_stage_size": "Verify that image split is independent from stage size."
+#   "責務": {
+#     "test_image_split_is_independent_from_stage_size": "画像の分割数がステージのグリッドサイズに依存しないことを確認する。"
 #   },
-#   "Action": [
-#     "Create an image asset split into two active tiles for a stage with a different grid size.",
-#     "Build image-stage processing for the stage and asset.",
-#     "Assert the board follows the image split and each tile has the expected source rectangle."
+#   "処理": [
+#     "ステージと異なるグリッドサイズで、有効なタイルが2つある画像アセットを作る。",
+#     "そのステージと画像アセットを使って画像ステージ処理を組み立てる。",
+#     "ボードが画像の分割数に従い、各タイルが期待する元画像上の矩形を持つことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_image_split_is_independent_from_stage_size() -> None:
     stage = _stage()
@@ -129,16 +129,16 @@ def test_image_split_is_independent_from_stage_size() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_contain_preserves_source_aspect_ratio": "Verify that contain preserves source aspect ratio."
+#   "責務": {
+#     "test_contain_preserves_source_aspect_ratio": "画像全体が収まるcontain方式で、元画像の縦横比が保たれることを確認する。"
 #   },
-#   "Action": [
-#     "Create an image asset with a 2:1 source aspect ratio and a two-column split.",
-#     "Build image-stage processing with contain fitting.",
-#     "Assert both tile rectangles preserve the source ratio and are positioned as expected."
+#   "処理": [
+#     "元画像の縦横比が2:1で、2列に分割された画像アセットを作る。",
+#     "画像全体が収まるcontain方式で画像ステージ処理を組み立てる。",
+#     "両タイルの矩形が元画像の比率を保ち、期待する位置に配置されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_contain_preserves_source_aspect_ratio() -> None:
     stage = _stage()
@@ -170,16 +170,16 @@ def test_contain_preserves_source_aspect_ratio() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_destroyed_image_tile_disappears_from_render_snapshot": "Verify that a destroyed image tile disappears from the render snapshot."
+#   "責務": {
+#     "test_destroyed_image_tile_disappears_from_render_snapshot": "破壊された画像タイルが描画スナップショットから消えることを確認する。"
 #   },
-#   "Action": [
-#     "Create image-stage processing with two active image tiles.",
-#     "Assert both tiles appear in the render snapshot.",
-#     "Damage the first tile and assert the snapshot contains only the remaining tile."
+#   "処理": [
+#     "有効な画像タイルが2つある画像ステージ処理を作る。",
+#     "描画スナップショットに両タイルが含まれることを確認する。",
+#     "最初のタイルにダメージを与え、残ったタイルだけがスナップショットに含まれることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_destroyed_image_tile_disappears_from_render_snapshot() -> None:
     stage = _stage()
@@ -210,16 +210,16 @@ def test_destroyed_image_tile_disappears_from_render_snapshot() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_background_removed_empty_tiles_create_empty_board_cells": "Verify that background-removed empty tiles create empty board cells."
+#   "責務": {
+#     "test_background_removed_empty_tiles_create_empty_board_cells": "背景除去で空になったタイルに対応するボードセルが空になることを確認する。"
 #   },
-#   "Action": [
-#     "Create an image asset with only the second tile active.",
-#     "Build image-stage processing for the asset.",
-#     "Assert the first board cell is empty, the second is occupied, and one tile appears in the render snapshot."
+#   "処理": [
+#     "2つ目のタイルだけが有効な画像アセットを作る。",
+#     "その画像アセットを使って画像ステージ処理を組み立てる。",
+#     "1つ目のボードセルは空で、2つ目は占有され、描画スナップショットにタイルが1つ含まれることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_background_removed_empty_tiles_create_empty_board_cells() -> None:
     stage = _stage()

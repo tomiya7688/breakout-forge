@@ -7,17 +7,17 @@ from scripts.audit_licenses import LicenseAuditError, audit_repository_licenses
 
 
 # {
-#   "Responsibility": {
-#     "_minimal_license_layout": "Create the minimal valid license and asset layout for audit tests."
+#   "責務": {
+#     "_minimal_license_layout": "監査テスト用に最小限の有効なライセンスとアセット構成を作る。"
 #   },
-#   "Action": [
-#     "Write the project license and third-party notices.",
-#     "Create the required third-party license files and pygame dependency notices."
+#   "処理": [
+#     "プロジェクトのライセンスとサードパーティ通知を書き込む。",
+#     "必要なサードパーティライセンスファイルとpygame依存関係の通知を作成する。"
 #   ],
-#   "Param": {
-#     "root": "Temporary repository root populated with license-audit fixtures."
+#   "引数": {
+#     "root": "ライセンス監査用のテストデータを置く一時リポジトリのルート。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def _minimal_license_layout(root: Path) -> None:
     (root / "LICENSE").write_text("MIT License\n", encoding="utf-8")
@@ -41,19 +41,19 @@ def _minimal_license_layout(root: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_license_audit_rejects_undeclared_media": "Reject repository media that has no provenance entry."
+#   "責務": {
+#     "test_license_audit_rejects_undeclared_media": "来歴情報が登録されていないリポジトリ内メディアを拒否する。"
 #   },
-#   "Action": [
-#     "Create a valid license layout and an image without a provenance entry.",
-#     "Write an empty asset provenance manifest.",
-#     "Verify that the license audit raises LicenseAuditError for missing provenance."
+#   "処理": [
+#     "有効なライセンス構成と、来歴情報のない画像を作る。",
+#     "空のアセット来歴マニフェストを書き込む。",
+#     "来歴情報の不足に対してライセンス監査がLicenseAuditErrorを送出することを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files.",
-#     "monkeypatch": "Pytest fixture for replacing process environment values."
+#   "引数": {
+#     "tmp_path": "一時データ用にpytestが提供する一時ディレクトリ。",
+#     "monkeypatch": "プロセスの環境変数を置き換えるpytestフィクスチャ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> None:
     _minimal_license_layout(tmp_path)
@@ -75,19 +75,19 @@ def test_license_audit_rejects_undeclared_media(tmp_path: Path, monkeypatch) -> 
 
 
 # {
-#   "Responsibility": {
-#     "test_license_audit_accepts_declared_media": "Accept media with valid provenance and required notices."
+#   "責務": {
+#     "test_license_audit_accepts_declared_media": "有効な来歴情報と必要な通知があるメディアを受け入れる。"
 #   },
-#   "Action": [
-#     "Create a valid license layout and an image with a provenance entry.",
-#     "Declare the image origin and MIT license in the provenance manifest.",
-#     "Verify that the license audit accepts the repository."
+#   "処理": [
+#     "有効なライセンス構成と来歴情報付きの画像を作る。",
+#     "来歴マニフェストに画像の入手元とMITライセンスを記載する。",
+#     "ライセンス監査がリポジトリを受け入れることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files.",
-#     "monkeypatch": "Pytest fixture for replacing process environment values."
+#   "引数": {
+#     "tmp_path": "一時データ用にpytestが提供する一時ディレクトリ。",
+#     "monkeypatch": "プロセスの環境変数を置き換えるpytestフィクスチャ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_license_audit_accepts_declared_media(tmp_path: Path, monkeypatch) -> None:
     _minimal_license_layout(tmp_path)

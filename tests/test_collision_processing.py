@@ -5,15 +5,15 @@ from breakout_forge.process.processing.collision import BoardCollisionProcessing
 
 
 # {
-#   "Responsibility": {
-#     "Ball": "Store mutable position, velocity, and size for collision test scenarios."
+#   "責務": {
+#     "Ball": "衝突テスト用の位置・速度・サイズを変更可能な状態で保持する。"
 #   },
-#   "Fields": {
-#     "x": "Current left position in playfield coordinates.",
-#     "y": "Current top position in playfield coordinates.",
-#     "vx": "Horizontal velocity.",
-#     "vy": "Vertical velocity.",
-#     "size": "Ball diameter."
+#   "フィールド": {
+#     "x": "プレイフィールド座標での現在の左端位置。",
+#     "y": "プレイフィールド座標での現在の上端位置。",
+#     "vx": "水平方向の速度。",
+#     "vy": "垂直方向の速度。",
+#     "size": "ボールの直径。"
 #   }
 # }
 @dataclass
@@ -26,18 +26,18 @@ class Ball:
 
 
 # {
-#   "Responsibility": {
-#     "_single_cell_board": "Create a 1 by 1 board containing the supplied test layers."
+#   "責務": {
+#     "_single_cell_board": "指定されたテストレイヤーを含む1×1のボードを作る。"
 #   },
-#   "Action": [
-#     "create a cell at (0, 0).",
-#     "append each supplied layer.",
-#     "return the board."
+#   "処理": [
+#     "(0, 0)にセルを作る。",
+#     "指定された各レイヤーを追加する。",
+#     "ボードを返す。"
 #   ],
-#   "Param": {
-#     "*layers": "Layers to append to the board cell in bottom-to-top order."
+#   "引数": {
+#     "*layers": "ボードセルに下から上の順で追加するレイヤー。"
 #   },
-#   "Returns": [
+#   "戻り値": [
 #     "Board"
 #   ]
 # }
@@ -57,16 +57,16 @@ def _single_cell_board(*layers: BlockLayer) -> Board:
 
 
 # {
-#   "Responsibility": {
-#     "test_vertical_collision_reflects_and_damages_top_layer": "Verify that vertical collision reflects and damages top layer."
+#   "責務": {
+#     "test_vertical_collision_reflects_and_damages_top_layer": "垂直衝突でボールが反射し、最上段レイヤーにダメージを与えることを確認する。"
 #   },
-#   "Action": [
-#     "Create a one-cell board with a two-hit layer and move the ball into its top edge.",
-#     "Resolve the collision using the previous ball position.",
-#     "Assert vertical velocity reflects, the layer loses one hit, and the damage identifies the top layer."
+#   "処理": [
+#     "2回の攻撃に耐えるレイヤーを持つ1セルのボードを作り、ボールをセル上端に衝突させる。",
+#     "衝突前のボール位置を使って衝突を解決する。",
+#     "垂直速度が反転し、レイヤーのhpが1減り、ダメージ対象が最上段レイヤーと特定されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_vertical_collision_reflects_and_damages_top_layer() -> None:
     layer = BlockLayer(id="top", hp=2, max_hp=2)
@@ -90,16 +90,16 @@ def test_vertical_collision_reflects_and_damages_top_layer() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_horizontal_collision_reflects_x": "Verify that horizontal collision reflects x."
+#   "責務": {
+#     "test_horizontal_collision_reflects_x": "水平衝突でx方向の速度が反転することを確認する。"
 #   },
-#   "Action": [
-#     "Move a ball into the left edge of a one-cell board.",
-#     "Resolve the collision using the previous position.",
-#     "Assert horizontal velocity reflects and the one-hit layer is destroyed."
+#   "処理": [
+#     "1セルのボードの左端にボールを衝突させる。",
+#     "衝突前の位置を使って衝突を解決する。",
+#     "水平方向の速度が反転し、1回の攻撃で壊れるレイヤーが破壊されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_horizontal_collision_reflects_x() -> None:
     layer = BlockLayer(id="block")
@@ -121,16 +121,16 @@ def test_horizontal_collision_reflects_x() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_destroyed_top_layer_exposes_lower_layer_for_next_collision": "Verify that destroyed top layer exposes lower layer for next collision."
+#   "責務": {
+#     "test_destroyed_top_layer_exposes_lower_layer_for_next_collision": "最上段レイヤーの破壊後、次の衝突で下のレイヤーが対象になることを確認する。"
 #   },
-#   "Action": [
-#     "Stack upper and lower layers in a board cell.",
-#     "Resolve one collision and assert it destroys the upper layer.",
-#     "Resolve a second collision and assert it damages the newly exposed lower layer."
+#   "処理": [
+#     "ボードセルに下段と上段のレイヤーを積む。",
+#     "1回目の衝突を解決し、上段レイヤーが破壊されることを確認する。",
+#     "2回目の衝突を解決し、新たに現れた下段レイヤーにダメージが入ることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_destroyed_top_layer_exposes_lower_layer_for_next_collision() -> None:
     lower = BlockLayer(id="lower")
@@ -164,16 +164,16 @@ def test_destroyed_top_layer_exposes_lower_layer_for_next_collision() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_non_collidable_layer_is_skipped": "Verify that non collidable layer is skipped."
+#   "責務": {
+#     "test_non_collidable_layer_is_skipped": "衝突不可のレイヤーが衝突判定の対象外になることを確認する。"
 #   },
-#   "Action": [
-#     "Move a ball toward a cell containing only a non-collidable layer.",
-#     "Resolve the collision.",
-#     "Assert no collision occurs and the layer and ball velocity are unchanged."
+#   "処理": [
+#     "衝突不可のレイヤーだけを含むセルに向けてボールを動かす。",
+#     "衝突を解決する。",
+#     "衝突が発生せず、レイヤーとボール速度が変化しないことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_non_collidable_layer_is_skipped() -> None:
     decorative = BlockLayer(id="decorative", collidable=False)
@@ -193,16 +193,16 @@ def test_non_collidable_layer_is_skipped() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_only_one_cell_is_damaged_when_ball_overlaps_multiple_cells": "Verify that only one cell is damaged when ball overlaps multiple cells."
+#   "責務": {
+#     "test_only_one_cell_is_damaged_when_ball_overlaps_multiple_cells": "ボールが複数セルに重なっても1セルだけがダメージを受けることを確認する。"
 #   },
-#   "Action": [
-#     "Create two adjacent cells with one-hit layers and place the ball across their boundary.",
-#     "Resolve the collision.",
-#     "Assert exactly one of the two layers is destroyed."
+#   "処理": [
+#     "1回の攻撃で壊れるレイヤーを持つ隣接セルを2つ作り、境界をまたぐ位置にボールを置く。",
+#     "衝突を解決する。",
+#     "2つのレイヤーのうち、ちょうど1つだけが破壊されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_only_one_cell_is_damaged_when_ball_overlaps_multiple_cells() -> None:
     board = Board.create_grid(
@@ -232,16 +232,16 @@ def test_only_one_cell_is_damaged_when_ball_overlaps_multiple_cells() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_no_overlap_returns_no_collision": "Verify that no overlap returns no collision."
+#   "責務": {
+#     "test_no_overlap_returns_no_collision": "重なりがない場合に衝突なしが返ることを確認する。"
 #   },
-#   "Action": [
-#     "Place the ball at (0, 0), away from the board cell beginning at (100, 100).",
-#     "Resolve the collision.",
-#     "Assert collided is false and the block remains at one hit point."
+#   "処理": [
+#     "(100, 100)から始まるボードセルから離れた(0, 0)にボールを置く。",
+#     "衝突を解決する。",
+#     "collidedがfalseで、ブロックのhpが1のままであることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_no_overlap_returns_no_collision() -> None:
     layer = BlockLayer(id="block")

@@ -5,17 +5,17 @@ from breakout_forge.process.processing.layer_damage_processing import LayerDamag
 
 
 # {
-#   "Responsibility": {
-#     "_cell": "Construct a mutable board cell for layer-damage tests."
+#   "責務": {
+#     "_cell": "レイヤーダメージテスト用に、変更可能なボードセルを作る。"
 #   },
-#   "Action": [
-#     "Create the cell state used by the test.",
-#     "return it for damage processing."
+#   "処理": [
+#     "テストで使うセル状態を作る。",
+#     "ダメージ処理用にセルを返す。"
 #   ],
-#   "Param": {
-#     "*layers": "Layers to place in the cell in bottom-to-top order."
+#   "引数": {
+#     "*layers": "セルに下から上の順で配置するレイヤー。"
 #   },
-#   "Returns": [
+#   "戻り値": [
 #     "BlockCell"
 #   ]
 # }
@@ -29,16 +29,16 @@ def _cell(*layers: BlockLayer) -> BlockCell:
 
 
 # {
-#   "Responsibility": {
-#     "test_hp_two_layer_requires_two_hits": "Verify that hp two layer requires two hits."
+#   "責務": {
+#     "test_hp_two_layer_requires_two_hits": "hpが2のレイヤーを破壊するには2回の攻撃が必要なことを確認する。"
 #   },
-#   "Action": [
-#     "Create a cell with a layer at two hit points.",
-#     "Apply damage twice.",
-#     "Assert the first hit leaves one hit point and the second destroys the layer and empties the cell."
+#   "処理": [
+#     "hpが2のレイヤーを持つセルを作る。",
+#     "2回ダメージを適用する。",
+#     "1回目でhpが1となり、2回目でレイヤーが破壊されてセルが空になることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_hp_two_layer_requires_two_hits() -> None:
     cell = _cell(BlockLayer(id="armor", hp=2, max_hp=2))
@@ -57,16 +57,16 @@ def test_hp_two_layer_requires_two_hits() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_destroying_top_layer_exposes_lower_layer": "Verify that destroying top layer exposes lower layer."
+#   "責務": {
+#     "test_destroying_top_layer_exposes_lower_layer": "最上段レイヤーを破壊すると下段レイヤーが現れることを確認する。"
 #   },
-#   "Action": [
-#     "Stack background, main, and armor layers in one cell.",
-#     "Damage the top layer once.",
-#     "Assert armor is destroyed and the main layer becomes the top layer."
+#   "処理": [
+#     "1つのセルにbackground、main、armorの各レイヤーを積む。",
+#     "最上段レイヤーに1回ダメージを与える。",
+#     "armorが破壊され、mainが最上段レイヤーになることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_destroying_top_layer_exposes_lower_layer() -> None:
     cell = _cell(
@@ -85,15 +85,15 @@ def test_destroying_top_layer_exposes_lower_layer() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_destroying_last_layer_makes_cell_empty": "Verify that destroying last layer makes cell empty."
+#   "責務": {
+#     "test_destroying_last_layer_makes_cell_empty": "最後のレイヤーを破壊するとセルが空になることを確認する。"
 #   },
-#   "Action": [
-#     "Create a cell with one layer and damage it.",
-#     "Assert the result reports an empty cell with no next layer."
+#   "処理": [
+#     "レイヤーを1つ持つセルを作り、ダメージを与える。",
+#     "結果がセルを空と報告し、次のレイヤーがないことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_destroying_last_layer_makes_cell_empty() -> None:
     cell = _cell(BlockLayer(id="only"))
@@ -106,16 +106,16 @@ def test_destroying_last_layer_makes_cell_empty() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_indestructible_top_layer_blocks_damage_to_lower_layers": "Verify that indestructible top layer blocks damage to lower layers."
+#   "責務": {
+#     "test_indestructible_top_layer_blocks_damage_to_lower_layers": "破壊不能な最上段レイヤーが下段へのダメージを防ぐことを確認する。"
 #   },
-#   "Action": [
-#     "Stack a destructible lower layer beneath an indestructible shield.",
-#     "Apply five points of damage.",
-#     "Assert damage is ignored and both layers retain their hit points."
+#   "処理": [
+#     "破壊不能なshieldの下に破壊可能なレイヤーを積む。",
+#     "5ポイントのダメージを適用する。",
+#     "ダメージが無視され、両レイヤーのhpが変わらないことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_indestructible_top_layer_blocks_damage_to_lower_layers() -> None:
     lower = BlockLayer(id="lower", hp=1, max_hp=1)
@@ -132,16 +132,16 @@ def test_indestructible_top_layer_blocks_damage_to_lower_layers() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_non_collidable_top_layer_does_not_hide_collidable_target": "Verify that non collidable top layer does not hide collidable target."
+#   "責務": {
+#     "test_non_collidable_top_layer_does_not_hide_collidable_target": "衝突不可の最上段レイヤーが衝突可能な対象を隠さないことを確認する。"
 #   },
-#   "Action": [
-#     "Place a non-collidable decoration above a collidable target.",
-#     "Apply damage to the cell.",
-#     "Assert the target is destroyed while the decoration remains."
+#   "処理": [
+#     "衝突可能な対象の上に衝突不可の装飾レイヤーを置く。",
+#     "セルにダメージを適用する。",
+#     "装飾レイヤーを残したまま対象レイヤーが破壊されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_non_collidable_top_layer_does_not_hide_collidable_target() -> None:
     target = BlockLayer(id="target", hp=1, max_hp=1)
@@ -158,16 +158,16 @@ def test_non_collidable_top_layer_does_not_hide_collidable_target() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_excess_damage_does_not_spill_into_next_layer": "Verify that excess damage does not spill into next layer."
+#   "責務": {
+#     "test_excess_damage_does_not_spill_into_next_layer": "余剰ダメージが次のレイヤーに引き継がれないことを確認する。"
 #   },
-#   "Action": [
-#     "Stack a one-hit upper layer above a three-hit lower layer.",
-#     "Apply 99 points of damage.",
-#     "Assert only one point is applied and the lower layer remains unchanged."
+#   "処理": [
+#     "1回で壊れる上段レイヤーを、3回の攻撃に耐える下段レイヤーの上に積む。",
+#     "99ポイントのダメージを適用する。",
+#     "ダメージは1ポイントだけ適用され、下段レイヤーが変化しないことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_excess_damage_does_not_spill_into_next_layer() -> None:
     lower = BlockLayer(id="lower", hp=3, max_hp=3)
@@ -183,16 +183,16 @@ def test_excess_damage_does_not_spill_into_next_layer() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_empty_or_non_collidable_cell_returns_ignored_result": "Verify that empty or non collidable cell returns ignored result."
+#   "責務": {
+#     "test_empty_or_non_collidable_cell_returns_ignored_result": "空または衝突可能レイヤーのないセルで、ダメージが無視された結果が返ることを確認する。"
 #   },
-#   "Action": [
-#     "Create a cell with only a non-collidable layer.",
-#     "Apply damage.",
-#     "Assert no target is selected and the result reports no collidable layer."
+#   "処理": [
+#     "衝突不可のレイヤーだけを持つセルを作る。",
+#     "ダメージを適用する。",
+#     "対象レイヤーが選ばれず、衝突可能なレイヤーがないと結果が示すことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_empty_or_non_collidable_cell_returns_ignored_result() -> None:
     cell = _cell(BlockLayer(id="background", collidable=False))
@@ -206,17 +206,17 @@ def test_empty_or_non_collidable_cell_returns_ignored_result() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_damage_must_be_positive_integer": "Verify that damage must be positive integer."
+#   "責務": {
+#     "test_damage_must_be_positive_integer": "ダメージが正の整数でなければならないことを確認する。"
 #   },
-#   "Action": [
-#     "For each parameterized invalid damage value, create a target cell.",
-#     "Assert applying zero, negative, fractional, or boolean damage raises ValueError."
+#   "処理": [
+#     "パラメーターで指定した各不正ダメージ値について、対象セルを作る。",
+#     "0、負数、小数、真偽値のダメージを適用するとValueErrorが発生することを確認する。"
 #   ],
-#   "Param": {
-#     "damage": "Positive hit-point amount requested for the target layer."
+#   "引数": {
+#     "damage": "対象レイヤーに与える正のhpダメージ量。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 @pytest.mark.parametrize("damage", [0, -1, 1.5, True])
 def test_damage_must_be_positive_integer(damage: object) -> None:

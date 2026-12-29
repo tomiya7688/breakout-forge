@@ -4,30 +4,30 @@ from breakout_forge.__main__ import _stage_argument
 
 
 # {
-#   "Responsibility": {
-#     "test_stage_argument_expands_simple_stage_id": "Resolve a simple stage ID to its stage JSON file."
+#   "責務": {
+#     "test_stage_argument_expands_simple_stage_id": "単純なステージIDをステージJSONファイルのパスに解決する。"
 #   },
-#   "Action": [
-#     "Pass the simple stage ID sample.",
-#     "Verify that it expands to stages/sample/stage.json."
+#   "処理": [
+#     "単純なステージID sampleを渡す。",
+#     "stages/sample/stage.jsonへ展開されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_stage_argument_expands_simple_stage_id() -> None:
     assert _stage_argument("sample") == Path("stages") / "sample" / "stage.json"
 
 
 # {
-#   "Responsibility": {
-#     "test_stage_argument_keeps_explicit_json_path": "Preserve an explicit stage JSON path."
+#   "責務": {
+#     "test_stage_argument_keeps_explicit_json_path": "明示されたステージJSONパスをそのまま保持する。"
 #   },
-#   "Action": [
-#     "Pass a custom stage.json path.",
-#     "Verify that the path is unchanged."
+#   "処理": [
+#     "独自のstage.jsonパスを渡す。",
+#     "パスが変更されないことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_stage_argument_keeps_explicit_json_path() -> None:
     path = Path("custom") / "stage.json"
@@ -35,15 +35,15 @@ def test_stage_argument_keeps_explicit_json_path() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_stage_argument_keeps_path_with_separator": "Preserve a stage path containing a directory separator."
+#   "責務": {
+#     "test_stage_argument_keeps_path_with_separator": "ディレクトリ区切り文字を含むステージパスをそのまま保持する。"
 #   },
-#   "Action": [
-#     "Pass a nested stage path.",
-#     "Verify that the path is unchanged."
+#   "処理": [
+#     "入れ子のステージパスを渡す。",
+#     "パスが変更されないことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_stage_argument_keeps_path_with_separator() -> None:
     path = Path("stages") / "sample" / "custom-stage"
@@ -51,15 +51,15 @@ def test_stage_argument_keeps_path_with_separator() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_stage_argument_keeps_windows_separator_path": "Preserve a stage path written with Windows separators."
+#   "責務": {
+#     "test_stage_argument_keeps_windows_separator_path": "Windows形式の区切り文字で書かれたステージパスをそのまま保持する。"
 #   },
-#   "Action": [
-#     "Pass a Windows-style stage JSON path.",
-#     "Verify that the path is unchanged."
+#   "処理": [
+#     "Windows形式の区切り文字を使ったステージJSONパスを渡す。",
+#     "パスが変更されないことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_stage_argument_keeps_windows_separator_path() -> None:
     raw = r"stages\sample\stage.json"

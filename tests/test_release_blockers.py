@@ -10,17 +10,17 @@ from scripts.check_release_blockers import (
 
 
 # {
-#   "Responsibility": {
-#     "_write": "Write a versioned release-blocker report fixture."
+#   "責務": {
+#     "_write": "リリース可否判定用の既知問題報告書をテスト用に書き出す。"
 #   },
-#   "Action": [
-#     "Serialize format version 1, release version 1.0.0, and the supplied issues as UTF-8 JSON at path."
+#   "処理": [
+#     "形式バージョン1、リリース版1.0.0、指定された問題一覧をJSONにまとめ、UTF-8でpathへ書き込む。"
 #   ],
-#   "Param": {
-#     "path": "Destination path for the release-blocker report.",
-#     "issues": "Release findings serialized in the report."
+#   "引数": {
+#     "path": "リリース問題報告書の書き込み先。",
+#     "issues": "報告書へ記録する問題一覧。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def _write(path: Path, issues: list[dict]) -> None:
     path.write_text(
@@ -36,17 +36,17 @@ def _write(path: Path, issues: list[dict]) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_open_release_blocker_fails": "Reject a release report while a release blocker remains open."
+#   "責務": {
+#     "test_open_release_blocker_fails": "未解決のリリースブロッカーがある報告書を拒否する。"
 #   },
-#   "Action": [
-#     "Write an open release_blocker issue with summary game cannot start.",
-#     "Assert checking version 1.0.0 raises ReleaseBlockerError containing the issue summary."
+#   "処理": [
+#     "summaryがgame cannot startの未解決release_blockerを報告書へ書く。",
+#     "版1.0.0の検査でReleaseBlockerErrorが発生し、問題のsummaryを含むことを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_open_release_blocker_fails(tmp_path: Path) -> None:
     path = tmp_path / "known.json"
@@ -67,17 +67,17 @@ def test_open_release_blocker_fails(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_open_must_fix_fails": "Reject a release report while a must-fix issue remains open."
+#   "責務": {
+#     "test_open_must_fix_fails": "未解決のmust_fix問題がある報告書を拒否する。"
 #   },
-#   "Action": [
-#     "Write an open must_fix issue with summary restart loses stage data.",
-#     "Assert checking version 1.0.0 raises ReleaseBlockerError containing the issue summary."
+#   "処理": [
+#     "summaryがrestart loses stage dataの未解決must_fix問題を報告書へ書く。",
+#     "版1.0.0の検査でReleaseBlockerErrorが発生し、問題のsummaryを含むことを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_open_must_fix_fails(tmp_path: Path) -> None:
     path = tmp_path / "known.json"
@@ -98,17 +98,17 @@ def test_open_must_fix_fails(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_known_issue_may_remain_open": "Allow an open issue classified as known_issue."
+#   "責務": {
+#     "test_known_issue_may_remain_open": "known_issueに分類された未解決問題は残したままリリースできることを確認する。"
 #   },
-#   "Action": [
-#     "Write an open known_issue entry with a workaround in its summary.",
-#     "Check the report for version 1.0.0 without expecting an exception."
+#   "処理": [
+#     "回避策が記載された未解決known_issueを報告書へ書く。",
+#     "例外が発生しないことを期待して版1.0.0を検査する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_known_issue_may_remain_open(tmp_path: Path) -> None:
     path = tmp_path / "known.json"
@@ -128,17 +128,17 @@ def test_known_issue_may_remain_open(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_fixed_blocker_does_not_block_release": "Allow release when a release_blocker issue is marked fixed."
+#   "責務": {
+#     "test_fixed_blocker_does_not_block_release": "修正済みのrelease_blockerがリリースを妨げないことを確認する。"
 #   },
-#   "Action": [
-#     "Write a fixed release_blocker issue with summary fixed crash.",
-#     "Check the report for version 1.0.0 without expecting an exception."
+#   "処理": [
+#     "summaryがfixed crashの修正済みrelease_blockerを報告書へ書く。",
+#     "例外が発生しないことを期待して版1.0.0を検査する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテスト専用の一時ファイルを置く、pytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_fixed_blocker_does_not_block_release(tmp_path: Path) -> None:
     path = tmp_path / "known.json"

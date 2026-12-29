@@ -5,16 +5,16 @@ from breakout_forge.process.processing.state_processing import StateProcessing
 
 
 # {
-#   "Responsibility": {
-#     "test_state_starts_ready_and_enters_playing": "Verify the initial state and start transition."
+#   "責務": {
+#     "test_state_starts_ready_and_enters_playing": "初期状態とゲーム開始時の状態遷移を確認する。"
 #   },
-#   "Action": [
-#     "Create state processing.",
-#     "Assert the initial state is READY.",
-#     "Request start and assert the state becomes PLAYING."
+#   "処理": [
+#     "状態処理を作成する。",
+#     "初期状態がREADYであることを検証する。",
+#     "開始を要求し、状態がPLAYINGになることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_state_starts_ready_and_enters_playing() -> None:
     state = StateProcessing()
@@ -24,16 +24,16 @@ def test_state_starts_ready_and_enters_playing() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_clear_and_restart_flow": "Verify a cleared game can restart to READY."
+#   "責務": {
+#     "test_clear_and_restart_flow": "クリアしたゲームをREADY状態から再開できることを確認する。"
 #   },
-#   "Action": [
-#     "Start play.",
-#     "Mark the game clear and assert the CLEAR state.",
-#     "Request restart and assert the state returns to READY."
+#   "処理": [
+#     "ゲームを開始する。",
+#     "ゲームをクリア状態にし、状態がCLEARであることを検証する。",
+#     "再開を要求し、状態がREADYに戻ることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_clear_and_restart_flow() -> None:
     state = StateProcessing()
@@ -44,16 +44,16 @@ def test_clear_and_restart_flow() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_game_over_and_restart_flow": "Verify a game-over state can restart to READY."
+#   "責務": {
+#     "test_game_over_and_restart_flow": "ゲームオーバー状態からREADY状態へ再開できることを確認する。"
 #   },
-#   "Action": [
-#     "Start play.",
-#     "Mark game over and assert the GAME_OVER state.",
-#     "Request restart and assert the state returns to READY."
+#   "処理": [
+#     "ゲームを開始する。",
+#     "ゲームオーバーにし、状態がGAME_OVERであることを検証する。",
+#     "再開を要求し、状態がREADYに戻ることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_game_over_and_restart_flow() -> None:
     state = StateProcessing()
@@ -64,16 +64,16 @@ def test_game_over_and_restart_flow() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_frame_processing_reports_current_state": "Verify frame results expose state transitions."
+#   "責務": {
+#     "test_frame_processing_reports_current_state": "フレーム処理の結果から状態遷移を確認できることを検証する。"
 #   },
-#   "Action": [
-#     "Process a frame without a start request.",
-#     "Process a frame with a start request.",
-#     "Assert the returned states are READY and PLAYING, respectively."
+#   "処理": [
+#     "開始要求なしでフレームを処理する。",
+#     "開始要求ありでフレームを処理する。",
+#     "それぞれの戻り状態がREADYとPLAYINGであることを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_frame_processing_reports_current_state() -> None:
     processing = FrameProcessing()
@@ -86,16 +86,16 @@ def test_frame_processing_reports_current_state() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_negative_delta_is_rejected": "Verify a negative frame duration is rejected."
+#   "責務": {
+#     "test_negative_delta_is_rejected": "負のフレーム時間が拒否されることを確認する。"
 #   },
-#   "Action": [
-#     "Execute a frame with a negative delta_seconds value.",
-#     "Require the execution to raise ValueError.",
-#     "Fail if the negative duration is accepted."
+#   "処理": [
+#     "delta_secondsに負の値を指定してフレームを実行する。",
+#     "実行時にValueErrorが発生することを求める。",
+#     "負の時間が受け入れられた場合はテストを失敗させる。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_negative_delta_is_rejected() -> None:
     processing = FrameProcessing()

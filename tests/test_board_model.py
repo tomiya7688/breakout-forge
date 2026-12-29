@@ -10,15 +10,15 @@ from breakout_forge.process.model.board import (
 
 
 # {
-#   "Responsibility": {
-#     "test_board_create_grid_builds_all_cells": "Verify that board create grid builds all cells."
+#   "責務": {
+#     "test_board_create_grid_builds_all_cells": "グリッド生成時にボードの全セルが作られることを確認する。"
 #   },
-#   "Action": [
-#     "Create a three-column by two-row grid with a non-zero origin.",
-#     "Assert it contains six cells and verify the top-left and bottom-right cell bounds."
+#   "処理": [
+#     "原点を0以外に設定し、3列2行のグリッドを作る。",
+#     "セルが6個あることを確認し、左上と右下のセル境界を検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_board_create_grid_builds_all_cells() -> None:
     board = Board.create_grid(
@@ -36,16 +36,16 @@ def test_board_create_grid_builds_all_cells() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_cell_returns_top_alive_layer": "Verify that cell returns top alive layer."
+#   "責務": {
+#     "test_cell_returns_top_alive_layer": "セルが最上段の生存レイヤーを返すことを確認する。"
 #   },
-#   "Action": [
-#     "Stack a live bottom layer, a destroyed middle layer, and a live top layer.",
-#     "Assert the top layer is returned.",
-#     "Destroy it and assert the bottom live layer is returned."
+#   "処理": [
+#     "生存する最下段レイヤー、破壊済みの中段レイヤー、生存する最上段レイヤーを積む。",
+#     "最上段レイヤーが返されることを確認する。",
+#     "最上段を破壊し、生存する最下段レイヤーが返されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_cell_returns_top_alive_layer() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
@@ -64,15 +64,15 @@ def test_cell_returns_top_alive_layer() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_collidable_and_visible_layers_are_resolved_independently": "Verify that collidable and visible layers are resolved independently."
+#   "責務": {
+#     "test_collidable_and_visible_layers_are_resolved_independently": "衝突可能レイヤーと表示レイヤーが別々に決定されることを確認する。"
 #   },
-#   "Action": [
-#     "Stack an invisible collidable layer and a visible non-collidable layer.",
-#     "Assert visibility selects the visual layer while collision selects the collidable layer."
+#   "処理": [
+#     "非表示で衝突可能なレイヤーと、表示されていて衝突不可のレイヤーを積む。",
+#     "表示判定は表示レイヤーを、衝突判定は衝突可能レイヤーを選ぶことを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_collidable_and_visible_layers_are_resolved_independently() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
@@ -87,15 +87,15 @@ def test_collidable_and_visible_layers_are_resolved_independently() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_empty_cell_ignores_destroyed_layers": "Verify that empty cell ignores destroyed layers."
+#   "責務": {
+#     "test_empty_cell_ignores_destroyed_layers": "セルが破壊済みレイヤーを空として扱うことを確認する。"
 #   },
-#   "Action": [
-#     "Create a cell containing only a destroyed layer.",
-#     "Assert the cell is empty."
+#   "処理": [
+#     "破壊済みレイヤーだけを含むセルを作る。",
+#     "セルが空であることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_empty_cell_ignores_destroyed_layers() -> None:
     cell = BlockCell(
@@ -109,15 +109,15 @@ def test_empty_cell_ignores_destroyed_layers() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_layer_supports_asset_reference_and_source_rect_without_pygame": "Verify that layer supports asset reference and source rect without pygame."
+#   "責務": {
+#     "test_layer_supports_asset_reference_and_source_rect_without_pygame": "pygameを読み込まずにレイヤーのアセット参照と元画像矩形を扱えることを確認する。"
 #   },
-#   "Action": [
-#     "Create a layer with an asset id, source rectangle, tags, and custom metadata.",
-#     "Assert the asset reference, rectangle, and tag are preserved without importing pygame."
+#   "処理": [
+#     "アセットID、元画像矩形、タグ、独自メタデータを持つレイヤーを作る。",
+#     "pygameをインポートせずにアセット参照、矩形、タグが保持されることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_layer_supports_asset_reference_and_source_rect_without_pygame() -> None:
     layer = BlockLayer(
@@ -134,16 +134,16 @@ def test_layer_supports_asset_reference_and_source_rect_without_pygame() -> None
 
 
 # {
-#   "Responsibility": {
-#     "test_board_rejects_incomplete_or_duplicate_grid": "Verify that board rejects incomplete or duplicate grid."
+#   "責務": {
+#     "test_board_rejects_incomplete_or_duplicate_grid": "不完全または重複したグリッドをボードが拒否することを確認する。"
 #   },
-#   "Action": [
-#     "Construct a two-cell board with a missing cell.",
-#     "Construct a board with the same cell listed twice.",
-#     "Assert both invalid grids raise ValueError."
+#   "処理": [
+#     "セルが1つ欠けた2セルのボードを作る。",
+#     "同じセルを2回含むボードを作る。",
+#     "どちらの不正なグリッドでもValueErrorが発生することを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_board_rejects_incomplete_or_duplicate_grid() -> None:
     cell = BlockCell(0, 0, RectValue(0, 0, 10, 10))
@@ -156,16 +156,16 @@ def test_board_rejects_incomplete_or_duplicate_grid() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_board_non_empty_cells_tracks_layer_stack": "Verify that board non empty cells tracks layer stack."
+#   "責務": {
+#     "test_board_non_empty_cells_tracks_layer_stack": "ボードの非空セルがレイヤーの積層状態を追跡することを確認する。"
 #   },
-#   "Action": [
-#     "Create a board and add a live target layer to one cell.",
-#     "Assert the board is non-empty and reports that cell.",
-#     "Destroy the layer and assert the board is empty."
+#   "処理": [
+#     "ボードを作り、1つのセルに生存するターゲットレイヤーを追加する。",
+#     "ボードが空でなく、そのセルを非空セルとして返すことを確認する。",
+#     "レイヤーを破壊し、ボードが空になることを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_board_non_empty_cells_tracks_layer_stack() -> None:
     board = Board.create_grid(
@@ -186,15 +186,15 @@ def test_board_non_empty_cells_tracks_layer_stack() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_invalid_hp_is_rejected": "Verify that invalid hp is rejected."
+#   "責務": {
+#     "test_invalid_hp_is_rejected": "不正なhp値が拒否されることを確認する。"
 #   },
-#   "Action": [
-#     "Create a layer whose current hit points exceed its maximum.",
-#     "Assert construction raises ValueError."
+#   "処理": [
+#     "現在のhit pointが最大値を超えるレイヤーを作る。",
+#     "レイヤーの生成時にValueErrorが発生することを確認する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_invalid_hp_is_rejected() -> None:
     with pytest.raises(ValueError):

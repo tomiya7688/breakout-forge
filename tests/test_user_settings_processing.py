@@ -40,19 +40,19 @@ COMMON = """{
 
 
 # {
-#   "Responsibility": {
-#     "_write": "Create a UTF-8 settings fixture and its parent directories."
+#   "責務": {
+#     "_write": "親ディレクトリを作成し、UTF-8の設定ファイルを書き込む。"
 #   },
-#   "Action": [
-#     "Create the destination parent directory.",
-#     "Write the settings content as UTF-8.",
-#     "Return the fixture path."
+#   "処理": [
+#     "書き込み先の親ディレクトリを作成する。",
+#     "設定内容をUTF-8で書き込む。",
+#     "設定ファイルのパスを返す。"
 #   ],
-#   "Param": {
-#     "path": "Destination path for the settings fixture.",
-#     "content": "JSON content written to the fixture."
+#   "引数": {
+#     "path": "設定ファイルの書き込み先。",
+#     "content": "設定ファイルに書き込むJSONデータ。"
 #   },
-#   "Returns": ["Path"]
+#   "戻り値": ["Path"]
 # }
 def _write(path: Path, content: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,18 +61,18 @@ def _write(path: Path, content: str) -> Path:
 
 
 # {
-#   "Responsibility": {
-#     "test_runtime_settings_merge_common_user_then_stage": "Resolve runtime settings with stage overrides taking precedence over user preferences and common settings."
+#   "責務": {
+#     "test_runtime_settings_merge_common_user_then_stage": "共通設定、ユーザー設定、ステージ設定を順にマージし、後の設定を優先して実行時設定を解決する。"
 #   },
-#   "Action": [
-#     "Write common, user, and stage settings with overlapping display, gameplay, and stage-size values.",
-#     "Resolve the runtime settings from those files.",
-#     "Verify user display overrides, stage gameplay and stage-size overrides, and inherited defaults."
+#   "処理": [
+#     "表示・ゲーム進行・ステージサイズの値が重なる共通設定、ユーザー設定、ステージ設定を書く。",
+#     "それらのファイルから実行時設定を解決する。",
+#     "ユーザー設定の表示項目、ステージ設定のゲーム進行とステージサイズが優先され、残りの既定値が引き継がれることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時ファイル用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_runtime_settings_merge_common_user_then_stage(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)
@@ -111,18 +111,18 @@ def test_runtime_settings_merge_common_user_then_stage(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_missing_user_settings_file_is_optional": "Resolve runtime settings when the optional user settings file is missing."
+#   "責務": {
+#     "test_missing_user_settings_file_is_optional": "省略可能なユーザー設定ファイルがない場合も、実行時設定を解決できることを確認する。"
 #   },
-#   "Action": [
-#     "Write common settings without creating a user settings file.",
-#     "Resolve runtime settings with the missing user settings path.",
-#     "Verify common display and gameplay values are retained."
+#   "処理": [
+#     "ユーザー設定ファイルを作らずに共通設定を書く。",
+#     "存在しないユーザー設定ファイルのパスを指定して実行時設定を解決する。",
+#     "共通設定の表示値とゲーム進行値が保持されることを確認する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for temporary files."
+#   "引数": {
+#     "tmp_path": "一時ファイル用にpytestが提供する一時ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_missing_user_settings_file_is_optional(tmp_path: Path) -> None:
     common = _write(tmp_path / "common.json", COMMON)

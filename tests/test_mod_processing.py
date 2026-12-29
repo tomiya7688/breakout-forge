@@ -9,19 +9,19 @@ from breakout_forge.modding.api import ModApi
 
 
 # {
-#   "Responsibility": {
-#     "_write": "Create a MOD fixture file and its parent directories."
+#   "責務": {
+#     "_write": "MOD用のテストファイルと親ディレクトリを作成する。"
 #   },
-#   "Action": [
-#     "Create the destination parent directory.",
-#     "Write manifest or Python content to the file.",
-#     "Return the fixture path."
+#   "処理": [
+#     "保存先の親ディレクトリを作成する。",
+#     "マニフェストまたはPythonの内容をファイルに書き込む。",
+#     "テストファイルのパスを返す。"
 #   ],
-#   "Param": {
-#     "path": "Destination path for the MOD fixture file.",
-#     "text": "Source or manifest content written to the fixture."
+#   "引数": {
+#     "path": "MOD用テストファイルの保存先パス。",
+#     "text": "テストファイルに書き込むソースまたはマニフェストの内容。"
 #   },
-#   "Returns": ["Path"]
+#   "戻り値": ["Path"]
 # }
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -30,18 +30,18 @@ def _write(path: Path, text: str) -> Path:
 
 
 # {
-#   "Responsibility": {
-#     "test_mod_manifest_and_entry_are_loaded": "Verify manifest metadata and entry paths are resolved."
+#   "責務": {
+#     "test_mod_manifest_and_entry_are_loaded": "マニフェストのメタデータとエントリーパスが解決されることを確認する。"
 #   },
-#   "Action": [
-#     "Create a MOD manifest and entry script in an isolated temporary directory.",
-#     "Load the MOD definition from its manifest.",
-#     "Assert the MOD id and resolved entry path."
+#   "処理": [
+#     "分離された一時ディレクトリにMODのマニフェストとエントリースクリプトを作成する。",
+#     "マニフェストからMOD定義を読み込む。",
+#     "MOD IDと解決済みのエントリーパスを検証する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテスト用の一時ファイルを置く、pytestが用意した分離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
     manifest = _write(
@@ -57,18 +57,18 @@ def test_mod_manifest_and_entry_are_loaded(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_mod_can_subscribe_to_multiple_events": "Verify one MOD can subscribe to more than one event."
+#   "責務": {
+#     "test_mod_can_subscribe_to_multiple_events": "1つのMODが複数のイベントを購読できることを確認する。"
 #   },
-#   "Action": [
-#     "Create a MOD manifest and entry script that subscribe to two events.",
-#     "Load and register the MOD with a ModApi.",
-#     "Assert the MOD is loaded and emit both subscribed events."
+#   "処理": [
+#     "2つのイベントを購読するMODのマニフェストとエントリースクリプトを作成する。",
+#     "ModApiを使ってMODを読み込み、登録する。",
+#     "MODが読み込まれたことを検証し、購読した両方のイベントを発行する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテスト用の一時ファイルを置く、pytestが用意した分離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_mod_can_subscribe_to_multiple_events(tmp_path: Path) -> None:
     mod_dir = tmp_path / "mods" / "one"
@@ -93,16 +93,16 @@ def test_mod_can_subscribe_to_multiple_events(tmp_path: Path) -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_handler_exception_does_not_stop_other_mod_handlers": "Verify a failed handler does not prevent later handlers from running."
+#   "責務": {
+#     "test_handler_exception_does_not_stop_other_mod_handlers": "ハンドラーが失敗しても後続のハンドラーが実行されることを確認する。"
 #   },
-#   "Action": [
-#     "Register a handler that raises an exception and a handler that records its event.",
-#     "Emit the event for both handlers.",
-#     "Assert the later handler received the event."
+#   "処理": [
+#     "例外を発生させるハンドラーと、イベントを記録するハンドラーを登録する。",
+#     "両方のハンドラーに対してイベントを発行する。",
+#     "後続のハンドラーがイベントを受け取ったことを検証する。"
 #   ],
-#   "Param": {},
-#   "Returns": []
+#   "引数": {},
+#   "戻り値": []
 # }
 def test_handler_exception_does_not_stop_other_mod_handlers() -> None:
     received: list[str] = []
@@ -122,18 +122,18 @@ def test_handler_exception_does_not_stop_other_mod_handlers() -> None:
 
 
 # {
-#   "Responsibility": {
-#     "test_entry_cannot_escape_mod_directory": "Verify an entry path cannot escape its MOD folder."
+#   "責務": {
+#     "test_entry_cannot_escape_mod_directory": "エントリーパスがMODのディレクトリ外を指せないことを確認する。"
 #   },
-#   "Action": [
-#     "Create a MOD manifest whose entry path points outside its directory.",
-#     "Attempt to load the MOD definition.",
-#     "Assert the path escape is rejected with a ValueError."
+#   "処理": [
+#     "エントリーパスがMODのディレクトリ外を指すマニフェストを作成する。",
+#     "MOD定義の読み込みを試みる。",
+#     "パスの逸脱がValueErrorで拒否されることを検証する。"
 #   ],
-#   "Param": {
-#     "tmp_path": "Pytest-provided isolated directory for this test's temporary files."
+#   "引数": {
+#     "tmp_path": "このテスト用の一時ファイルを置く、pytestが用意した分離ディレクトリ。"
 #   },
-#   "Returns": []
+#   "戻り値": []
 # }
 def test_entry_cannot_escape_mod_directory(tmp_path: Path) -> None:
     manifest = _write(
